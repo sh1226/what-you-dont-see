@@ -107,6 +107,18 @@ h1 .l2{color:var(--bright)}
   72%,100%{opacity:0;transform:translate(16%,-20%) scale(.6)}}
 /* intro */
 .hero.dots{background:#ff90df url(images/wallpaper.webp) center top/cover no-repeat}
+.ha-fz,.ha-lq{pointer-events:none}
+.ha-fz .tree .tb,.ha-fz .tree .tb image{pointer-events:all;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ha-fz #strawHit{pointer-events:all;cursor:pointer;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.ha-fz .chr{transform-box:fill-box;transform-origin:50% 100%;animation:chHop var(--p) ease-in-out var(--d) infinite}
+.ha-fz .chr .c2{animation:chB var(--p) steps(1,end) var(--d) infinite}
+.ha-fz .chr .c1{animation:chA var(--p) steps(1,end) var(--d) infinite}
+.hero-art:not(.live) .chr,.hero-art:not(.live) .chr image{animation-play-state:paused}
+@keyframes chHop{0%,52%,100%{transform:translateY(0) rotate(0)}60%{transform:translateY(-15px) rotate(-5deg)}68%{transform:translateY(0) rotate(0)}76%{transform:translateY(-10px) rotate(5deg)}84%{transform:translateY(0) rotate(0)}}
+@keyframes chA{0%{opacity:1}58%{opacity:0}86%{opacity:1}}
+@keyframes chB{0%{opacity:0}58%{opacity:1}86%{opacity:0}}
+.ha-clip,.ha-drops{translate:0 var(--wd,0px)}
+.hero-tip{position:relative;z-index:3;margin:2px 0 0;padding:10px 0 16px;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 0 rgba(63,33,11,.4)}
 .ha-fac{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes pop-in{from{opacity:0;transform:translateY(34px) scale(.9) rotate(-1.5deg)}to{opacity:1;transform:none}}
@@ -328,6 +340,9 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .paper-wrap .receipt{margin:0 0 12px}
 .js .receipt{translate:0 -104%}
 .printing .receipt{animation:printOut 2.6s cubic-bezier(.3,.6,.4,1) both}
+.retract .receipt{animation:printIn 1.3s cubic-bezier(.55,.05,.7,.45) both}
+.retract .slot::after{animation:led .35s steps(2) 4}
+@keyframes printIn{0%{translate:0 0}8%{translate:0 0}28%{translate:0 -6%}33%{translate:0 -6%}52%{translate:0 -31%}57%{translate:0 -31%}76%{translate:0 -62%}81%{translate:0 -62%}100%{translate:0 -104%}}
 @keyframes printOut{0%{translate:0 -104%}12%{translate:0 -88%}17%{translate:0 -88%}36%{translate:0 -62%}41%{translate:0 -62%}60%{translate:0 -31%}65%{translate:0 -31%}84%{translate:0 -6%}89%{translate:0 -6%}100%{translate:0 0}}
 .receipt-sec.dots{background:#ff90df url(images/wallpaper.webp) center/cover no-repeat}
 /* ---------- ending ---------- */
@@ -399,6 +414,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       <p class="lead">커피 한 잔이 내 손에 오기까지, 보이지 않던 31단계가 있어요.</p>
       <div class="hero-art" role="img" aria-label="커다란 커피 컵 안에 고래가 있고, 컵 주위로 커피 농장, 선박, 생수병, 벌목 현장이 이어지는 일러스트">
         <img class="ha-base" src="images/poster-hero.webp" width="1600" height="1897" alt="">
+<svg class="ha-fac ha-lq" id="lq" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="lqc"><path id="lqp" d=""/></clipPath></defs><image href="images/liquid.webp" x="493" y="466" width="682" height="984" clip-path="url(#lqc)"/><g clip-path="url(#lqc)"><path id="lqBand" fill="#ff3a4a" opacity=".0" d=""/></g><path id="lqLine" fill="none" stroke="#7c0a14" stroke-width="5" stroke-linejoin="round" opacity="0" d=""/></svg>
         <svg class="ha-fac" id="fac" viewBox="0 0 1600 1897" aria-hidden="true">
           <g id="facBehind"></g>
           <image href="images/fac-occL.webp" x="1229" y="545" width="63" height="95"/>
@@ -410,6 +426,42 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
           <circle class="ha-hint" id="facHint" cx="1511" cy="574" r="30" fill="none" stroke="#fff" stroke-width="7"/>
           <rect id="facTap" x="1225" y="440" width="270" height="270" fill="transparent"/>
         </svg>
+<svg class="ha-fac ha-fz" id="fz" viewBox="0 0 1600 1897" aria-hidden="true">
+<defs><clipPath id="hgc1"><rect x="0" y="0" width="1" height="1"/></clipPath><clipPath id="hgc2"><rect x="0" y="0" width="1" height="1"/></clipPath><clipPath id="hgc3"><rect x="0" y="0" width="1" height="1"/></clipPath><clipPath id="hgc4"><rect x="0" y="0" width="1" height="1"/></clipPath></defs>
+<g class="hg" id="hg1" transform="translate(482 179)" data-w="103" data-h="178" data-t="55,82" data-b="127,174" data-s="80"><image href="images/hg1-glass.webp" width="103" height="178"/><image class="hb" href="images/hg1-bot.webp" width="103" height="178"/><image class="ht" href="images/hg1-top.webp" width="103" height="178"/><path class="hs" fill="none" stroke="#f30715" stroke-linecap="round"/></g>
+<g class="hg" id="hg2" transform="translate(457 334)" data-w="17" data-h="29" data-t="8,15" data-b="21,27" data-s="13"><image href="images/hg2-glass.webp" width="17" height="29"/><image class="hb" href="images/hg2-bot.webp" width="17" height="29"/><image class="ht" href="images/hg2-top.webp" width="17" height="29"/><path class="hs" fill="none" stroke="#f30715" stroke-linecap="round"/></g>
+<g id="zChars">
+<g class="chr" style="--p:2.1s;--d:0.0s"><image class="c1" href="images/ch-63-36.webp" x="107" y="631" width="27" height="31"/><image class="c2" href="images/ch-71-36.webp" x="107.0" y="632" width="27" height="30"/></g>
+<g class="chr" style="--p:3.2s;--d:-2.4s"><image class="c1" href="images/ch-73-36.webp" x="321" y="913" width="23" height="30"/><image class="c2" href="images/ch-63-36.webp" x="319.0" y="912" width="27" height="31"/></g>
+<g class="chr" style="--p:3.0s;--d:-1.9s"><image class="c1" href="images/ch-74-36.webp" x="414" y="948" width="24" height="32"/><image class="c2" href="images/ch-72-36.webp" x="414.5" y="950" width="23" height="30"/></g>
+<g class="chr" style="--p:2.8s;--d:-1.4s"><image class="c1" href="images/ch-68-37.webp" x="36" y="953" width="25" height="32"/><image class="c2" href="images/ch-75-37.webp" x="36.0" y="953" width="25" height="32"/></g>
+<g class="chr" style="--p:2.6s;--d:-0.9s"><image class="c1" href="images/ch-77-36.webp" x="93" y="997" width="24" height="30"/><image class="c2" href="images/ch-69-36.webp" x="93.0" y="996" width="24" height="31"/></g>
+<g class="chr" style="--p:2.4s;--d:-0.4s"><image class="c1" href="images/ch-6-36.webp" x="148" y="1509" width="23" height="30"/><image class="c2" href="images/ch-28-36.webp" x="148.0" y="1507" width="23" height="32"/></g>
+<g class="chr" style="--p:2.2s;--d:-2.8s"><image class="c1" href="images/ch-53-36.webp" x="188" y="1517" width="23" height="29"/><image class="c2" href="images/ch-7-36.webp" x="188.0" y="1516" width="23" height="30"/></g>
+<g class="chr" style="--p:3.3s;--d:-2.3s"><image class="c1" href="images/ch-51-36.webp" x="184" y="1582" width="25" height="30"/><image class="c2" href="images/ch-22-36.webp" x="184.5" y="1580" width="24" height="32"/></g>
+<g class="chr" style="--p:3.1s;--d:-1.8s"><image class="c1" href="images/ch-53-37.webp" x="704" y="1673" width="24" height="30"/><image class="c2" href="images/ch-17-37.webp" x="704.0" y="1670" width="24" height="33"/></g>
+<g class="chr" style="--p:2.9s;--d:-1.3s"><image class="c1" href="images/ch-54-36.webp" x="154" y="1690" width="23" height="29"/><image class="c2" href="images/ch-24-36.webp" x="153.0" y="1689" width="25" height="30"/></g>
+<g class="chr" style="--p:2.7s;--d:-0.8s"><image class="c1" href="images/ch-47-38.webp" x="443" y="1715" width="25" height="33"/><image class="c2" href="images/ch-53-38.webp" x="443.0" y="1717" width="25" height="31"/></g>
+<g class="chr" style="--p:2.5s;--d:-0.3s"><image class="c1" href="images/ch-24-37.webp" x="304" y="1767" width="26" height="31"/><image class="c2" href="images/ch-17-37.webp" x="305.0" y="1765" width="24" height="33"/></g>
+<g class="chr" style="--p:2.3s;--d:-2.7s"><image class="c1" href="images/ch-26-37.webp" x="106" y="1795" width="25" height="31"/><image class="c2" href="images/ch-17-37.webp" x="106.5" y="1793" width="24" height="33"/></g>
+<g class="chr" style="--p:2.1s;--d:-2.2s"><image class="c1" href="images/ch-28-37.webp" x="545" y="1805" width="24" height="33"/><image class="c2" href="images/ch-26-37.webp" x="544.5" y="1807" width="25" height="31"/></g>
+</g>
+<g id="zTrees">
+<g class="tree" data-i="0" data-bx="63.6" data-by="157" transform="translate(1228 881)"><image class="stp" href="images/tr-stump.webp" x="51.6" y="120" width="24" height="40" visibility="hidden"/><g class="tb"><image href="images/tr-A.webp" width="135" height="158"/></g></g>
+<g class="tree" data-i="1" data-bx="56.1" data-by="208" transform="translate(1432 865)"><image class="stp" href="images/tr-stump.webp" x="44.1" y="171" width="24" height="40" visibility="hidden"/><g class="tb"><image href="images/tr-B.webp" width="109" height="209"/></g></g>
+<g class="tree" data-i="2" data-bx="63.3" data-by="211" transform="translate(1502 918)"><image class="stp" href="images/tr-stump.webp" x="51.3" y="174" width="24" height="40" visibility="hidden"/><g class="tb"><image href="images/tr-D.webp" width="129" height="212"/></g></g>
+<g class="tree" data-i="3" data-bx="63.4" data-by="211" transform="translate(1381 984)"><image class="stp" href="images/tr-stump.webp" x="51.4" y="174" width="24" height="40" visibility="hidden"/><g class="tb"><image href="images/tr-C.webp" width="129" height="212"/></g></g>
+<g class="tree" data-i="4" data-bx="70.5" data-by="157" transform="translate(1291 1082)"><image class="stp" href="images/tr-stump.webp" x="58.5" y="120" width="24" height="40" visibility="hidden"/><g class="tb"><image href="images/tr-F.webp" width="135" height="158"/></g></g>
+<g class="tree" data-i="5" data-bx="33.5" data-by="113" transform="translate(1354 1198)"><image class="stp" href="images/tr-stump.webp" x="21.5" y="76" width="24" height="40" visibility="hidden"/><g class="tb"><image href="images/tr-G.webp" width="69" height="114"/></g></g>
+<g class="tree" data-i="6" data-bx="56.6" data-by="211" transform="translate(1500 1120)"><image class="stp" href="images/tr-stump.webp" x="44.6" y="174" width="24" height="40" visibility="hidden"/><g class="tb"><image href="images/tr-E.webp" width="110" height="212"/></g></g>
+<g class="tree" data-i="7" data-bx="32.1" data-by="135" transform="translate(1526 1296)"><image class="stp" href="images/tr-stump.webp" x="20.1" y="98" width="24" height="40" visibility="hidden"/><g class="tb"><image href="images/tr-H.webp" width="66" height="136"/></g></g>
+</g>
+<image href="images/tr-sleeve.webp" x="1085" y="860" width="295" height="530"/>
+<g id="zFx"></g>
+<g id="exA" transform="translate(1417 1296)"><image href="images/ex-arm.webp" width="124" height="130"/></g>
+<g id="exB" transform="translate(1354 1332)"><image href="images/ex-body.webp" width="112" height="93"/></g>
+<polygon id="strawHit" points="632,500 748,500 940,1380 828,1380" fill="transparent"/>
+</svg>
         <img class="ha ha-float f1" src="images/float1.webp" width="72" height="34" alt="">
         <img class="ha ha-float f2" src="images/float2.webp" width="128" height="53" alt="">
         <img class="ha ha-ship b" src="images/ship-blue.webp" width="365" height="179" alt="">
@@ -420,6 +472,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <img class="ha ha-drops l" src="images/whale-dropsL.webp" width="800" height="736" alt="">
         <img class="ha ha-drops r" src="images/whale-dropsR.webp" width="800" height="736" alt="">
       </div>
+      <p class="hero-tip" aria-hidden="true">빨대를 꾹 · 나무를 톡 · 공장도 톡 눌러보세요</p>
     </section>
 
     <section class="sec receipt-sec dots" id="receipt" aria-labelledby="h-receipt">
@@ -685,7 +738,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     var N = GX * GY, cell = new Uint8Array(N);
     var BX = GX >> 1, BY = (GY + 1) >> 1, NB = BX * BY;
     var bP = new Uint8Array(NB), dl = new Float32Array(NB), vx = new Float32Array(NB), vy = new Float32Array(NB), ph = new Float32Array(NB), am = new Float32Array(NB), ph2 = new Float32Array(NB), kz = new Float32Array(NB);
-    var blk = [], lite = false, dl0, wx = new Float32Array(NB), wy = new Float32Array(NB), wvx = new Float32Array(NB), wvy = new Float32Array(NB), cycled = false, dtf = 1, force = false;
+    var coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches), blk = [], lite = coarse, dl0, wx = new Float32Array(NB), wy = new Float32Array(NB), wvx = new Float32Array(NB), wvy = new Float32Array(NB), cycled = false, dtf = 1, force = false;
     var ptr = {on:false, x:0, y:0, vx:0, vy:0, t:0, burst:0};
     (function(){
       var bin = atob(MASK), r = 12345;
@@ -713,7 +766,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     function build(){
       ok = false;
       if (!ctx || !imE.complete || !imF.complete || !imE.naturalWidth) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5);
       var sr = stage.getBoundingClientRect(), wr = cupWrap.getBoundingClientRect();
       if (!sr.width || !wr.width) return;
       cv.width = Math.round((wr.width + 40) * dpr); cv.height = Math.round((wr.height + 360) * dpr);
@@ -734,7 +787,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         runI = -1; runLen = 0;
       }
       ctx.globalAlpha = 1;
-      var P = ptr.on ? ptr : null, R = 74 * dpr, R2 = R * R, rad = P && P.burst ? 9 : 3, fr = Math.pow(.93, dtf);
+      var P = ptr.on ? ptr : null, R = 42 * dpr, R2 = R * R, rad = P && P.burst ? 9 : 3, fr = Math.pow(.93, dtf);
       for (var k = 0, n = blk.length; k < n; k++){
         var i = blk[k], t = (p - dl[i]) / LOCAL;
         if (t >= 1) continue;
@@ -904,6 +957,119 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     if (tapEl) tapEl.addEventListener('click', tap);
   })();
 
+
+  /* hero life: coffee level (hold the straw), logging trees, excavator, hourglasses */
+  (function(){
+    var art = document.querySelector('.hero-art'), fz = document.getElementById('fz'), lq = document.getElementById('lq'); if (!art || !fz || !lq) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var FAR = [583, 582, 580, 578, 576, 573, 571, 568, 566, 563, 561, 558, 555, 552, 549, 546, 543, 540, 537, 536, 539, 540, 540, 538, 532, 521, 511, 502, 495, 488, 483, 478, 474, 471, 468, 467, 467, 466, 466, 466, 466, 466, 466, 466, 466, 466, 467, 467, 468, 469, 470, 471, 472, 473, 474, 476, 477, 479, 481, 483, 485, 487, 490, 492, 495, 498, 501, 505, 508, 512, 516, 521, 526, 531, 536, 543, 550, 557, 564, 569, 573, 575, 575, 575, 575, 575], OX = 493, STEP = 8, DMAX = 250;
+    var lqp = lq.querySelector('#lqp'), lqLine = lq.querySelector('#lqLine'), lqBand = lq.querySelector('#lqBand'), strawHit = fz.querySelector('#strawHit');
+    var level = 0, hold = false, lastLv = -1;
+    function ez(p){ return p * p * (3 - 2 * p); }
+    function setLevel(L){
+      if (Math.abs(L - lastLv) < .0005) return; lastLv = L;
+      var D = DMAX * ez(L), px = art.clientWidth / 1600;
+      art.style.setProperty('--wd', (D * px).toFixed(2) + 'px');
+      if (D < .4){ lqp.setAttribute('d', 'M0 0H1600V1897H0Z'); lqLine.setAttribute('opacity', 0); lqBand.setAttribute('opacity', 0); return; }
+      var d = '', i, x;
+      for (i = 0; i < FAR.length; i++){ x = OX + i * STEP; d += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D).toFixed(1); }
+      lqLine.setAttribute('d', d);
+      lqp.setAttribute('d', d + 'L' + (OX + (FAR.length - 1) * STEP) + ' 1500L' + OX + ' 1500Z');
+      var dd = ''; for (i = 0; i < FAR.length; i++){ x = OX + i * STEP; dd += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D + 22).toFixed(1); }
+      for (i = FAR.length - 1; i >= 0; i--){ x = OX + i * STEP; dd += 'L' + x + ' ' + (FAR[i] + D).toFixed(1); }
+      lqBand.setAttribute('d', dd + 'Z');
+      var o = Math.min(1, D / 30); lqLine.setAttribute('opacity', o); lqBand.setAttribute('opacity', .38 * o);
+    }
+    if (strawHit){
+      var pid = null;
+      strawHit.addEventListener('pointerdown', function(e){ hold = true; pid = e.pointerId; try { strawHit.setPointerCapture(e.pointerId); } catch (x) {} kick(); if (e.cancelable) e.preventDefault(); });
+      function up(){ hold = false; kick(); }
+      strawHit.addEventListener('pointerup', up); strawHit.addEventListener('pointercancel', up); strawHit.addEventListener('lostpointercapture', up);
+      strawHit.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    }
+    /* logging trees */
+    var trees = [].slice.call(fz.querySelectorAll('.tree')).map(function(g){
+      return {g: g, tb: g.querySelector('.tb'), stp: g.querySelector('.stp'), bx: +g.dataset.bx, by: +g.dataset.by, st: 0, t0: 0, dir: 1};
+    });
+    var gFx = fz.querySelector('#zFx'), puffs = [];
+    function puff(x, y){
+      for (var i = 0; i < 6; i++){
+        var c = document.createElementNS(NS, 'circle'); c.setAttribute('fill', '#fff3c4'); c.setAttribute('stroke', '#3f210b'); c.setAttribute('stroke-width', 2.5);
+        gFx.appendChild(c); puffs.push({e: c, x: x, y: y, a: -Math.PI * (.1 + .8 * Math.random()), v: 26 + Math.random() * 40, r: 5 + Math.random() * 5, t0: now});
+      }
+    }
+    var now = 0, SHAKE = .45, FALL = .8, LIE = .55, FADE = .45, GONE = 5.2, GROW = .9;
+    function treeT(tr, t){
+      var a = 0, sx = 1, sy = 1, op = 1;
+      if (t < SHAKE){ a = Math.sin(t * 52) * 2.6 * (1 - t / SHAKE) * 1.4; }
+      else if (t < SHAKE + FALL){ var p = (t - SHAKE) / FALL; a = tr.dir * 88 * p * p * p; }
+      else if (t < SHAKE + FALL + LIE){ var q = (t - SHAKE - FALL) / LIE; a = tr.dir * (88 - 5 * Math.sin(Math.min(q * 3, 1) * Math.PI) * (1 - q)); if (!tr.fx){ tr.fx = 1; puff(tr.gx, tr.gy); } }
+      else if (t < SHAKE + FALL + LIE + FADE){ a = tr.dir * 88; op = 1 - (t - SHAKE - FALL - LIE) / FADE; }
+      else if (t < GONE){ op = 0; }
+      else if (t < GONE + GROW){ var g = (t - GONE) / GROW, o = g < .6 ? ez(g / .6) * 1.12 : 1.12 - .12 * ez((g - .6) / .4); sy = o; sx = .7 + .3 * Math.min(1, o); op = 1; }
+      else { tr.st = 0; tr.fx = 0; tr.stp.setAttribute('visibility', 'hidden'); tr.tb.setAttribute('transform', ''); tr.tb.setAttribute('opacity', 1); return; }
+      tr.tb.setAttribute('transform', 'translate(' + tr.bx + ' ' + tr.by + ') rotate(' + a.toFixed(2) + ') scale(' + sx.toFixed(3) + ' ' + sy.toFixed(3) + ') translate(' + (-tr.bx) + ' ' + (-tr.by) + ')');
+      tr.tb.setAttribute('opacity', op.toFixed(2));
+      if (t >= SHAKE + .2 && t < GONE + GROW * .5) tr.stp.setAttribute('visibility', 'visible'); else if (t >= GONE + GROW * .5) tr.stp.setAttribute('visibility', 'hidden');
+    }
+    trees.forEach(function(tr){
+      var m = fz.getBoundingClientRect;
+      tr.tb.addEventListener('pointerdown', function(e){
+        if (tr.st) return;
+        var r = art.getBoundingClientRect(), k = 1600 / r.width, px = (e.clientX - r.left) * k;
+        var tx = +tr.g.getAttribute('transform').match(/translate\(([-\d.]+)/)[1] + tr.bx;
+        tr.dir = px < tx ? 1 : -1; tr.st = 1; tr.t0 = now; tr.fx = 0;
+        var tm = tr.g.getAttribute('transform').match(/translate\(([-\d.]+) ([-\d.]+)/); tr.gx = +tm[1] + tr.bx; tr.gy = +tm[2] + tr.by - 6;
+        try { if (navigator.vibrate) navigator.vibrate(10); } catch (x) {}
+        kick();
+      });
+    });
+    /* excavator + hourglasses */
+    var exA = fz.querySelector('#exA'), exB = fz.querySelector('#exB'), EA = [1417, 1296], EB = [1354, 1332];
+    var hgs = [].slice.call(fz.querySelectorAll('.hg')).map(function(g, n){
+      var t = g.dataset.t.split(',').map(Number), b = g.dataset.b.split(',').map(Number), W = +g.dataset.w, H = +g.dataset.h;
+      var mk = function(id, el){ var cp = fz.querySelector('#' + id), r = cp.firstElementChild; el.setAttribute('clip-path', 'url(#' + id + ')'); return r; };
+      return {g: g, ht: g.querySelector('.ht'), hb: g.querySelector('.hb'), hs: g.querySelector('.hs'), rt: mk('hgc' + (n * 2 + 1), g.querySelector('.ht')), rb: mk('hgc' + (n * 2 + 2), g.querySelector('.hb')), t: t, b: b, W: W, H: H, sy: +g.dataset.s, ph: n * 2.2};
+    });
+    var PER = 7.5;
+    function life(ts){
+      var T = ts / 1000, i;
+      var sw = Math.sin(T * .55), bob = Math.sin(T * 9) * .7;
+      exB.setAttribute('transform', 'translate(' + (EB[0] + sw * 4).toFixed(2) + ' ' + (EB[1] + bob).toFixed(2) + ')');
+      var ang = 2.6 * Math.sin(T * .9) + 1.1 * Math.sin(T * 2.3 + 1);
+      exA.setAttribute('transform', 'translate(' + (EA[0] + sw * 4).toFixed(2) + ' ' + (EA[1] + bob).toFixed(2) + ') rotate(' + ang.toFixed(2) + ' 12 33)');
+      hgs.forEach(function(h){
+        var u = ((T + h.ph) % PER) / PER, fade = u > .92 ? (1 - u) / .08 : (u < .04 ? u / .04 : 1), fl = u > .92 ? 1 - (u - .92) / .08 : 1;
+        var tp = h.t, bt = h.b, lvT = tp[0] + (tp[1] - tp[0]) * u, lvB = bt[1] - (bt[1] - bt[0]) * u * .97;
+        h.rt.setAttribute('x', 0); h.rt.setAttribute('width', h.W); h.rt.setAttribute('y', lvT.toFixed(2)); h.rt.setAttribute('height', Math.max(0, tp[1] - lvT + 1).toFixed(2));
+        h.rb.setAttribute('x', 0); h.rb.setAttribute('width', h.W); h.rb.setAttribute('y', Math.min(bt[1], lvB).toFixed(2)); h.rb.setAttribute('height', Math.max(0, bt[1] - lvB + 1).toFixed(2));
+        h.g.style.opacity = '';
+        var on = u > .03 && u < .94, sx = h.W / 2 + .5;
+        h.hs.setAttribute('d', on ? 'M' + sx + ' ' + h.sy + 'L' + sx + ' ' + lvB.toFixed(1) : '');
+        h.hs.setAttribute('stroke-width', Math.max(1.6, h.W * .035)); h.hs.setAttribute('stroke-dasharray', (h.W * .12).toFixed(1) + ' ' + (h.W * .06).toFixed(1)); h.hs.setAttribute('stroke-dashoffset', (-T * h.W * .5).toFixed(1));
+        h.ht.setAttribute('opacity', u > .92 ? fl : 1); h.hb.setAttribute('opacity', u > .92 ? fl : 1);
+      });
+    }
+    var raf = 0, vis = false, last = 0, tT = 0;
+    function loop(ts){
+      raf = 0; if (!vis) return;
+      var dt = Math.min((ts - last) / 1000, .06); last = ts; now += dt;
+      if (!reduce) life(ts);
+      var target = hold ? 1 : 0, spd = hold ? 1 / 2.4 : 1 / 1.5;
+      if (level !== target){ level += Math.sign(target - level) * spd * dt; if ((target - level) * (hold ? 1 : -1) <= 0) level = target; }
+      setLevel(level);
+      var busy = false;
+      trees.forEach(function(tr){ if (tr.st){ treeT(tr, now - tr.t0); busy = true; } });
+      for (var i = puffs.length - 1; i >= 0; i--){ var p = puffs[i], a = (now - p.t0) / .55; if (a >= 1){ gFx.removeChild(p.e); puffs.splice(i, 1); continue; }
+        p.e.setAttribute('cx', (p.x + Math.cos(p.a) * p.v * a * 1.6).toFixed(1)); p.e.setAttribute('cy', (p.y + Math.sin(p.a) * p.v * a * 1.6 + a * 14).toFixed(1)); p.e.setAttribute('r', (p.r * (1 - a * .5)).toFixed(1)); p.e.setAttribute('opacity', (1 - a).toFixed(2)); }
+      if (!reduce || hold || level > 0 || busy || puffs.length) raf = requestAnimationFrame(loop);
+    }
+    function kick(){ if (!raf && vis){ last = performance.now(); raf = requestAnimationFrame(loop); } }
+    if (!('IntersectionObserver' in window)){ vis = true; kick(); return; }
+    new IntersectionObserver(function(en){ en.forEach(function(e){ vis = e.isIntersecting; art.classList.toggle('live', vis); if (vis) kick(); else { if (raf) cancelAnimationFrame(raf); raf = 0; } }); }, {threshold:0}).observe(art);
+    var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ lastLv = -1; setLevel(level); }, 120); });
+  })();
+
   /* journey: active step, dots, snap */
   (function(){
     var st = document.getElementById('steps'), dn = document.getElementById('stepDots'); if (!st || !dn) return;
@@ -960,8 +1126,9 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
   var nums = [].slice.call(document.querySelectorAll('.num[data-count]'));
   function fmt(v, dec){ return v.toLocaleString('en-US', {minimumFractionDigits:dec, maximumFractionDigits:dec}); }
   function run(el){
-    var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), t0 = null, dur = 1100;
+    var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10), t0 = null, dur = 1100, kk = el.__k = (el.__k || 0) + 1;
     function step(ts){
+      if (el.__k !== kk) return;
       if (t0 === null) t0 = ts;
       var p = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
       el.textContent = fmt(end * e, dec);
@@ -970,17 +1137,27 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     requestAnimationFrame(step);
   }
   if (!reduce && 'IntersectionObserver' in window){
-    var rsec = document.getElementById('receipt'), prt = document.querySelector('.printer');
+    var rsec = document.getElementById('receipt'), prt = document.querySelector('.printer'), rcp = rsec && rsec.querySelector('.receipt');
+    var out = true, tm1 = 0, tm2 = 0, tm3 = 0;
+    function zero(){ nums.forEach(function(el){ el.__k = (el.__k || 0) + 1; el.textContent = fmt(0, parseInt(el.dataset.dec || '0', 10)); }); }
+    function print(){
+      clearTimeout(tm1); clearTimeout(tm2); clearTimeout(tm3);
+      rsec.classList.remove('retract'); void rcp.offsetWidth; rsec.classList.add('printing');
+      tm1 = setTimeout(function(){ rsec.classList.add('done'); }, 2600);
+      tm2 = setTimeout(function(){ nums.forEach(run); }, 2500);
+    }
+    function retract(){
+      clearTimeout(tm1); clearTimeout(tm2); clearTimeout(tm3);
+      rsec.classList.remove('printing', 'done'); void rcp.offsetWidth; rsec.classList.add('retract');
+      zero();
+    }
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if (en.isIntersecting){
-          io.disconnect(); rsec.classList.add('printing');
-          setTimeout(function(){ rsec.classList.add('done'); }, 2600);
-          setTimeout(function(){ nums.forEach(run); }, 2500);
-        }
+        if (en.isIntersecting && en.intersectionRatio >= .3 && out){ out = false; print(); }
+        else if (!en.isIntersecting && !out && en.boundingClientRect.top > 0){ out = true; retract(); }
       });
-    }, {threshold:.3});
-    nums.forEach(function(el){ el.textContent = fmt(0, parseInt(el.dataset.dec || '0', 10)); });
+    }, {threshold:[0, .3]});
+    zero();
     io.observe(prt);
   }
 })();
