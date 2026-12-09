@@ -44,6 +44,7 @@ button{font:inherit;color:inherit}
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:calc(env(safe-area-inset-top) + 4px) 12px 4px 18px;background:#ff55d7;border-bottom:2.5px solid var(--ink)}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand a.home{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .brand b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1;letter-spacing:.005em;white-space:nowrap}
 .brand span{font-size:11.5px;font-weight:800;letter-spacing:.08em;border:2px solid var(--ink);border-radius:99px;padding:1px 8px;background:var(--cream)}
 .menu-btn{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);background:#ff90df;display:grid;place-content:center;gap:4px;cursor:pointer;position:relative}
@@ -71,8 +72,8 @@ h1 .l2{color:var(--bright)}
 .ha-whale,.ha-drops{left:41.875%;top:19.926%;width:33.875%}
 .ha-clip{position:absolute;inset:0}
 .ha-above{clip-path:polygon(40.00% 20.03%,69.38% 20.03%,69.38% 36.64%,68.75% 37.01%,67.19% 37.95%,65.62% 38.75%,64.06% 39.38%,62.50% 39.85%,60.94% 40.33%,59.38% 40.70%,57.81% 40.96%,56.25% 41.17%,54.69% 41.33%,53.12% 41.43%,51.56% 41.43%,50.00% 41.43%,48.44% 41.33%,46.88% 41.22%,45.31% 41.01%,43.75% 40.75%,41.25% 40.59%,40.00% 40.59%)}
-.ha-under{clip-path:polygon(40.00% 42.17%,43.75% 42.01%,45.31% 42.28%,46.88% 42.44%,48.44% 42.54%,50.00% 42.59%,51.56% 42.65%,53.12% 42.59%,54.69% 42.54%,56.25% 42.38%,57.81% 42.17%,59.38% 41.91%,60.94% 41.54%,62.50% 41.12%,64.06% 40.59%,65.62% 39.96%,67.19% 39.27%,68.75% 38.38%,69.38% 38.06%,69.38% 57%,40.00% 57%);mix-blend-mode:multiply;opacity:.7}
-.ha-under .ha-whale{filter:brightness(.62) saturate(.8)}
+.ha-under{clip-path:polygon(40.00% 42.17%,43.75% 42.01%,45.31% 42.28%,46.88% 42.44%,48.44% 42.54%,50.00% 42.59%,51.56% 42.65%,53.12% 42.59%,54.69% 42.54%,56.25% 42.38%,57.81% 42.17%,59.38% 41.91%,60.94% 41.54%,62.50% 41.12%,64.06% 40.59%,65.62% 39.96%,67.19% 39.27%,68.75% 38.38%,69.38% 38.06%,69.38% 82%,40.00% 82%);mix-blend-mode:multiply;opacity:.7}
+.ha-under .ha-whale{filter:brightness(.8) saturate(.9)}
 .ha-straw{left:41.375%;top:26.41%;width:7.312%}
 .ha-whale{transform-origin:52% 92%;animation:breach 4.2s linear infinite}
 .ha-drops{transform-origin:50% 100%}
@@ -117,7 +118,7 @@ h1 .l2{color:var(--bright)}
 @keyframes chHop{0%,52%,100%{transform:translateY(0) rotate(0)}60%{transform:translateY(-15px) rotate(-5deg)}68%{transform:translateY(0) rotate(0)}76%{transform:translateY(-10px) rotate(5deg)}84%{transform:translateY(0) rotate(0)}}
 @keyframes chA{0%{opacity:1}58%{opacity:0}86%{opacity:1}}
 @keyframes chB{0%{opacity:0}58%{opacity:1}86%{opacity:0}}
-.ha-clip,.ha-drops{translate:0 var(--wd,0px)}
+.ha-whale,.ha-drops{translate:0 var(--wd,0px)}
 .hero-tip{position:relative;z-index:3;margin:2px 0 0;padding:10px 0 16px;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 0 rgba(63,33,11,.4)}
 .ha-fac{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
@@ -187,7 +188,7 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .timeline{display:flex;align-items:center;gap:10px;margin-top:20px}
 .timeline .t{flex:1;background:var(--cream);border:2.5px solid var(--ink);border-radius:16px;padding:12px 10px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
 .timeline .t small{display:block;font-size:12px;font-weight:700}
-.timeline .t b{display:block;font-family:var(--display);font-size:34px;line-height:1.1}
+.timeline .t b{display:block;font-family:var(--body);font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.02em}
 .timeline .t.long b{color:var(--red)}
 .timeline .arrow{flex:none;font-family:var(--display);font-size:26px;font-weight:700}
 .cup-wrap{margin-top:14px;position:relative}
@@ -293,6 +294,8 @@ dialog.sheet[open]{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 details{border:2.5px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden}
 summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;cursor:pointer;font-weight:800;list-style:none}
 summary::-webkit-details-marker{display:none}
+summary .sn{display:inline-flex;align-items:center;gap:9px}
+.si{width:22px;height:22px;flex:none}
 summary b{margin-left:auto;font-family:var(--display);font-size:17px}
 summary::after{content:"+";font-weight:800;font-size:18px;margin-left:10px}
 details[open] summary::after{content:"–"}
@@ -327,7 +330,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .cup-wrap{touch-action:pan-y}
 .cup-wrap+.foot-note{margin-top:38px}
 .cup-hint{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.01em;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 1px 0 rgba(63,33,11,.35)}
-.dusting .cup-hint{opacity:.95}
+.waiting .cup-hint{opacity:.95}
 /* ---------- receipt printer ---------- */
 .printer{position:relative;margin-top:26px}
 .slot{position:relative;z-index:3;height:20px;margin:0 -6px;border:2.5px solid var(--ink);border-radius:99px;background:var(--ink);box-shadow:3px 3px 0 rgba(63,33,11,.9)}
@@ -354,8 +357,8 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 /* ---------- foot sheet water ---------- */
 .two>div:first-child{position:relative;overflow:hidden}
 .two>div>*{position:relative;z-index:1}
-.two>div>.water{position:absolute;z-index:0;left:0;right:0;bottom:0;height:0;background:rgba(93,166,232,.42);animation:waterUp 2.4s cubic-bezier(.3,.7,.2,1) .4s both}
-.water::before{content:"";position:absolute;left:0;right:0;top:-8px;height:9px;background:radial-gradient(circle at 8px 9px,rgba(93,166,232,.42) 7px,transparent 7.6px) 0 0/16px 9px repeat-x;animation:wave 1.3s linear infinite}
+.two>div>.water{position:absolute;z-index:0;left:0;right:0;bottom:0;height:0;background:#c1d7f3;animation:waterUp 2.4s cubic-bezier(.3,.7,.2,1) .4s both}
+.water::before{content:"";position:absolute;left:0;right:0;top:-8px;height:10px;background:radial-gradient(circle at 8px 9px,#c1d7f3 7px,transparent 7.6px) 0 0/16px 10px repeat-x;animation:wave 1.3s linear infinite}
 @keyframes waterUp{from{height:0}to{height:84%}}
 @keyframes wave{to{background-position:16px 0}}
 /* ---------- journey v2 ---------- */
@@ -395,7 +398,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 <div class="app" id="top">
 
   <header class="bar">
-    <div class="brand"><b>What You Don't See</b></div>
+    <div class="brand"><a href="./" class="home" aria-label="처음으로"><b>What You Don't See</b></a></div>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
     <nav id="menu" hidden aria-label="페이지 안내">
       <a href="#receipt">영수증 <small>RECEIPT</small></a>
@@ -460,7 +463,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 <g id="zFx"></g>
 <g id="exA" transform="translate(1417 1296)"><image href="images/ex-arm.webp" width="124" height="130"/></g>
 <g id="exB" transform="translate(1354 1332)"><image href="images/ex-body.webp" width="112" height="93"/></g>
-<polygon id="strawHit" points="632,500 748,500 940,1380 828,1380" fill="transparent"/>
+<circle class="ha-hint" id="strawHint" cx="596" cy="30" r="30" fill="none" stroke="#fff" stroke-width="7"/><circle id="strawHit" cx="598" cy="40" r="72" fill="transparent"/>
 </svg>
         <img class="ha ha-float f1" src="images/float1.webp" width="72" height="34" alt="">
         <img class="ha ha-float f2" src="images/float2.webp" width="128" height="53" alt="">
@@ -472,7 +475,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <img class="ha ha-drops l" src="images/whale-dropsL.webp" width="800" height="736" alt="">
         <img class="ha ha-drops r" src="images/whale-dropsR.webp" width="800" height="736" alt="">
       </div>
-      <p class="hero-tip" aria-hidden="true">빨대를 꾹 · 나무를 톡 · 공장도 톡 눌러보세요</p>
+      <p class="hero-tip" aria-hidden="true">빨대 입구를 꾹 · 나무와 공장은 톡 눌러보세요</p>
     </section>
 
     <section class="sec receipt-sec dots" id="receipt" aria-labelledby="h-receipt">
@@ -543,7 +546,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
           </div>
         </div>
         <canvas class="cup-dust" aria-hidden="true"></canvas>
-        <p class="cup-hint" aria-hidden="true">손가락으로 쓸어보세요</p>
+        <p class="cup-hint" aria-hidden="true">톡톡 두드려보세요</p>
       </div>
       <p class="foot-note">일부 일회용 플라스틱 기준의 추정값이에요.</p>
     </section>
@@ -616,11 +619,11 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 <template id="t-supply">
   <p class="big">31<small>단계</small></p>
   <p>커피 한 잔이 완성되기까지 원두뿐 아니라 컵, 홀더, 뚜껑, 빨대의 공급망이 모두 이어져 있어요.</p>
-  <details><summary>원두 <b>8</b></summary><ol><li>재배</li><li>수확</li><li>가공</li><li>선별</li><li>내륙 운송</li><li>수출</li><li>수입</li><li>추출 · 판매</li></ol></details>
-  <details><summary>종이컵 <b>7</b></summary><ol><li>원재료 수확</li><li>목재 칩 · 펄프화</li><li>표백 펄프 제조</li><li>코팅</li><li>컵 성형 · 인쇄</li><li>포장 · 국내 유통</li><li>카페 납품</li></ol></details>
-  <details><summary>컵 홀더 <b>5</b></summary><ol><li>재생 섬유 수집</li><li>재생판지 제조</li><li>성형 · 인쇄</li><li>포장 · 국내 유통</li><li>카페 납품</li></ol></details>
-  <details><summary>플라스틱 뚜껑 <b>6</b></summary><ol><li>원유 · 나프타 정제</li><li>PP 수지 제조</li><li>금형 세팅</li><li>사출성형 공정</li><li>포장 · 국내 유통</li><li>카페 납품</li></ol></details>
-  <details><summary>빨대 <b>5</b></summary><ol><li>PP 수지</li><li>권취 · 접착 공정</li><li>절단 · 규격화</li><li>포장 · 국내 유통</li><li>카페 납품</li></ol></details>
+  <details><summary><span class="sn"><svg class="si" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6.2" ry="9" transform="rotate(35 12 12)" fill="#a8612a" stroke="#3f210b" stroke-width="2"/><path d="M8.2 6.2c3 2 1.6 4.6 3.2 6.4s.6 3.6 3.2 5.2" fill="none" stroke="#3f210b" stroke-width="2" stroke-linecap="round" transform="rotate(0)"/></svg>원두</span> <b>8</b></summary><ol><li>재배</li><li>수확</li><li>가공</li><li>선별</li><li>내륙 운송</li><li>수출</li><li>수입</li><li>추출 · 판매</li></ol></details>
+  <details><summary><span class="sn"><svg class="si" viewBox="0 0 24 24"><path d="M5 6h14l-2 15H7z" fill="#fff" stroke="#3f210b" stroke-width="2" stroke-linejoin="round"/><path d="M5.6 10.5h12.8l-.6 5H6.2z" fill="#ff5ccf" stroke="#3f210b" stroke-width="1.6" stroke-linejoin="round"/><rect x="3.5" y="3.5" width="17" height="3.6" rx="1.8" fill="#ffd21f" stroke="#3f210b" stroke-width="2"/></svg>종이컵</span> <b>7</b></summary><ol><li>원재료 수확</li><li>목재 칩 · 펄프화</li><li>표백 펄프 제조</li><li>코팅</li><li>컵 성형 · 인쇄</li><li>포장 · 국내 유통</li><li>카페 납품</li></ol></details>
+  <details><summary><span class="sn"><svg class="si" viewBox="0 0 24 24"><path d="M5 5h14l-1.6 14.5H6.6z" fill="#f2f1ef" stroke="#3f210b" stroke-width="2" stroke-linejoin="round"/><path d="M5.8 9.5h12.4l-.9 7H6.7z" fill="#ffa23a" stroke="#3f210b" stroke-width="2" stroke-linejoin="round"/></svg>컵 홀더</span> <b>5</b></summary><ol><li>재생 섬유 수집</li><li>재생판지 제조</li><li>성형 · 인쇄</li><li>포장 · 국내 유통</li><li>카페 납품</li></ol></details>
+  <details><summary><span class="sn"><svg class="si" viewBox="0 0 24 24"><ellipse cx="12" cy="14.5" rx="10" ry="5.2" fill="#ffd21f" stroke="#3f210b" stroke-width="2"/><path d="M5 13.5C5 8.5 8 6.5 12 6.5s7 2 7 7" fill="#ffd21f" stroke="#3f210b" stroke-width="2"/><circle cx="12" cy="4.6" r="1.8" fill="#ff5ccf" stroke="#3f210b" stroke-width="1.6"/></svg>플라스틱 뚜껑</span> <b>6</b></summary><ol><li>원유 · 나프타 정제</li><li>PP 수지 제조</li><li>금형 세팅</li><li>사출성형 공정</li><li>포장 · 국내 유통</li><li>카페 납품</li></ol></details>
+  <details><summary><span class="sn"><svg class="si" viewBox="0 0 24 24"><path d="M16.5 2.5 8 21.5" stroke="#3f210b" stroke-width="7" stroke-linecap="round"/><path d="M16.5 2.5 8 21.5" stroke="#ff5ccf" stroke-width="3.4" stroke-linecap="round"/></svg>빨대</span> <b>5</b></summary><ol><li>PP 수지</li><li>권취 · 접착 공정</li><li>절단 · 규격화</li><li>포장 · 국내 유통</li><li>카페 납품</li></ol></details>
   <p class="fine">대표 조건을 기준으로 한 구성이며, 제품에 따라 달라질 수 있어요.</p>
 </template>
 
@@ -731,15 +734,15 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     var stage = cupWrap.querySelector('.cup-stage'), cv = cupWrap.querySelector('.cup-dust'), ctx = cv.getContext && cv.getContext('2d');
     var imE = cupWrap.querySelector('.cup-base'), imF = cupWrap.querySelector('.cup-pile');
     var PH = [['shake',900],['fill',2700],['hold',600],['dust',4300],['void',500],['form',3000],['rest',500]];
-    var CLS = {shake:' s-shake', fill:' s-fill', hold:' pile-on', dust:' pile-on dusting', 'void':' dusting', form:' dusting', rest:' pile-on'};
-    var CLS_FB = {dust:' pile-on fb-out', 'void':' fb-out', form:' pile-on', rest:' pile-on'};
+    var CLS = {shake:' s-shake', fill:' s-fill', hold:' pile-on waiting', dust:' pile-on dusting', 'void':' dusting', form:' dusting', rest:' pile-on'};
+    var CLS_FB = {hold:' pile-on waiting', dust:' pile-on fb-out', 'void':' fb-out', form:' pile-on', rest:' pile-on'};
     var GX = 114, GY = 151, MASK = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVVVUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAAAAAABUVVVVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVVUAAAAAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVVVFQAAAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVVVUFAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVBQAAAAAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVUBAAAAAAAAAAAAAAAAAABQVVVVVVVVVVVVVVVVVQAAAAAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAABVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAABAVVVVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAAABQVVVVVVVVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVBQAAAAAAAABUVVVVVVVVVVVVVVVVVVVVVVVVVVUFAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVVVVVVVVQUAAAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAQAAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAVFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUFAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQEAAAAAVFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVRUAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAQAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVBQAAAABUVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAAAAAAABUVVVVVVVVVVVVVVVVVVVVFQAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVUAAAAAAAAAAAAAAABQVVVVVVVVVVVVVVVVVVVVBQAAAAAAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVUAAAAAAAAAAAAAAABAVVVVVVVVVVVVVVVVVVVVAQAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAA/P////////////////8/AAAAAAAAAAAAAAAAAMD//////////////////wMAAAAAAAAAAAAAAAAA/P////////////////8PAAAAAAAAAAAAAAAAAMD//////////////////wAAAAAAAAAAAAAAAAAA//////////////////8PAAAAAAAAAAAAAAAAAPz//////////////////w8AAAAAAAAAAAAAAADw////////////////////DwAAAAAAAAAAAAAAwP////////////////////8PAAAAAAAAAAAAAAD//////////////////////w8AAAAAAAAAAAAA8P//////////////////////DwAAAAAAAAAAAAD///////////////////////8PAAAAAAAAAAAA8P///////////////////////wMAAAAAAAAAAAD/////////////////////////AwAAAAAAAAAA8P////////////////////////8AAAAAAAAAAAD/////////////////////////PwAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wMAAAAAAAAA8P////////////////////////8/AAAAAAAAAAD//////////////////////////wMAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD8/////////////////////////wAAAAAAAAAAwP////////////////////////8PAAAAAAAAAAD8/////////////////////////wAAAAAAAAAAwP////////////////////////8PAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8AAAAAAAAAAADw/////////////////z//////DwAAAAAAAAAAAP//////////////////AP////8AAAAAAAAAAADw/////////////////w8A////DwAAAAAAAAAAAP//////////////////AAD///8AAAAAAAAAAADw/////////////////w8AAP//DwAAAAAAAAAAAP//////////////////AAAA//8AAAAAAAAAAADA/////////////////w8AAAD/DwAAAAAAAAAAAPz/////////////////AAAAwP8AAAAAAAAAAAAA/////////////////w8AAADAAwAAAAAAAAAAAMD/////////////////AAAAAAAAAAAAAAAAAAAA8P///////////////wMAAAAAAAAAAAAAAAAAAAD8//////////////8/AAAAAAAAAAAAAAAAAAAAAP///////////////wMAAAAAAAAAAAAAAAAAAAAA//////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8PAAAAAAAAAAAAAAAAAAAAAMD//////////////wAAAAAAAAAAAAAAAAAAAAAA9P////////////8PAAAAAAAAAAAAAAAAAAAAAAD//////////////wAAAAAAAAAAAAAAAAAAAAAA8P////////////8PAAAAAAAAAAAAAAAAAAAAAAD//////////////wAAAAAAAAAAAAAAAAAAAAAA8P////////////8PAAAAAAAAAAAAAAAAAAAAAAD/////////////PwAAAAAAAAAAAAAAAAAAAAAAwP////////////8DAAAAAAAAAAAAAAAAAAAAAADw////////////DwAAAAAAAAAAAAAAAAAAAAAAAPz//////////z8AAAAAAAAAAAAAAAAAAAAAAAAA////////////AAAAAAAAAAAAAAAAAAAAAAAAAMD//////////wMAAAAAAAAAAAAAAAAAAAAAAAAAwP////////8DAAAAAAAAAAAAAAAAAAAAAAAAAADA////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD//wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     var idx = 0, el = 0, last = 0, raf = 0, visible = false, ok = false, built = 0, CP = 0, ox = 0, oy = 0, dpr = 1, scl = 1;
     var N = GX * GY, cell = new Uint8Array(N);
     var BX = GX >> 1, BY = (GY + 1) >> 1, NB = BX * BY;
     var bP = new Uint8Array(NB), dl = new Float32Array(NB), vx = new Float32Array(NB), vy = new Float32Array(NB), ph = new Float32Array(NB), am = new Float32Array(NB), ph2 = new Float32Array(NB), kz = new Float32Array(NB);
     var coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches), blk = [], lite = coarse, dl0, wx = new Float32Array(NB), wy = new Float32Array(NB), wvx = new Float32Array(NB), wvy = new Float32Array(NB), cycled = false, dtf = 1, force = false;
-    var ptr = {on:false, x:0, y:0, vx:0, vy:0, t:0, burst:0};
+    var tapped = false, ptr = {on:false, x:0, y:0, vx:0, vy:0, t:0, burst:0};
     (function(){
       var bin = atob(MASK), r = 12345;
       function rnd(){ r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }
@@ -835,7 +838,9 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       raf = 0; if (!visible) return;
       var raw = ts - last; el += Math.min(raw, 200); last = ts;
       var n = PH[idx][0], d = PH[idx][1];
-      if (el >= d){ var ni = (idx + 1) % PH.length; if (PH[ni][0] === 'fill' && cycled) ni++; enter(ni, el - d); n = PH[idx][0]; d = PH[idx][1]; }
+      if (n === 'hold' && !tapped) el = Math.min(el, 80);
+      if (n === 'hold' && tapped) el = d;
+      if (el >= d){ var ni = (idx + 1) % PH.length; if (PH[ni][0] === 'fill' && cycled) ni++; if (PH[ni][0] === 'shake' && cycled) ni = 2; tapped = false; enter(ni, el - d); n = PH[idx][0]; d = PH[idx][1]; }
       dtf = Math.min(raw, 50) / 16.7; force = n === 'dust';
       if (ptr.on && ts - ptr.t > 140){ ptr.on = false; ptr.vx = ptr.vy = 0; }
       var p = Math.min(el / d, 1);
@@ -864,9 +869,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       else { ptr.vx = ptr.vy = 0; }
       ptr.x = nx; ptr.y = ny; ptr.on = true; ptr.t = performance.now(); if (down) ptr.burst = 1;
     }
-    cupWrap.addEventListener('pointermove', function(e){ pp(e, false); });
-    cupWrap.addEventListener('pointerdown', function(e){ pp(e, true); });
-    cupWrap.addEventListener('pointerleave', function(){ ptr.on = false; });
+    cupWrap.addEventListener('pointerdown', function(){ if (PH[idx][0] === 'hold') tapped = true; });
     var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ ok = false; built = 0; }, 200); });
   }
 
@@ -890,15 +893,16 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     }
     function img(name, w, h){ var e = document.createElementNS(NS, 'image'); e.setAttribute('href', 'images/fac-' + name + '.webp'); e.setAttribute('width', w); e.setAttribute('height', h); return e; }
     var LO = mk(FL, 38), UP = mk(FU, 38);
-    var cups = ['cream','blue','green','red','cream','yellow','blue'].map(function(n){ var e = img(n, n === 'red' ? 37 : 36, 48); gF.appendChild(e); return e; });
-    var rolls = [0, 1, 2].map(function(){ var e = img('roll', 45, 35); gF.appendChild(e); return e; });
+    var cups = ['cream','blue','green','red','cream','yellow','blue'].map(function(n){ var e = img(n, n === 'red' ? 37 : 36, 48); gF.appendChild(e); e.tw = img(n, n === 'red' ? 37 : 36, 48); gB.appendChild(e.tw); return e; });
+    var rolls = [0, 1, 2].map(function(){ var e = img('roll', 45, 35); gF.appendChild(e); e.tw = img('roll', 45, 35); gB.appendChild(e.tw); return e; });
     var logs = [0, 1, 2, 3, 4].map(function(){ var e = img('log', 50, 30); gL.appendChild(e); return e; });
     var CUP_SP = LO.total / 7, ROLL_SP = UP.total / 3, V_CUP = 33, V_ROLL = 22;
     function ride(el, P, s, w, h, off, behindAt){
       var k = Math.min(1, s / 14), sc = .55 + .45 * (1 - Math.pow(1 - k, 3)), q = at(P, s);
       el.setAttribute('transform', 'translate(' + (q[0] - w * sc / 2).toFixed(1) + ' ' + (q[1] + off - h * sc).toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
       el.setAttribute('opacity', k.toFixed(2));
-      var want = s > behindAt ? gB : gF; if (el.parentNode !== want) want.appendChild(el);
+      var tw = el.tw; tw.setAttribute('transform', el.getAttribute('transform')); tw.setAttribute('opacity', k.toFixed(2));
+      var bh = s > behindAt; el.setAttribute('visibility', bh ? 'hidden' : 'visible'); tw.setAttribute('visibility', bh ? 'visible' : 'hidden');
     }
     var B0 = [1338, 852], DX = .8023, DY = .5969, SX = B0[0] + 127.2, SY = B0[1] + 98.2, BL = 148, V_LOG = 38, LOG_GAP = .96, ROLLOFF = 62, ACC = 70, CYC = (BL - 14) / V_LOG + Math.sqrt(2 * ROLLOFF / ACC);
     /* slot-machine pull: wait, quick slam down, tiny bounce, hold, spring back with overshoot */
@@ -960,10 +964,12 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 
   /* hero life: coffee level (hold the straw), logging trees, excavator, hourglasses */
   (function(){
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+    var hm = document.querySelector('a.home'); if (hm) hm.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo(0, 0); location.replace(location.pathname + location.search); });
     var art = document.querySelector('.hero-art'), fz = document.getElementById('fz'), lq = document.getElementById('lq'); if (!art || !fz || !lq) return;
     var NS = 'http://www.w3.org/2000/svg';
     var FAR = [583, 582, 580, 578, 576, 573, 571, 568, 566, 563, 561, 558, 555, 552, 549, 546, 543, 540, 537, 536, 539, 540, 540, 538, 532, 521, 511, 502, 495, 488, 483, 478, 474, 471, 468, 467, 467, 466, 466, 466, 466, 466, 466, 466, 466, 466, 467, 467, 468, 469, 470, 471, 472, 473, 474, 476, 477, 479, 481, 483, 485, 487, 490, 492, 495, 498, 501, 505, 508, 512, 516, 521, 526, 531, 536, 543, 550, 557, 564, 569, 573, 575, 575, 575, 575, 575], OX = 493, STEP = 8, DMAX = 250;
-    var lqp = lq.querySelector('#lqp'), lqLine = lq.querySelector('#lqLine'), lqBand = lq.querySelector('#lqBand'), strawHit = fz.querySelector('#strawHit');
+    var strawHint = fz.querySelector('#strawHint'), lqp = lq.querySelector('#lqp'), lqLine = lq.querySelector('#lqLine'), lqBand = lq.querySelector('#lqBand'), strawHit = fz.querySelector('#strawHit');
     var level = 0, hold = false, lastLv = -1;
     function ez(p){ return p * p * (3 - 2 * p); }
     function setLevel(L){
@@ -971,18 +977,18 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       var D = DMAX * ez(L), px = art.clientWidth / 1600;
       art.style.setProperty('--wd', (D * px).toFixed(2) + 'px');
       if (D < .4){ lqp.setAttribute('d', 'M0 0H1600V1897H0Z'); lqLine.setAttribute('opacity', 0); lqBand.setAttribute('opacity', 0); return; }
-      var d = '', i, x;
-      for (i = 0; i < FAR.length; i++){ x = OX + i * STEP; d += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D).toFixed(1); }
-      lqLine.setAttribute('d', d);
+      var d = '', i, x, dl = '';
+      for (i = 0; i < FAR.length; i++){ x = OX + i * STEP; d += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D).toFixed(1); if (i < 80) dl += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D).toFixed(1); }
+      lqLine.setAttribute('d', dl);
       lqp.setAttribute('d', d + 'L' + (OX + (FAR.length - 1) * STEP) + ' 1500L' + OX + ' 1500Z');
-      var dd = ''; for (i = 0; i < FAR.length; i++){ x = OX + i * STEP; dd += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D + 22).toFixed(1); }
-      for (i = FAR.length - 1; i >= 0; i--){ x = OX + i * STEP; dd += 'L' + x + ' ' + (FAR[i] + D).toFixed(1); }
+      var dd = ''; for (i = 0; i < 80; i++){ x = OX + i * STEP; dd += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D + 22).toFixed(1); }
+      for (i = 79; i >= 0; i--){ x = OX + i * STEP; dd += 'L' + x + ' ' + (FAR[i] + D).toFixed(1); }
       lqBand.setAttribute('d', dd + 'Z');
       var o = Math.min(1, D / 30); lqLine.setAttribute('opacity', o); lqBand.setAttribute('opacity', .38 * o);
     }
     if (strawHit){
       var pid = null;
-      strawHit.addEventListener('pointerdown', function(e){ hold = true; pid = e.pointerId; try { strawHit.setPointerCapture(e.pointerId); } catch (x) {} kick(); if (e.cancelable) e.preventDefault(); });
+      strawHit.addEventListener('pointerdown', function(e){ hold = true; pid = e.pointerId; if (strawHint) strawHint.classList.add('off'); try { strawHit.setPointerCapture(e.pointerId); } catch (x) {} kick(); if (e.cancelable) e.preventDefault(); });
       function up(){ hold = false; kick(); }
       strawHit.addEventListener('pointerup', up); strawHit.addEventListener('pointercancel', up); strawHit.addEventListener('lostpointercapture', up);
       strawHit.addEventListener('contextmenu', function(e){ e.preventDefault(); });
