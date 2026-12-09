@@ -171,7 +171,7 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .r-note{margin-top:10px;font-size:12px;line-height:1.5;opacity:.8}
 
 /* cards */
-.cat-sec{background:linear-gradient(var(--pink),var(--cream) 150px)}
+.cat-sec{background:linear-gradient(var(--sky),var(--cream) 150px)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
 .card{position:relative;appearance:none;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:212px;padding:14px 14px 14px;
   border:2.5px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
@@ -266,7 +266,7 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 
 /* source + footer */
-.source{background:linear-gradient(var(--cream),var(--ink) 110px);color:var(--cream);padding-top:120px}
+.source{background:linear-gradient(var(--pink),var(--ink) 120px);color:var(--cream);padding-top:120px}
 .source h2{color:var(--yellow)}
 .source ul{margin-top:16px;list-style:none;display:grid;gap:10px;font-size:13.5px;line-height:1.5}
 .source li{padding-left:16px;position:relative}
@@ -380,7 +380,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 
 
 /* ---------- guess ---------- */
-.guess{background:linear-gradient(var(--sky),var(--lpink) 150px)}
+.guess{background:linear-gradient(var(--pink),var(--sky) 150px)}
 .g-box{margin-top:22px;padding:18px 16px 16px;border:2.5px solid var(--ink);border-radius:20px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
 .g-step{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;opacity:.65}
 .g-q{margin-top:6px;font-size:17px;font-weight:800;line-height:1.45;word-break:keep-all}
@@ -407,6 +407,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .gb em{font-style:normal;font-family:var(--display);font-weight:700;font-size:15px}
 .g-msg{margin-top:12px;font-size:15px;font-weight:800;line-height:1.5;word-break:keep-all}
 .g-sum{text-align:center;padding:8px 0 0}
+.g-hint{margin-top:8px;font-size:13.5px;font-weight:700;opacity:.7}
 .g-sum-t{font-size:19px;font-weight:800;line-height:1.5;word-break:keep-all}
 .g-box[data-done="1"] .g-q,.g-box[data-done="1"] .g-val,.g-box[data-done="1"] .g-range,.g-box[data-done="1"] .g-ends,.g-box[data-done="1"] #gGo,.g-box[data-done="1"] .g-step{display:none}
 .g-box.revealed #gGo,.g-box.revealed .g-range{display:none}
@@ -434,7 +435,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .rc-ov .row>button{background:#fff}
 .rc-ov p{margin-top:8px;font-size:12px;color:var(--cream);opacity:.8}
 /* ---------- my cups ---------- */
-.mine{background:linear-gradient(var(--lpink),var(--butter) 150px)}
+.mine{background:linear-gradient(var(--sky),var(--butter) 150px)}
 .mine-box{margin-top:22px;padding:16px;border:2.5px solid var(--ink);border-radius:20px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .stepper button{flex:none;width:52px;height:52px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;box-shadow:3px 3px 0 var(--ink);font-family:var(--body);font-size:28px;font-weight:800;line-height:1;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -512,7 +513,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .retract .slot::after{animation:led .35s steps(2) 4}
 @keyframes printIn{0%{translate:0 0}8%{translate:0 0}28%{translate:0 -6%}33%{translate:0 -6%}52%{translate:0 -31%}57%{translate:0 -31%}76%{translate:0 -62%}81%{translate:0 -62%}100%{translate:0 -104%}}
 @keyframes printOut{0%{translate:0 -104%}12%{translate:0 -88%}17%{translate:0 -88%}36%{translate:0 -62%}41%{translate:0 -62%}60%{translate:0 -31%}65%{translate:0 -31%}84%{translate:0 -6%}89%{translate:0 -6%}100%{translate:0 0}}
-.receipt-sec.dots{background:color(display-p3 1.000 0.565 0.875) url(images/wallpaper.webp) center/cover no-repeat}
+.receipt-sec.dots{background:linear-gradient(var(--sky),color(display-p3 0.365 0.651 0.910 / 0)) 0 0/100% 170px no-repeat,color(display-p3 1.000 0.565 0.875) url(images/wallpaper.webp) center/cover no-repeat}
 /* ---------- ending ---------- */
 .ending{padding:44px 20px 40px;text-align:center;border-top:3px solid var(--ink)}
 .ending.dots{background:color(display-p3 1.000 0.565 0.875) url(images/wallpaper.webp) center bottom/cover no-repeat}
@@ -567,11 +568,13 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     <div class="brand"><a href="./" class="home" aria-label="처음으로"><b>What You Don't See</b></a></div>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
     <nav id="menu" hidden aria-label="페이지 안내">
-      <a href="#receipt">영수증 <small>RECEIPT</small></a>
+      <a href="#guess">맞혀보기 <small>GUESS</small></a>
       <a href="#items">항목별 보기 <small>ITEMS</small></a>
       <a href="#disposal">폐기 <small>DISPOSAL</small></a>
+      <a href="#mine">내 컵 <small>MY CUPS</small></a>
       <a href="#journey">원두의 여정 <small>JOURNEY</small></a>
-      <a href="#glance">농부의 몫 <small>AT A GLANCE</small></a>
+      <a href="#route">31단계 <small>ROUTE</small></a>
+      <a href="#receipt">영수증 <small>RECEIPT</small></a>
       <a href="#source">데이터 출처 <small>SOURCE</small></a>
     </nav>
   </header>
@@ -647,26 +650,28 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       </div>
     </section>
 
-    <section class="sec receipt-sec dots" id="receipt" aria-labelledby="h-receipt">
-      <p class="eyebrow">Receipt</p>
-      <h2 id="h-receipt">영수증에 찍힌 건<br>가격 하나뿐이에요</h2>
-      <p class="sub">그 뒤에 이만큼의 내역이 더 있어요.</p>
-      <div class="printer"><div class="feed" aria-hidden="true"><img src="images/cup-empty.webp" width="800" height="1060" alt=""></div><div class="slot" aria-hidden="true"></div><div class="paper-wrap">
-      <article class="receipt" aria-label="커피 한 잔의 보이지 않는 내역">
-        <div class="r-head"><b>COFFEE RECEIPT</b><span>OVERVIEW</span></div>
-        <dl class="stats">
-          <div class="stat"><dt>공급망</dt><dd><span class="num" data-count="31">31</span><small>단계</small><em class="eq">컵·홀더·뚜껑·빨대 합산</em></dd></div>
-          <div class="stat"><dt>이동 거리</dt><dd><span class="num" data-count="39900">39,900</span><small>km</small><em class="eq">지구 한 바퀴 거리</em></dd></div>
-          <div class="stat"><dt>물 사용량</dt><dd><span class="num" data-count="350">350</span><small>L</small><em class="eq">2L 생수 175병</em></dd></div>
-          <div class="stat"><dt>탄소 발자국</dt><dd><span class="num" data-count="0.2" data-dec="2">0.20</span><small>kg CO₂e</small><em class="eq">승용차 약 0.8km</em></dd></div>
-          <div class="stat"><dt>농부 몫</dt><dd><span class="num" data-count="5">5</span><small>%</small><em class="eq">₩4,000 중 약 ₩200</em></dd></div>
-          <div class="stat"><dt>폐기 기간</dt><dd><span class="num" data-count="200">200</span><small>년</small><em class="eq" id="eqYear">200년 뒤까지</em></dd></div>
-        </dl>
-        <div class="barcode" aria-hidden="true"></div>
-        <div class="r-total"><span>TOTAL PRICE</span><b>₩4,000</b></div>
-        <p class="r-note">수치는 대표 조건을 기준으로 한 추정값이며, 생산지·운송·제품 구성에 따라 달라질 수 있어요.</p>
-      </article>
-      </div></div>
+    <section class="sec guess" id="guess" aria-labelledby="h-guess">
+      <p class="eyebrow">Guess</p>
+      <h2 id="h-guess">한 잔의 숫자,<br>먼저 맞혀보세요</h2>
+      <p class="sub">슬라이더로 찍고, 정답과 비교해보세요.</p>
+      <div class="g-box" id="gBox">
+        <p class="g-step" id="gStep">1 / 3</p>
+        <p class="g-q" id="gQ"></p>
+        <p class="g-val"><b id="gV">0</b><small id="gU"></small></p>
+        <input class="g-range" id="gR" type="range" aria-label="내 예상">
+        <div class="g-ends"><span id="gMin"></span><span id="gMax"></span></div>
+        <button class="g-btn" id="gGo" type="button">정답 확인</button>
+        <div class="g-ans" id="gAns" hidden>
+          <div class="g-bars"><div class="gb"><i>내 예상</i><span class="gbar me" id="gbMe"></span><em id="gbMeN"></em></div><div class="gb"><i>정답</i><span class="gbar real" id="gbReal"></span><em id="gbRealN"></em></div></div>
+          <p class="g-msg" id="gMsg"></p>
+          <button class="g-btn alt" id="gNext" type="button">다음 질문</button>
+        </div>
+        <div class="g-sum" id="gSum" hidden>
+          <p class="g-sum-t" id="gSumT"></p>
+          <p class="g-hint">정답의 이유는 아래에서 하나씩 볼 수 있어요.</p>
+          <button class="g-btn alt" id="gAgain" type="button">다시 해보기</button>
+        </div>
+      </div>
     </section>
 
     <section class="sec cat-sec" id="items" aria-labelledby="h-items">
@@ -733,29 +738,6 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <p class="sc-hint">시간을 쓱 밀어보세요 · 쓰레기가 차올라요</p>
       </div>
       <p class="foot-note">일부 일회용 플라스틱 기준의 추정값이에요.</p>
-    </section>
-
-    <section class="sec guess" id="guess" aria-labelledby="h-guess">
-      <p class="eyebrow">Guess</p>
-      <h2 id="h-guess">한 잔의 숫자,<br>먼저 맞혀보세요</h2>
-      <p class="sub">슬라이더로 찍고, 정답과 비교해보세요.</p>
-      <div class="g-box" id="gBox">
-        <p class="g-step" id="gStep">1 / 3</p>
-        <p class="g-q" id="gQ"></p>
-        <p class="g-val"><b id="gV">0</b><small id="gU"></small></p>
-        <input class="g-range" id="gR" type="range" aria-label="내 예상">
-        <div class="g-ends"><span id="gMin"></span><span id="gMax"></span></div>
-        <button class="g-btn" id="gGo" type="button">정답 확인</button>
-        <div class="g-ans" id="gAns" hidden>
-          <div class="g-bars"><div class="gb"><i>내 예상</i><span class="gbar me" id="gbMe"></span><em id="gbMeN"></em></div><div class="gb"><i>정답</i><span class="gbar real" id="gbReal"></span><em id="gbRealN"></em></div></div>
-          <p class="g-msg" id="gMsg"></p>
-          <button class="g-btn alt" id="gNext" type="button">다음 질문</button>
-        </div>
-        <div class="g-sum" id="gSum" hidden>
-          <p class="g-sum-t" id="gSumT"></p>
-          <button class="g-btn alt" id="gAgain" type="button">다시 해보기</button>
-        </div>
-      </div>
     </section>
 
     <section class="sec mine" id="mine" aria-labelledby="h-mine">
@@ -827,18 +809,26 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       </div>
     </section>
 
-    <section class="sec glance" id="glance" aria-labelledby="h-glance">
-      <p class="eyebrow">At a glance</p>
-      <h2 id="h-glance">농부에게 돌아가는 몫은<br>소비자 가격의 약 5%예요</h2>
-      <div class="glance-box">
-        <div class="donut" role="img" aria-label="소비자 가격 중 농부 5퍼센트, 로스터와 브랜드 45퍼센트, 그 외 50퍼센트"><b>5%</b></div>
-        <ul class="legend">
-          <li><i style="background:var(--red)"></i>농부 5%</li>
-          <li><i style="background:var(--yellow)"></i>무역 · 물류 · 포장,<br>소매 · 카페 50%</li>
-          <li><i style="background:var(--bright)"></i>로스터 · 브랜드 45%</li>
-        </ul>
-      </div>
-      <button class="btn" data-sheet="labor">자세히 보기 <span aria-hidden="true">→</span></button>
+    <section class="sec receipt-sec dots" id="receipt" aria-labelledby="h-receipt">
+      <p class="eyebrow">Receipt</p>
+      <h2 id="h-receipt">영수증에 찍힌 건<br>가격 하나뿐이에요</h2>
+      <p class="sub">그 뒤에 이만큼의 내역이 더 있어요.</p>
+      <div class="printer"><div class="feed" aria-hidden="true"><img src="images/cup-empty.webp" width="800" height="1060" alt=""></div><div class="slot" aria-hidden="true"></div><div class="paper-wrap">
+      <article class="receipt" aria-label="커피 한 잔의 보이지 않는 내역">
+        <div class="r-head"><b>COFFEE RECEIPT</b><span>OVERVIEW</span></div>
+        <dl class="stats">
+          <div class="stat"><dt>공급망</dt><dd><span class="num" data-count="31">31</span><small>단계</small><em class="eq">컵·홀더·뚜껑·빨대 합산</em></dd></div>
+          <div class="stat"><dt>이동 거리</dt><dd><span class="num" data-count="39900">39,900</span><small>km</small><em class="eq">지구 한 바퀴 거리</em></dd></div>
+          <div class="stat"><dt>물 사용량</dt><dd><span class="num" data-count="350">350</span><small>L</small><em class="eq">2L 생수 175병</em></dd></div>
+          <div class="stat"><dt>탄소 발자국</dt><dd><span class="num" data-count="0.2" data-dec="2">0.20</span><small>kg CO₂e</small><em class="eq">승용차 약 0.8km</em></dd></div>
+          <div class="stat"><dt>농부 몫</dt><dd><span class="num" data-count="5">5</span><small>%</small><em class="eq">₩4,000 중 약 ₩200</em></dd></div>
+          <div class="stat"><dt>폐기 기간</dt><dd><span class="num" data-count="200">200</span><small>년</small><em class="eq" id="eqYear">200년 뒤까지</em></dd></div>
+        </dl>
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="r-total"><span>TOTAL PRICE</span><b>₩4,000</b></div>
+        <p class="r-note">수치는 대표 조건을 기준으로 한 추정값이며, 생산지·운송·제품 구성에 따라 달라질 수 있어요.</p>
+      </article>
+      </div></div>
     </section>
 
     <section class="sec source" id="source" aria-labelledby="h-source">
@@ -854,6 +844,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       </ul>
       <p class="disc">수치는 대표 조건을 기준으로 한 추정값이며, 생산지 · 운송 · 제품 구성에 따라 달라질 수 있어요. 이동 거리는 서울 카페를 도착지로 계산했어요.</p>
     </section>
+
     <section class="ending dots" aria-label="마무리">
       <p>다음 커피 한 잔에서,<br>보이지 않던 것들을 떠올려 보세요.</p>
       <a class="up" href="#top">처음으로 <span aria-hidden="true">↑</span></a>
