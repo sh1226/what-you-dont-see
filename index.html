@@ -188,7 +188,7 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .js .pile-on .cup-pile{--f:50%}
 .s-shake .cup-shake{animation:cupShake .9s cubic-bezier(.36,.07,.19,.97) both}
 .s-fill .cup-pile{animation:pileFill 2.7s cubic-bezier(.33,.55,.3,1) both}
-.cup-dust{position:absolute;left:-20px;top:-170px;width:calc(100% + 40px);height:calc(100% + 190px);display:none;pointer-events:none}
+.cup-dust{position:absolute;left:-20px;top:-170px;width:calc(100% + 40px);height:calc(100% + 360px);display:none;pointer-events:none}
 .dusting .cup-dust{display:block}
 .dusting .cup-shake{visibility:hidden}
 .fb-out .cup-shake{opacity:0;filter:blur(7px);transition:opacity 3.2s ease-in,filter 3.2s ease-in}
@@ -290,7 +290,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .foot-top{position:relative;z-index:1;padding:42px 0 80px}
 .foot-top>p{position:relative;z-index:1;font-size:15px;line-height:1.6}
 .foot-top+.two{position:relative;z-index:2;gap:16px}
-.whale{position:absolute;left:28.3%;bottom:calc(-.0926 * (min(100vw,480px) - 40px));width:39%;aspect-ratio:800/736;pointer-events:none}
+.whale{position:absolute;left:55.5%;bottom:calc(-.0926 * (min(100vw,480px) - 40px));width:39%;aspect-ratio:800/736;pointer-events:none}
 .whale img{position:absolute;inset:0;width:100%;height:auto;transform-origin:52% 92%;animation:sheetBreach 4.2s linear infinite}
 .whale img.dl{transform-origin:50% 100%;translate:-63.75% 49%;animation:splashL 4.2s linear infinite}
 .whale img.dr{transform-origin:50% 100%;translate:13% 31.5%;animation:splashR 4.2s linear infinite}
@@ -597,65 +597,76 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     var CLS_FB = {dust:' pile-on fb-out', 'void':' fb-out', form:'', rest:''};
     var GX = 114, GY = 151, MASK = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVVVUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAAAAAABUVVVVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVVUAAAAAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVVVFQAAAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVVVUFAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVBQAAAAAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVUBAAAAAAAAAAAAAAAAAABQVVVVVVVVVVVVVVVVVQAAAAAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAABVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAABAVVVVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAAABQVVVVVVVVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVBQAAAAAAAABUVVVVVVVVVVVVVVVVVVVVVVVVVVUFAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVVVVVVVVQUAAAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAQAAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAVFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUFAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQEAAAAAVFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVRUAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAQAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVBQAAAABUVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAAAAAAABUVVVVVVVVVVVVVVVVVVVVFQAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVUAAAAAAAAAAAAAAABQVVVVVVVVVVVVVVVVVVVVBQAAAAAAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVUAAAAAAAAAAAAAAABAVVVVVVVVVVVVVVVVVVVVAQAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAA/P////////////////8/AAAAAAAAAAAAAAAAAMD//////////////////wMAAAAAAAAAAAAAAAAA/P////////////////8PAAAAAAAAAAAAAAAAAMD//////////////////wAAAAAAAAAAAAAAAAAA//////////////////8PAAAAAAAAAAAAAAAAAPz//////////////////w8AAAAAAAAAAAAAAADw////////////////////DwAAAAAAAAAAAAAAwP////////////////////8PAAAAAAAAAAAAAAD//////////////////////w8AAAAAAAAAAAAA8P//////////////////////DwAAAAAAAAAAAAD///////////////////////8PAAAAAAAAAAAA8P///////////////////////wMAAAAAAAAAAAD/////////////////////////AwAAAAAAAAAA8P////////////////////////8AAAAAAAAAAAD/////////////////////////PwAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wMAAAAAAAAA8P////////////////////////8/AAAAAAAAAAD//////////////////////////wMAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD8/////////////////////////wAAAAAAAAAAwP////////////////////////8PAAAAAAAAAAD8/////////////////////////wAAAAAAAAAAwP////////////////////////8PAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8AAAAAAAAAAADw/////////////////z//////DwAAAAAAAAAAAP//////////////////AP////8AAAAAAAAAAADw/////////////////w8A////DwAAAAAAAAAAAP//////////////////AAD///8AAAAAAAAAAADw/////////////////w8AAP//DwAAAAAAAAAAAP//////////////////AAAA//8AAAAAAAAAAADA/////////////////w8AAAD/DwAAAAAAAAAAAPz/////////////////AAAAwP8AAAAAAAAAAAAA/////////////////w8AAADAAwAAAAAAAAAAAMD/////////////////AAAAAAAAAAAAAAAAAAAA8P///////////////wMAAAAAAAAAAAAAAAAAAAD8//////////////8/AAAAAAAAAAAAAAAAAAAAAP///////////////wMAAAAAAAAAAAAAAAAAAAAA//////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8PAAAAAAAAAAAAAAAAAAAAAMD//////////////wAAAAAAAAAAAAAAAAAAAAAA9P////////////8PAAAAAAAAAAAAAAAAAAAAAAD//////////////wAAAAAAAAAAAAAAAAAAAAAA8P////////////8PAAAAAAAAAAAAAAAAAAAAAAD//////////////wAAAAAAAAAAAAAAAAAAAAAA8P////////////8PAAAAAAAAAAAAAAAAAAAAAAD/////////////PwAAAAAAAAAAAAAAAAAAAAAAwP////////////8DAAAAAAAAAAAAAAAAAAAAAADw////////////DwAAAAAAAAAAAAAAAAAAAAAAAPz//////////z8AAAAAAAAAAAAAAAAAAAAAAAAA////////////AAAAAAAAAAAAAAAAAAAAAAAAAMD//////////wMAAAAAAAAAAAAAAAAAAAAAAAAAwP////////8DAAAAAAAAAAAAAAAAAAAAAAAAAADA////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD//wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     var idx = 0, el = 0, last = 0, raf = 0, visible = false, ok = false, built = 0, CP = 0, ox = 0, oy = 0, dpr = 1, scl = 1;
-    var N = GX * GY, cell = new Uint8Array(N), dl = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), ph = new Float32Array(N), am = new Float32Array(N), ph2 = new Float32Array(N);
-    var listE = [], listF = [];
+    var N = GX * GY, cell = new Uint8Array(N);
+    var BX = GX >> 1, BY = (GY + 1) >> 1, NB = BX * BY;
+    var bP = new Uint8Array(NB), dl = new Float32Array(NB), vx = new Float32Array(NB), vy = new Float32Array(NB), ph = new Float32Array(NB), am = new Float32Array(NB), ph2 = new Float32Array(NB), kz = new Float32Array(NB);
+    var blk = [], lite = false;
     (function(){
       var bin = atob(MASK), r = 12345;
       function rnd(){ r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; }
-      for (var i = 0; i < N; i++){
-        cell[i] = (bin.charCodeAt(i >> 2) >> ((i & 3) * 2)) & 3;
-        var nx = (i % GX) / GX, ny = Math.floor(i / GX) / GY;
-        dl[i] = .5 * (.5 * ny + .5 * (1 - nx)) + .12 * rnd();
-        vx[i] = 90 + rnd() * 190; vy[i] = 15 + rnd() * 110;
-        ph[i] = rnd() * 6.28; ph2[i] = rnd() * 6.28; am[i] = 6 + rnd() * 16;
-        if (cell[i] & 1){ listE.push(i); listF.push(i); }
+      for (var i = 0; i < N; i++) cell[i] = (bin.charCodeAt(i >> 2) >> ((i & 3) * 2)) & 3;
+      for (var by = 0; by < BY; by++) for (var bx = 0; bx < BX; bx++){
+        var b = by * BX + bx, has = 0, pile = 0;
+        for (var cy = 0; cy < 2; cy++) for (var cx = 0; cx < 2; cx++){
+          var gx = bx * 2 + cx, gy = by * 2 + cy; if (gx >= GX || gy >= GY) continue;
+          var c = cell[gy * GX + gx]; if (c & 1) has = 1; if (c & 2) pile = 1;
+        }
+        var nx = bx / BX, ny = by / BY;
+        /* top-left leaves first, bottom-right last; drifts right and down on the wind */
+        dl[b] = .5 * (.5 * nx + .5 * ny) + .12 * rnd();
+        vx[b] = 90 + rnd() * 190; vy[b] = 20 + rnd() * 120;
+        ph[b] = rnd() * 6.28; ph2[b] = rnd() * 6.28; am[b] = 6 + rnd() * 16;
+        kz[b] = .3 + rnd() * rnd() * .8 + rnd() * .15;
+        bP[b] = pile;
+        if (has) blk.push(b);
       }
     })();
-    var LOCAL = .38;
+    var LOCAL = .38, fN = 0, fT = 0;
     function build(){
       ok = false;
       if (!ctx || !imE.complete || !imF.complete || !imE.naturalWidth) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       var sr = stage.getBoundingClientRect(), wr = cupWrap.getBoundingClientRect();
       if (!sr.width || !wr.width) return;
-      cv.width = Math.round((wr.width + 40) * dpr); cv.height = Math.round((wr.height + 190) * dpr);
+      cv.width = Math.round((wr.width + 40) * dpr); cv.height = Math.round((wr.height + 360) * dpr);
       ox = (sr.left - wr.left + 20) * dpr; oy = (sr.top - wr.top + 170) * dpr;
-      scl = sr.width * dpr / imE.naturalWidth; CP = imE.naturalWidth / GX;
+      scl = sr.width * dpr / imE.naturalWidth;
       built = Math.round(sr.width); ok = true;
     }
-    function draw(list, withPile, p){
+    function draw(withPile, p){
       ctx.clearRect(0, 0, cv.width, cv.height);
-      var sw = imE.naturalWidth / GX, sh = imE.naturalHeight / GY, s0 = sw * scl * 1.04;
-      var runI = -1, runLen = 0, runPile = 0, runRow = 0, runPrev = -2;
+      var W = imE.naturalWidth, H = imE.naturalHeight, bw = W / BX, bh = 2 * H / GY, dw = bw * scl, dh = bh * scl, s0 = dw * 1.04;
+      var runI = -1, runLen = 0, runPile = 0, runPrev = -2;
       function flush(){
         if (runI < 0) return;
-        var gx = runI % GX, gy = (runI / GX) | 0;
-        var x0 = Math.round(ox + gx * sw * scl), x1 = Math.round(ox + (gx + runLen) * sw * scl), y0 = Math.round(oy + gy * sh * scl), y1 = Math.round(oy + (gy + 1) * sh * scl);
-        ctx.drawImage(imE, gx * sw, gy * sh, sw * runLen, sh, x0, y0, x1 - x0, y1 - y0);
-        if (runPile) ctx.drawImage(imF, gx * sw, gy * sh, sw * runLen, sh, x0, y0, x1 - x0, y1 - y0);
+        var bx = runI % BX, by = (runI / BX) | 0, sy = by * bh, sH = Math.min(bh, H - sy);
+        var x0 = Math.round(ox + bx * dw), x1 = Math.round(ox + (bx + runLen) * dw), y0 = Math.round(oy + by * dh), y1 = Math.round(oy + by * dh + sH * scl);
+        ctx.drawImage(imE, bx * bw, sy, bw * runLen, sH, x0, y0, x1 - x0, y1 - y0);
+        if (runPile) ctx.drawImage(imF, bx * bw, sy, bw * runLen, sH, x0, y0, x1 - x0, y1 - y0);
         runI = -1; runLen = 0;
       }
       ctx.globalAlpha = 1;
-      for (var k = 0, n = list.length; k < n; k++){
-        var i = list[k], t = (p - dl[i]) / LOCAL;
+      for (var k = 0, n = blk.length; k < n; k++){
+        var i = blk[k], t = (p - dl[i]) / LOCAL;
         if (t >= 1) continue;
-        var gx = i % GX, gy = (i / GX) | 0, pile = withPile && (cell[i] & 2) ? 1 : 0;
+        var bx = i % BX, by = (i / BX) | 0, pile = withPile && bP[i] ? 1 : 0;
         if (t <= 0){
-          if (runI >= 0 && runPrev === i - 1 && runPile === pile && (runI / GX | 0) === gy){ runLen++; runPrev = i; }
+          if (runI >= 0 && runPrev === i - 1 && runPile === pile && (runI / BX | 0) === by){ runLen++; runPrev = i; }
           else { flush(); runI = i; runLen = 1; runPile = pile; runPrev = i; }
           continue;
         }
-        var a = Math.pow(t, 1.6), b = Math.pow(t, 1.35);
-        var al = t < .3 ? 1 : Math.pow(1 - (t - .3) / .7, 1.4); if (al < .03) continue;
-        var x = ox + gx * sw * scl + (vx[i] * a + Math.sin(t * 6 + ph[i]) * am[i] * t) * dpr;
-        var y = oy + gy * sh * scl - (vy[i] * b + Math.sin(t * 4.3 + ph2[i]) * am[i] * .6 * t) * dpr;
-        var sz = s0 * (1 - .8 * Math.pow(t, .8));
+        if (lite && (i & 1)) continue;
+        var al = t < .3 ? 1 : 1 - (t - .3) / .7; if (al < .04) continue; al = al * al;
+        var a = t * t * Math.sqrt(t), b = Math.pow(t, 1.35), q = t * 4; if (q > 1) q = 1;
+        var x = ox + bx * dw + (vx[i] * a + Math.sin(t * 6 + ph[i]) * am[i] * t) * dpr;
+        var y = oy + by * dh + (vy[i] * b + Math.sin(t * 4.3 + ph2[i]) * am[i] * .6 * t) * dpr;
+        var sz = s0 * (1 + (kz[i] - 1) * q) * (1 - .6 * t);
+        var sy = by * bh, sH = Math.min(bh, H - sy);
         flush(); ctx.globalAlpha = al;
-        ctx.drawImage(imE, gx * sw, gy * sh, sw, sh, x, y, sz, sz);
-        if (pile) ctx.drawImage(imF, gx * sw, gy * sh, sw, sh, x, y, sz, sz);
-        ctx.globalAlpha = 1;
+        ctx.drawImage(imE, bx * bw, sy, bw, sH, x, y, sz, sz * sH / bh);
+        if (pile) ctx.drawImage(imF, bx * bw, sy, bw, sH, x, y, sz, sz * sH / bh);
       }
-      flush(); ctx.globalAlpha = 1;
+      ctx.globalAlpha = 1; flush();
     }
     function enter(i, carry){
       idx = i; el = carry || 0;
@@ -666,11 +677,14 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     }
     function frame(ts){
       raf = 0; if (!visible) return;
-      el += Math.min(ts - last, 200); last = ts;
+      var raw = ts - last; el += Math.min(raw, 200); last = ts;
       var n = PH[idx][0], d = PH[idx][1];
       if (el >= d){ enter((idx + 1) % PH.length, el - d); n = PH[idx][0]; d = PH[idx][1]; }
       var p = Math.min(el / d, 1);
-      if (ok){ if (n === 'dust') draw(listF, true, p); else if (n === 'form') draw(listE, false, 1 - p); }
+      if (ok && (n === 'dust' || n === 'form')){
+        if (!lite && raw < 200){ fN++; fT += raw; if (fN >= 24){ if (fT / fN > 26) lite = true; fN = 0; fT = 0; } }
+        if (n === 'dust') draw(true, p); else draw(false, 1 - p);
+      }
       raf = requestAnimationFrame(frame);
     }
     function start(){ if (raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
@@ -718,18 +732,28 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       var want = s > behindAt ? gB : gF; if (el.parentNode !== want) want.appendChild(el);
     }
     var B0 = [1338, 852], DX = .8023, DY = .5969, SX = B0[0] + 127.2, SY = B0[1] + 98.2, BL = 148, V_LOG = 38, LOG_GAP = .96, ROLLOFF = 62, ACC = 70, CYC = (BL - 14) / V_LOG + Math.sqrt(2 * ROLLOFF / ACC);
+    /* slot-machine pull: wait, quick slam down, tiny bounce, hold, spring back with overshoot */
+    var LT = 2.7, PULL = 36;
+    function lev(t){
+      var u = ((t % LT) + LT) % LT;
+      if (u < .8) return 0;
+      if (u < .91){ var x = (u - .8) / .11; return PULL * x * x; }
+      if (u < 1.04){ var y = (u - .91) / .13; return PULL - 6 * Math.sin(Math.PI * y); }
+      if (u < 1.6) return PULL;
+      var tau = u - 1.6; return tau > .8 ? 0 : PULL * Math.exp(-9 * tau) * Math.cos(15 * tau);
+    }
     function draw(t){
-      for (var i = 0; i < 7; i++) ride(cups[i], LO, (V_CUP * t + i * CUP_SP) % LO.total, cups[i].getAttribute('width') * 1, 48, 7, LO.orig - 12);
-      for (i = 0; i < 3; i++) ride(rolls[i], UP, (V_ROLL * t + i * ROLL_SP) % UP.total, 45, 35, 9, UP.orig - 12);
+      for (var i = 0; i < 7; i++) ride(cups[i], LO, (V_CUP * t + i * CUP_SP) % LO.total, cups[i].getAttribute('width') * 1, 48, 7, LO.orig - 28);
+      for (i = 0; i < 3; i++) ride(rolls[i], UP, (V_ROLL * t + i * ROLL_SP) % UP.total, 45, 35, 9, UP.orig - 26);
       for (i = 0; i < 5; i++){
-        var u = ((t - i * LOG_GAP) % CYC + CYC) % CYC, onBelt = (BL - 14) / V_LOG, s, ang = 0, op = 1, sc = 1;
-        if (u <= onBelt){ s = 7 + u * V_LOG; ang = Math.sin(u * 7 + i) * 3.5; if (s < 20){ op = (s - 7) / 13; sc = .6 + .4 * op; } }
-        else { var tau = u - onBelt, ex = .5 * ACC * tau * tau, f = ex / ROLLOFF; s = 7 + (BL - 14) + ex; ang = -ex / 9 * 28; op = f < .55 ? 1 : Math.max(0, 1 - (f - .55) / .45); sc = 1 - .25 * f; }
-        var cx = SX - DX * s, cy = SY - DY * s - (u > onBelt ? 0 : Math.abs(Math.sin(u * 6 + i)) * 1.2);
-        logs[i].setAttribute('transform', 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + sc.toFixed(3) + ') translate(-25 -15)');
+        var u = ((t - i * LOG_GAP) % CYC + CYC) % CYC, onBelt = (BL - 14) / V_LOG, s, op = 1;
+        if (u <= onBelt){ s = 7 + u * V_LOG; if (s < 20) op = (s - 7) / 13; }
+        else { var tau = u - onBelt, ex = .5 * ACC * tau * tau, f = ex / ROLLOFF; s = 7 + (BL - 14) + ex; op = f < .55 ? 1 : Math.max(0, 1 - (f - .55) / .45); }
+        var cx = SX - DX * s, cy = SY - DY * s;
+        logs[i].setAttribute('transform', 'translate(' + (cx - 25).toFixed(1) + ' ' + (cy - 15).toFixed(1) + ')');
         logs[i].setAttribute('opacity', op.toFixed(2));
       }
-      lever.setAttribute('transform', 'rotate(' + (17 * Math.sin(t * 2.2) + 4).toFixed(1) + ' 1442.5 637.5)');
+      lever.setAttribute('transform', 'rotate(' + lev(t).toFixed(1) + ' 1442.5 637.5)');
     }
     draw(1.5);
     if (reduce || !('IntersectionObserver' in window)) return;
