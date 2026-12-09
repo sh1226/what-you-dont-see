@@ -72,7 +72,8 @@ h1 .l2{color:var(--bright)}
 .ha-whale,.ha-drops{left:41.875%;top:19.926%;width:33.875%}
 .ha-clip{position:absolute;inset:0}
 .ha-above{clip-path:polygon(40.00% 20.03%,69.38% 20.03%,69.38% 36.64%,68.75% 37.01%,67.19% 37.95%,65.62% 38.75%,64.06% 39.38%,62.50% 39.85%,60.94% 40.33%,59.38% 40.70%,57.81% 40.96%,56.25% 41.17%,54.69% 41.33%,53.12% 41.43%,51.56% 41.43%,50.00% 41.43%,48.44% 41.33%,46.88% 41.22%,45.31% 41.01%,43.75% 40.75%,41.25% 40.59%,40.00% 40.59%)}
-.ha-under{clip-path:polygon(40.00% 42.17%,43.75% 42.01%,45.31% 42.28%,46.88% 42.44%,48.44% 42.54%,50.00% 42.59%,51.56% 42.65%,53.12% 42.59%,54.69% 42.54%,56.25% 42.38%,57.81% 42.17%,59.38% 41.91%,60.94% 41.54%,62.50% 41.12%,64.06% 40.59%,65.62% 39.96%,67.19% 39.27%,68.75% 38.38%,69.38% 38.06%,69.38% 82%,40.00% 82%);mix-blend-mode:multiply;opacity:.7}
+.ha-mid{clip-path:polygon(40.00% 42.17%,43.75% 42.01%,45.31% 42.28%,46.88% 42.44%,48.44% 42.54%,50.00% 42.59%,51.56% 42.65%,53.12% 42.59%,54.69% 42.54%,56.25% 42.38%,57.81% 42.17%,59.38% 41.91%,60.94% 41.54%,62.50% 41.12%,64.06% 40.59%,65.62% 39.96%,67.19% 39.27%,68.75% 38.38%,69.38% 38.06%,69.38% calc(38.06% + var(--dp,0%)),68.75% calc(38.38% + var(--dp,0%)),67.19% calc(39.27% + var(--dp,0%)),65.62% calc(39.96% + var(--dp,0%)),64.06% calc(40.59% + var(--dp,0%)),62.50% calc(41.12% + var(--dp,0%)),60.94% calc(41.54% + var(--dp,0%)),59.38% calc(41.91% + var(--dp,0%)),57.81% calc(42.17% + var(--dp,0%)),56.25% calc(42.38% + var(--dp,0%)),54.69% calc(42.54% + var(--dp,0%)),53.12% calc(42.59% + var(--dp,0%)),51.56% calc(42.65% + var(--dp,0%)),50.00% calc(42.59% + var(--dp,0%)),48.44% calc(42.54% + var(--dp,0%)),46.88% calc(42.44% + var(--dp,0%)),45.31% calc(42.28% + var(--dp,0%)),43.75% calc(42.01% + var(--dp,0%)),40.00% calc(42.17% + var(--dp,0%)))}
+.ha-under{clip-path:polygon(40.00% calc(42.17% + var(--dp,0%)),43.75% calc(42.01% + var(--dp,0%)),45.31% calc(42.28% + var(--dp,0%)),46.88% calc(42.44% + var(--dp,0%)),48.44% calc(42.54% + var(--dp,0%)),50.00% calc(42.59% + var(--dp,0%)),51.56% calc(42.65% + var(--dp,0%)),53.12% calc(42.59% + var(--dp,0%)),54.69% calc(42.54% + var(--dp,0%)),56.25% calc(42.38% + var(--dp,0%)),57.81% calc(42.17% + var(--dp,0%)),59.38% calc(41.91% + var(--dp,0%)),60.94% calc(41.54% + var(--dp,0%)),62.50% calc(41.12% + var(--dp,0%)),64.06% calc(40.59% + var(--dp,0%)),65.62% calc(39.96% + var(--dp,0%)),67.19% calc(39.27% + var(--dp,0%)),68.75% calc(38.38% + var(--dp,0%)),69.38% calc(38.06% + var(--dp,0%)),69.38% 82%,40.00% 82%);mix-blend-mode:multiply;opacity:.7}
 .ha-under .ha-whale{filter:brightness(.8) saturate(.9)}
 .ha-straw{left:41.375%;top:26.41%;width:7.312%}
 .ha-whale{transform-origin:52% 92%;animation:breach 4.2s linear infinite}
@@ -119,6 +120,7 @@ h1 .l2{color:var(--bright)}
 @keyframes chA{0%{opacity:1}58%{opacity:0}86%{opacity:1}}
 @keyframes chB{0%{opacity:0}58%{opacity:1}86%{opacity:0}}
 .ha-whale,.ha-drops{translate:0 var(--wd,0px)}
+.ha-drops{filter:opacity(var(--dv,1))}
 .hero-tip{position:relative;z-index:3;margin:2px 0 0;padding:10px 0 16px;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 0 rgba(63,33,11,.4)}
 .ha-fac{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
@@ -127,6 +129,11 @@ h1 .l2{color:var(--bright)}
 h1 .l1{animation:pop-in .75s cubic-bezier(.3,1.35,.5,1) .08s both}
 h1 .l2{animation:pop-in .75s cubic-bezier(.3,1.35,.5,1) .2s both}
 .hero p.lead{animation:rise .7s cubic-bezier(.2,.8,.2,1) .38s both}
+.ldbar{position:fixed;left:0;right:0;top:0;z-index:99;height:4px;background:rgba(63,33,11,.12);transition:opacity .4s .15s;pointer-events:none}
+.ldbar i{display:block;height:100%;width:38%;background:var(--ink);border-radius:0 4px 4px 0;animation:ldMove 1.1s ease-in-out infinite}
+.ldbar.done{opacity:0}
+@keyframes ldMove{0%{margin-left:-38%}100%{margin-left:100%}}
+.js:not(.hero-ready) .hero-art{opacity:0;animation:none}
 .hero-art{animation:rise .9s cubic-bezier(.2,.8,.2,1) .25s both}
 
 /* ---------- sections ---------- */
@@ -191,7 +198,7 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .timeline .t b{display:block;font-family:var(--body);font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-.02em}
 .timeline .t.long b{color:var(--red)}
 .timeline .arrow{flex:none;font-family:var(--display);font-size:26px;font-weight:700}
-.cup-wrap{margin-top:14px;position:relative}
+.cup-wrap{margin-top:34px;position:relative}
 .cup-stage{position:relative;width:78%;max-width:340px;margin:0 auto;translate:-7.8% 0}
 .cup-shake{position:relative;transform-origin:52% 92%;transition:opacity 2.4s ease-out,filter 2.4s ease-out}
 .cup-shake img{display:block;width:100%;height:auto}
@@ -395,6 +402,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 </style>
 </head>
 <body>
+<div class="ldbar" id="ldbar" aria-hidden="true"><i></i></div>
 <div class="app" id="top">
 
   <header class="bar">
@@ -469,9 +477,11 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <img class="ha ha-float f2" src="images/float2.webp" width="128" height="53" alt="">
         <img class="ha ha-ship b" src="images/ship-blue.webp" width="365" height="179" alt="">
         <img class="ha ha-ship p" src="images/ship-pink.webp" width="363" height="191" alt="">
+        <div class="ha-clip ha-mid" aria-hidden="true"><img class="ha ha-whale" src="images/whale-body.webp" width="800" height="736" alt=""></div>
         <div class="ha-clip ha-under" aria-hidden="true"><img class="ha ha-whale" src="images/whale-body.webp" width="800" height="736" alt=""></div>
         <div class="ha-clip ha-above" aria-hidden="true"><img class="ha ha-whale" src="images/whale-body.webp" width="800" height="736" alt=""></div>
         <img class="ha ha-straw" src="images/straw-front.webp" width="117" height="399" alt="">
+        <svg class="ha-fac" id="sa" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="sac"><rect id="sar" x="690" y="784" width="150" height="0"/></clipPath></defs><image href="images/straw-air.webp" x="690" y="770" width="150" height="240" clip-path="url(#sac)"/></svg>
         <img class="ha ha-drops l" src="images/whale-dropsL.webp" width="800" height="736" alt="">
         <img class="ha ha-drops r" src="images/whale-dropsR.webp" width="800" height="736" alt="">
       </div>
@@ -533,11 +543,6 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     <section class="sec disposal" id="disposal" aria-labelledby="h-disposal">
       <p class="eyebrow">Disposal</p>
       <h2 id="h-disposal">사용은 20분,<br>분해는 최대 200년이 걸려요</h2>
-      <div class="timeline" role="group" aria-label="사용 시간과 분해 시간 비교">
-        <div class="t"><small>사용 시간</small><b>20분</b></div>
-        <span class="arrow" aria-hidden="true">→</span>
-        <div class="t long"><small>분해 시간 (최대)</small><b>200년</b></div>
-      </div>
       <div class="cup-wrap" id="cupWrap" role="img" aria-label="뚜껑과 빨대가 달린 컵. 바닥에 버려진 컵이 가득 쌓여 있다">
         <div class="cup-stage">
           <div class="cup-shake">
@@ -740,7 +745,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     var idx = 0, el = 0, last = 0, raf = 0, visible = false, ok = false, built = 0, CP = 0, ox = 0, oy = 0, dpr = 1, scl = 1;
     var N = GX * GY, cell = new Uint8Array(N);
     var BX = GX >> 1, BY = (GY + 1) >> 1, NB = BX * BY;
-    var bP = new Uint8Array(NB), dl = new Float32Array(NB), vx = new Float32Array(NB), vy = new Float32Array(NB), ph = new Float32Array(NB), am = new Float32Array(NB), ph2 = new Float32Array(NB), kz = new Float32Array(NB);
+    var bP = new Uint8Array(NB), dl = new Float32Array(NB), vx = new Float32Array(NB), vy = new Float32Array(NB), ph = new Float32Array(NB), am = new Float32Array(NB), ph2 = new Float32Array(NB), kz = new Float32Array(NB), sp = new Float32Array(NB), gy = new Float32Array(NB), rn = new Float32Array(NB);
     var coarse = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches), blk = [], lite = coarse, dl0, wx = new Float32Array(NB), wy = new Float32Array(NB), wvx = new Float32Array(NB), wvy = new Float32Array(NB), cycled = false, dtf = 1, force = false;
     var tapped = false, ptr = {on:false, x:0, y:0, vx:0, vy:0, t:0, burst:0};
     (function(){
@@ -756,7 +761,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         var nx = bx / BX, ny = by / BY;
         /* top-left leaves first, bottom-right last; drifts right and down on the wind */
         dl[b] = .5 * (.5 * nx + .5 * ny) + .12 * rnd();
-        vx[b] = 90 + rnd() * 190; vy[b] = 20 + rnd() * 120;
+        vx[b] = 90 + rnd() * 190; vy[b] = 20 + rnd() * 120; sp[b] = 90 + rnd() * 200; gy[b] = 15 + rnd() * 70; rn[b] = rnd();
         ph[b] = rnd() * 6.28; ph2[b] = rnd() * 6.28; am[b] = 6 + rnd() * 16;
         kz[b] = .3 + rnd() * rnd() * .8 + rnd() * .15;
         bP[b] = pile;
@@ -765,6 +770,18 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     })();
     dl0 = new Float32Array(dl);
     var LOCAL = .38, fN = 0, fT = 0;
+    /* scatter outward from the touch point: nearest blocks leave first and fly away from it */
+    function aim(tx, ty){
+      var W = 800, H = 1060, far = 0, d, b, bx, by;
+      for (b = 0; b < NB; b++){ bx = (b % BX) / BX - tx; by = ((b / BX) | 0) / BY - ty; d = Math.hypot(bx * W, by * H); if (d > far) far = d; }
+      for (b = 0; b < NB; b++){
+        bx = ((b % BX) + .5) / BX - tx; by = (((b / BX) | 0) + .5) / BY - ty;
+        var dx = bx * W, dy = by * H, dd = Math.hypot(dx, dy) + .001, f = dd / far, ux = dx / dd, uy = dy / dd, sv = sp[b] * (1.5 - .75 * f);
+        dl0[b] = .5 * f + .12 * rn[b];
+        vx[b] = ux * sv + (rn[b] - .5) * 40; vy[b] = uy * sv + gy[b];
+      }
+      dl.set(dl0);
+    }
     function resetWind(){ wx.fill(0); wy.fill(0); wvx.fill(0); wvy.fill(0); dl.set(dl0); }
     function build(){
       ok = false;
@@ -869,7 +886,12 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       else { ptr.vx = ptr.vy = 0; }
       ptr.x = nx; ptr.y = ny; ptr.on = true; ptr.t = performance.now(); if (down) ptr.burst = 1;
     }
-    cupWrap.addEventListener('pointerdown', function(){ if (PH[idx][0] === 'hold') tapped = true; });
+    cupWrap.addEventListener('pointerdown', function(e){
+      if (PH[idx][0] !== 'hold') return;
+      var sr = stage.getBoundingClientRect();
+      aim(Math.max(0, Math.min(1, (e.clientX - sr.left) / sr.width)), Math.max(0, Math.min(1, (e.clientY - sr.top) / sr.height)));
+      tapped = true;
+    });
     var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ ok = false; built = 0; }, 200); });
   }
 
@@ -966,19 +988,24 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
   (function(){
     try { history.scrollRestoration = 'manual'; } catch (e) {}
     var hm = document.querySelector('a.home'); if (hm) hm.addEventListener('click', function(e){ e.preventDefault(); window.scrollTo(0, 0); location.replace(location.pathname + location.search); });
+    (function(){
+      var bar = document.getElementById('ldbar'), im = document.querySelector('.ha-base'), fin = 0;
+      function go(){ if (fin) return; fin = 1; document.documentElement.classList.add('hero-ready'); if (bar){ bar.classList.add('done'); setTimeout(function(){ bar.parentNode && bar.parentNode.removeChild(bar); }, 900); } }
+      if (!im || (im.complete && im.naturalWidth)) go(); else { im.addEventListener('load', go); im.addEventListener('error', go); setTimeout(go, 6000); }
+    })();
     var art = document.querySelector('.hero-art'), fz = document.getElementById('fz'), lq = document.getElementById('lq'); if (!art || !fz || !lq) return;
     var NS = 'http://www.w3.org/2000/svg';
-    var FAR = [583, 582, 580, 578, 576, 573, 571, 568, 566, 563, 561, 558, 555, 552, 549, 546, 543, 540, 537, 536, 539, 540, 540, 538, 532, 521, 511, 502, 495, 488, 483, 478, 474, 471, 468, 467, 467, 466, 466, 466, 466, 466, 466, 466, 466, 466, 467, 467, 468, 469, 470, 471, 472, 473, 474, 476, 477, 479, 481, 483, 485, 487, 490, 492, 495, 498, 501, 505, 508, 512, 516, 521, 526, 531, 536, 543, 550, 557, 564, 569, 573, 575, 575, 575, 575, 575], OX = 493, STEP = 8, DMAX = 250;
-    var strawHint = fz.querySelector('#strawHint'), lqp = lq.querySelector('#lqp'), lqLine = lq.querySelector('#lqLine'), lqBand = lq.querySelector('#lqBand'), strawHit = fz.querySelector('#strawHit');
+    var FAR = [604, 593, 580, 566, 556, 549, 542, 536, 530, 525, 521, 517, 513, 509, 506, 502, 499, 497, 494, 491, 489, 487, 485, 483, 481, 479, 478, 476, 475, 474, 473, 472, 471, 470, 469, 468, 468, 467, 467, 467, 466, 466, 466, 466, 466, 466, 467, 467, 468, 468, 469, 470, 470, 471, 472, 473, 475, 476, 477, 479, 481, 482, 486, 489, 493, 497, 501, 505, 508, 512, 516, 521, 526, 531, 536, 543, 550, 557, 564, 569, 573, 575, 575, 575, 575, 575], OX = 493, STEP = 8, DMAX = 200;
+    var sar = document.getElementById('sar'), strawHint = fz.querySelector('#strawHint'), lqp = lq.querySelector('#lqp'), lqLine = lq.querySelector('#lqLine'), lqBand = lq.querySelector('#lqBand'), strawHit = fz.querySelector('#strawHit');
     var level = 0, hold = false, lastLv = -1;
     function ez(p){ return p * p * (3 - 2 * p); }
     function setLevel(L){
       if (Math.abs(L - lastLv) < .0005) return; lastLv = L;
       var D = DMAX * ez(L), px = art.clientWidth / 1600;
-      art.style.setProperty('--wd', (D * px).toFixed(2) + 'px');
+      art.style.setProperty('--wd', (D * px).toFixed(2) + 'px'); art.style.setProperty('--dp', (D / 18.97).toFixed(3) + '%'); sar.setAttribute('height', Math.max(0, D - 3).toFixed(1)); art.style.setProperty('--dv', Math.max(0, 1 - D / 30).toFixed(2));
       if (D < .4){ lqp.setAttribute('d', 'M0 0H1600V1897H0Z'); lqLine.setAttribute('opacity', 0); lqBand.setAttribute('opacity', 0); return; }
       var d = '', i, x, dl = '';
-      for (i = 0; i < FAR.length; i++){ x = OX + i * STEP; d += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D).toFixed(1); if (i < 80) dl += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D).toFixed(1); }
+      for (i = 0; i < FAR.length; i++){ x = OX + i * STEP; d += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D).toFixed(1); if (i >= 3 && i < 80) dl += (i > 3 ? 'L' : 'M') + x + ' ' + (FAR[i] + D).toFixed(1); }
       lqLine.setAttribute('d', dl);
       lqp.setAttribute('d', d + 'L' + (OX + (FAR.length - 1) * STEP) + ' 1500L' + OX + ' 1500Z');
       var dd = ''; for (i = 0; i < 80; i++){ x = OX + i * STEP; dd += (i ? 'L' : 'M') + x + ' ' + (FAR[i] + D + 22).toFixed(1); }
@@ -988,8 +1015,8 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     }
     if (strawHit){
       var pid = null;
-      strawHit.addEventListener('pointerdown', function(e){ hold = true; pid = e.pointerId; if (strawHint) strawHint.classList.add('off'); try { strawHit.setPointerCapture(e.pointerId); } catch (x) {} kick(); if (e.cancelable) e.preventDefault(); });
-      function up(){ hold = false; kick(); }
+      strawHit.addEventListener('pointerdown', function(e){ hold = true; pid = e.pointerId; try { if (navigator.vibrate) navigator.vibrate(14); } catch (x) {} if (strawHint) strawHint.classList.add('off'); try { strawHit.setPointerCapture(e.pointerId); } catch (x) {} kick(); if (e.cancelable) e.preventDefault(); });
+      function up(){ if (hold){ try { if (navigator.vibrate) navigator.vibrate(8); } catch (x) {} } hold = false; kick(); }
       strawHit.addEventListener('pointerup', up); strawHit.addEventListener('pointercancel', up); strawHit.addEventListener('lostpointercapture', up);
       strawHit.addEventListener('contextmenu', function(e){ e.preventDefault(); });
     }
@@ -1097,7 +1124,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 
   /* unified section reveal */
   if (!reduce && 'IntersectionObserver' in window){
-    var RV = [['.sec .eyebrow',0],['.sec h2',.07],['.sec .sub',.14],['.timeline',.2],['.cards .card',-1],['.steps-wrap',.2],['.glance-box',.2],['.glance .btn',.3],['.source ul',.2],['.source .disc',.28],['.foot-note',.1],['.ending p',0],['.ending .up',.12]];
+    var RV = [['.sec .eyebrow',0],['.sec h2',.07],['.sec .sub',.14],['.cup-wrap',.12],['.cards .card',-1],['.steps-wrap',.2],['.glance-box',.2],['.glance .btn',.3],['.source ul',.2],['.source .disc',.28],['.foot-note',.1],['.ending p',0],['.ending .up',.12]];
     var rvIo = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); rvIo.unobserve(e.target); } }); }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
     RV.forEach(function(r){
       [].forEach.call(document.querySelectorAll(r[0]), function(n, i){
@@ -1149,6 +1176,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     function print(){
       clearTimeout(tm1); clearTimeout(tm2); clearTimeout(tm3);
       rsec.classList.remove('retract'); void rcp.offsetWidth; rsec.classList.add('printing');
+      try { if (navigator.vibrate) navigator.vibrate([12, 70, 12, 70, 12, 70, 12, 70, 20]); } catch (x) {}
       tm1 = setTimeout(function(){ rsec.classList.add('done'); }, 2600);
       tm2 = setTimeout(function(){ nums.forEach(run); }, 2500);
     }
