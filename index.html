@@ -121,7 +121,9 @@ h1 .l2{color:var(--bright)}
 @keyframes chB{0%{opacity:0}58%{opacity:1}86%{opacity:0}}
 .ha-whale,.ha-drops{translate:0 var(--wd,0px)}
 .ha-drops{filter:opacity(var(--dv,1))}
-.hero-tip{position:relative;z-index:3;margin:2px 0 0;padding:10px 0 16px;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 0 rgba(63,33,11,.4)}
+.hero-tip{position:absolute;left:50%;top:46%;z-index:6;translate:-50% -50%;margin:0;padding:11px 18px;max-width:86%;text-align:center;font-size:14px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:#fff;background:rgba(63,33,11,.84);border-radius:99px;pointer-events:none;opacity:0;white-space:nowrap}
+.js.hero-ready .hero-tip{animation:tipFlash 4.6s ease 1.1s both}
+@keyframes tipFlash{0%{opacity:0;scale:.94}7%{opacity:1;scale:1}17%{opacity:.18}27%{opacity:1}37%{opacity:.18}47%{opacity:1}78%{opacity:1;scale:1}100%{opacity:0;scale:1.03}}
 .ha-fac{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes pop-in{from{opacity:0;transform:translateY(34px) scale(.9) rotate(-1.5deg)}to{opacity:1;transform:none}}
@@ -178,6 +180,8 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .card .go{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1}
 .card .win{margin-top:auto;width:100%;height:104px;object-fit:cover;border-radius:10px;border:2px solid var(--ink);background:var(--sky)}
 .card .win.contain{object-fit:contain;padding:4px}
+.card .facwin{display:block;overflow:hidden;position:relative;background:var(--sky)}
+.card .facwin svg{display:block;width:100%;height:100%}
 .scene{position:relative;display:block;overflow:hidden;background:linear-gradient(var(--sky) 0 46%,var(--cream) 46% 62%,var(--bright) 62% 100%)}
 .scene::before{content:"";position:absolute;left:0;right:0;top:54%;border-top:2.5px dashed rgba(63,33,11,.55)}
 .scene img{position:absolute;max-width:none;height:auto}
@@ -202,19 +206,17 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .cup-stage{position:relative;width:78%;max-width:340px;margin:0 auto;translate:-7.8% 0}
 .cup-shake{position:relative;transform-origin:52% 92%;transition:opacity 2.4s ease-out,filter 2.4s ease-out}
 .cup-shake img{display:block;width:100%;height:auto}
-.cup-pile{position:absolute;left:0;top:0}
+.cup-pile{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
 @property --f{syntax:"<percentage>";inherits:false;initial-value:50%}
 .cup-pile{--f:50%;-webkit-mask-image:linear-gradient(to bottom,transparent var(--f),#000 calc(var(--f) + 7%));mask-image:linear-gradient(to bottom,transparent var(--f),#000 calc(var(--f) + 7%))}
-.js .cup-pile{--f:106%}
-.js .pile-on .cup-pile{--f:50%}
-.s-shake .cup-shake{animation:cupShake .9s cubic-bezier(.36,.07,.19,.97) both}
-.s-fill .cup-pile{animation:pileFill 2.7s cubic-bezier(.33,.55,.3,1) both}
+.cup-pile{--f:106%;transition:--f .55s cubic-bezier(.3,.7,.2,1);pointer-events:none}
 .cup-dust{position:absolute;left:-20px;top:-170px;width:calc(100% + 40px);height:calc(100% + 360px);display:none;pointer-events:none}
 .dusting .cup-dust{display:block}
 .dusting .cup-shake{visibility:hidden}
 .fb-out .cup-shake{opacity:0;filter:blur(7px);transition:opacity 3.2s ease-in,filter 3.2s ease-in}
 @keyframes cupShake{0%,100%{transform:none}10%{transform:translateX(-2.6%) rotate(-2.4deg)}22%{transform:translateX(2.6%) rotate(2.4deg)}34%{transform:translateX(-2.1%) rotate(-1.9deg)}46%{transform:translateX(1.7%) rotate(1.5deg)}58%{transform:translateX(-1.2%) rotate(-1deg)}72%{transform:translateX(.6%) rotate(.5deg)}}
 @keyframes pileFill{from{--f:106%}to{--f:50%}}
+.scrub+.foot-note{margin-top:30px}
 .foot-note{margin-top:14px;font-size:12px;font-weight:600;text-align:center}
 
 /* journey */
@@ -335,6 +337,23 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 @keyframes hintPulse{0%{transform:scale(.55);opacity:.95}80%,100%{transform:scale(1.7);opacity:0}}
 /* ---------- cup wind ---------- */
 .cup-wrap{touch-action:pan-y}
+.cup-wrap+.scrub{margin-top:46px}
+.scrub{position:relative;width:86%;max-width:340px;margin:46px auto 0;text-align:center;user-select:none;-webkit-user-select:none}
+.sc-read{margin:0 0 6px;height:44px}
+.sc-read b{font-family:var(--body);font-weight:800;font-size:38px;line-height:44px;letter-spacing:-.02em;color:var(--ink)}
+.sc-read b.end{color:var(--red)}
+.sc-track{position:relative;height:44px;touch-action:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.sc-line{position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;border:2.5px solid var(--ink);border-radius:99px;background:var(--cream)}
+.sc-fill{position:absolute;left:0;top:50%;height:12px;margin-top:-6px;width:0;border:2.5px solid var(--ink);border-radius:99px;background:var(--red)}
+.sc-tick{position:absolute;top:50%;width:2.5px;height:12px;margin:-6px 0 0 -1px;background:var(--ink)}
+.sc-tick u{position:absolute;top:22px;left:50%;translate:-50% 0;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}
+.sc-thumb{position:absolute;top:50%;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.sc-track:focus-visible .sc-thumb{outline:3px solid var(--red);outline-offset:2px}
+.sc-ends{display:flex;justify-content:space-between;margin:26px 0 0;font-size:12px;font-weight:800}
+.sc-hint{margin:10px 0 0;font-size:12.5px;font-weight:800;opacity:.75}
+.cup-plus{position:absolute;left:46%;top:24%;z-index:4;font-family:var(--body);font-weight:800;font-size:34px;color:var(--red);letter-spacing:-.02em;opacity:0;pointer-events:none;-webkit-text-stroke:0;text-shadow:2px 2px 0 var(--ink)}
+.cup-plus.go{animation:plusUp 1.3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes plusUp{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}18%{opacity:1;transform:translate(-50%,-14px) scale(1.15)}30%{transform:translate(-50%,-20px) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
 .cup-wrap+.foot-note{margin-top:38px}
 .cup-hint{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.01em;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 1px 0 rgba(63,33,11,.35)}
 .waiting .cup-hint{opacity:.95}
@@ -484,8 +503,8 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <svg class="ha-fac" id="sa" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="sac"><rect id="sar" x="690" y="784" width="150" height="0"/></clipPath></defs><image href="images/straw-air.webp" x="690" y="770" width="150" height="240" clip-path="url(#sac)"/></svg>
         <img class="ha ha-drops l" src="images/whale-dropsL.webp" width="800" height="736" alt="">
         <img class="ha ha-drops r" src="images/whale-dropsR.webp" width="800" height="736" alt="">
+        <p class="hero-tip" aria-hidden="true">빨대 입구를 꾹 · 나무와 공장은 톡 눌러보세요</p>
       </div>
-      <p class="hero-tip" aria-hidden="true">빨대 입구를 꾹 · 나무와 공장은 톡 눌러보세요</p>
     </section>
 
     <section class="sec receipt-sec dots" id="receipt" aria-labelledby="h-receipt">
@@ -517,7 +536,14 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       <div class="cards">
         <button class="card c-supply" data-sheet="supply">
           <span class="en">Supply Chain</span><span class="ko">공급망</span><span class="go" aria-hidden="true">→</span>
-          <img class="win contain" src="images/woodcup.webp" width="900" height="823" loading="lazy" alt="">
+          <span class="win facwin" aria-hidden="true"><svg id="facCard" viewBox="1212 452 336 206" preserveAspectRatio="xMidYMid slice">
+            <image href="images/poster-hero.webp" x="0" y="0" width="1600" height="1897"/>
+            <g id="facBehind"></g>
+            <image href="images/fac-occL.webp" x="1229" y="545" width="63" height="95"/>
+            <image href="images/fac-occR.webp" x="1380" y="560" width="94" height="102"/>
+            <g id="facFront"></g><g id="facLogs"></g><g id="facPop"></g>
+            <image id="facLever" href="images/fac-lever.webp" x="1423" y="553" width="111" height="107"/>
+          </svg></span>
         </button>
         <button class="card c-distance" data-sheet="distance">
           <span class="en">Distance</span><span class="ko">이동</span><span class="go" aria-hidden="true">→</span>
@@ -528,7 +554,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         </button>
         <button class="card c-foot" data-sheet="foot">
           <span class="en">Footprint</span><span class="ko">환경 발자국</span><span class="go" aria-hidden="true">→</span>
-          <img class="win" src="images/crop-bottle.webp" width="700" height="533" loading="lazy" alt="">
+          <img class="win" src="images/crop-bottle.webp" width="700" height="533" loading="lazy" alt="" style="object-position:50% 0%">
         </button>
         <button class="card c-labor" data-sheet="labor">
           <span class="en">Labor</span><span class="ko">노동과 가치</span><span class="go" aria-hidden="true">→</span>
@@ -547,11 +573,22 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <div class="cup-stage">
           <div class="cup-shake">
             <img class="cup-base" src="images/cup-empty.webp" width="800" height="1060" loading="lazy" alt="">
-            <img class="cup-pile" src="images/cup-full.webp" width="800" height="1060" loading="lazy" alt="">
           </div>
+          <img class="cup-pile" src="images/pile-only.webp" width="800" height="1060" loading="lazy" alt="">
         </div>
         <canvas class="cup-dust" aria-hidden="true"></canvas>
-        <p class="cup-hint" aria-hidden="true">톡톡 두드려보세요</p>
+        <span class="cup-plus" id="cupPlus" aria-hidden="true">+200년</span>
+        <p class="cup-hint" aria-hidden="true">컵을 톡 눌러 버려보세요</p>
+      </div>
+      <div class="scrub" id="scrub">
+        <p class="sc-read"><b id="scVal">20분</b></p>
+        <div class="sc-track" id="scTrack" role="slider" tabindex="0" aria-label="시간 흐름" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="20분">
+          <i class="sc-line"></i><i class="sc-fill" id="scFill"></i>
+          <i class="sc-tick" style="left:27.6%"><u>1일</u></i><i class="sc-tick" style="left:65%"><u>1년</u></i><i class="sc-tick" style="left:81%"><u>10년</u></i>
+          <i class="sc-thumb" id="scThumb"></i>
+        </div>
+        <p class="sc-ends"><span>20분 · 사용</span><span>200년 · 분해</span></p>
+        <p class="sc-hint">시간을 쓱 밀어보세요</p>
       </div>
       <p class="foot-note">일부 일회용 플라스틱 기준의 추정값이에요.</p>
     </section>
@@ -730,17 +767,61 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
   dlg.addEventListener('close', function(){ document.body.style.overflow = ''; });
 
   /* disposal loop: shake -> fill -> blown away as dust -> re-form (repeat) */
-  var cupWrap = document.getElementById('cupWrap');
+  var cupWrap = document.getElementById('cupWrap'), cupApi = {};
   if (cupWrap){
     if (reduce || !('IntersectionObserver' in window)){ document.documentElement.classList.remove('js'); }
     else { initCup(); }
   }
+
+  /* time scrubber: drag the bar (20 min -> 200 yr) and the pile grows; tap the cup to throw it away (+200년) */
+  (function(){
+    var tr = document.getElementById('scTrack'), th = document.getElementById('scThumb'), fl = document.getElementById('scFill'), val = document.getElementById('scVal'), pile = document.querySelector('.cup-pile'), plus = document.getElementById('cupPlus');
+    if (!tr || !val) return;
+    var MIN0 = 20, MAX = 200 * 525600, LN = Math.log(MAX / MIN0), lv = 0, lastTick = -1, drag = false, hint = document.querySelector('.sc-hint');
+    function fmt(p){
+      if (p >= .985) return '200년';
+      var m = MIN0 * Math.exp(LN * p);
+      if (m < 60) return Math.round(m) + '분';
+      if (m < 1440) return Math.round(m / 60) + '시간';
+      if (m < 43200) return Math.round(m / 1440) + '일';
+      if (m < 525600) return Math.round(m / 43200) + '개월';
+      var y = m / 525600; return (y < 10 ? Math.round(y * 10) / 10 : Math.round(y)) + '년';
+    }
+    function set(p, haptic){
+      lv = Math.max(0, Math.min(1, p));
+      var pc = (lv * 100).toFixed(2) + '%';
+      th.style.left = pc; fl.style.width = pc;
+      var t = fmt(lv); val.textContent = t; val.className = lv >= .985 ? 'end' : '';
+      tr.setAttribute('aria-valuenow', Math.round(lv * 100)); tr.setAttribute('aria-valuetext', t);
+      if (pile) pile.style.setProperty('--f', (106 - 56 * Math.pow(lv, .8)).toFixed(2) + '%');
+      if (hint && lv > 0.02) hint.style.opacity = 0;
+      var tk = Math.floor(lv * 20);
+      if (haptic && tk !== lastTick){ try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) {} }
+      lastTick = tk;
+    }
+    function fromEvt(e){ var r = tr.getBoundingClientRect(); return (e.clientX - r.left) / r.width; }
+    tr.addEventListener('pointerdown', function(e){ drag = true; try { tr.setPointerCapture(e.pointerId); } catch (x) {} set(fromEvt(e), true); e.preventDefault(); });
+    tr.addEventListener('pointermove', function(e){ if (drag) set(fromEvt(e), true); });
+    function up(){ drag = false; }
+    tr.addEventListener('pointerup', up); tr.addEventListener('pointercancel', up); tr.addEventListener('lostpointercapture', up);
+    tr.addEventListener('keydown', function(e){
+      var k = e.key; if (k === 'ArrowRight' || k === 'ArrowUp') set(lv + .05, true); else if (k === 'ArrowLeft' || k === 'ArrowDown') set(lv - .05, true); else if (k === 'Home') set(0); else if (k === 'End') set(1); else return;
+      e.preventDefault();
+    });
+    /* tapping the cup throws it away: the cup leaves, the pile grows one step */
+    cupApi.tap = function(){
+      if (plus){ plus.classList.remove('go'); void plus.offsetWidth; plus.classList.add('go'); }
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      set(lv >= .985 ? .2 : lv + .2, false);
+    };
+    set(0);
+  })();
   function initCup(){
     var stage = cupWrap.querySelector('.cup-stage'), cv = cupWrap.querySelector('.cup-dust'), ctx = cv.getContext && cv.getContext('2d');
     var imE = cupWrap.querySelector('.cup-base'), imF = cupWrap.querySelector('.cup-pile');
-    var PH = [['shake',900],['fill',2700],['hold',600],['dust',4300],['void',500],['form',3000],['rest',500]];
-    var CLS = {shake:' s-shake', fill:' s-fill', hold:' pile-on waiting', dust:' pile-on dusting', 'void':' dusting', form:' dusting', rest:' pile-on'};
-    var CLS_FB = {hold:' pile-on waiting', dust:' pile-on fb-out', 'void':' fb-out', form:' pile-on', rest:' pile-on'};
+    var PH = [['hold',600],['dust',3300],['void',250],['form',1500],['rest',150]];
+    var CLS = {hold:' waiting', dust:' dusting', 'void':' dusting', form:' dusting', rest:''};
+    var CLS_FB = {hold:' waiting', dust:' fb-out', 'void':' fb-out', form:'', rest:''};
     var GX = 114, GY = 151, MASK = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBVVVUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAAAAAABUVVVVVVVVAQAAAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVVUAAAAAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVVVFQAAAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVVVUFAAAAAAAAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAAAAAAFVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAAAAAABVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVBQAAAAAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVUBAAAAAAAAAAAAAAAAAABQVVVVVVVVVVVVVVVVVQAAAAAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAABVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAABAVVVVVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAAABQVVVVVVVVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVBQAAAAAAAABUVVVVVVVVVVVVVVVVVVVVVVVVVVUFAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVVVVVVVVQUAAAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAQAAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAVFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUFAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQEAAAAAVFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVRUAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVAQAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVBQAAAABUVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAEBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAUFVVVVVVVVVVVVVVVVVVVVVVVVVVFQAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVUBAAAAAAAAAAAAAABUVVVVVVVVVVVVVVVVVVVVFQAAAAAAAAAAAAAAQFVVVVVVVVVVVVVVVVVVVVUAAAAAAAAAAAAAAABQVVVVVVVVVVVVVVVVVVVVBQAAAAAAAAAAAAAAAFVVVVVVVVVVVVVVVVVVVVUAAAAAAAAAAAAAAABAVVVVVVVVVVVVVVVVVVVVAQAAAAAAAAAAAAAAAFRVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVVVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQUAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAFBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVVVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAAVFVVVVVVVVVVVVVVVVUVAAAAAAAAAAAAAAAAAEBVVVVVVVVVVVVVVVVVVQEAAAAAAAAAAAAAAAAA/P////////////////8/AAAAAAAAAAAAAAAAAMD//////////////////wMAAAAAAAAAAAAAAAAA/P////////////////8PAAAAAAAAAAAAAAAAAMD//////////////////wAAAAAAAAAAAAAAAAAA//////////////////8PAAAAAAAAAAAAAAAAAPz//////////////////w8AAAAAAAAAAAAAAADw////////////////////DwAAAAAAAAAAAAAAwP////////////////////8PAAAAAAAAAAAAAAD//////////////////////w8AAAAAAAAAAAAA8P//////////////////////DwAAAAAAAAAAAAD///////////////////////8PAAAAAAAAAAAA8P///////////////////////wMAAAAAAAAAAAD/////////////////////////AwAAAAAAAAAA8P////////////////////////8AAAAAAAAAAAD/////////////////////////PwAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wMAAAAAAAAA8P////////////////////////8/AAAAAAAAAAD//////////////////////////wMAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD//////////////////////////wAAAAAAAAAA8P////////////////////////8PAAAAAAAAAAD8/////////////////////////wAAAAAAAAAAwP////////////////////////8PAAAAAAAAAAD8/////////////////////////wAAAAAAAAAAwP////////////////////////8PAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8DAAAAAAAAAAD8////////////////////////PwAAAAAAAAAAwP////////////////////////8AAAAAAAAAAADw/////////////////z//////DwAAAAAAAAAAAP//////////////////AP////8AAAAAAAAAAADw/////////////////w8A////DwAAAAAAAAAAAP//////////////////AAD///8AAAAAAAAAAADw/////////////////w8AAP//DwAAAAAAAAAAAP//////////////////AAAA//8AAAAAAAAAAADA/////////////////w8AAAD/DwAAAAAAAAAAAPz/////////////////AAAAwP8AAAAAAAAAAAAA/////////////////w8AAADAAwAAAAAAAAAAAMD/////////////////AAAAAAAAAAAAAAAAAAAA8P///////////////wMAAAAAAAAAAAAAAAAAAAD8//////////////8/AAAAAAAAAAAAAAAAAAAAAP///////////////wMAAAAAAAAAAAAAAAAAAAAA//////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8/AAAAAAAAAAAAAAAAAAAAAMD//////////////wMAAAAAAAAAAAAAAAAAAAAA/P////////////8PAAAAAAAAAAAAAAAAAAAAAMD//////////////wAAAAAAAAAAAAAAAAAAAAAA9P////////////8PAAAAAAAAAAAAAAAAAAAAAAD//////////////wAAAAAAAAAAAAAAAAAAAAAA8P////////////8PAAAAAAAAAAAAAAAAAAAAAAD//////////////wAAAAAAAAAAAAAAAAAAAAAA8P////////////8PAAAAAAAAAAAAAAAAAAAAAAD/////////////PwAAAAAAAAAAAAAAAAAAAAAAwP////////////8DAAAAAAAAAAAAAAAAAAAAAADw////////////DwAAAAAAAAAAAAAAAAAAAAAAAPz//////////z8AAAAAAAAAAAAAAAAAAAAAAAAA////////////AAAAAAAAAAAAAAAAAAAAAAAAAMD//////////wMAAAAAAAAAAAAAAAAAAAAAAAAAwP////////8DAAAAAAAAAAAAAAAAAAAAAAAAAADA////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD//wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
     var idx = 0, el = 0, last = 0, raf = 0, visible = false, ok = false, built = 0, CP = 0, ox = 0, oy = 0, dpr = 1, scl = 1;
     var N = GX * GY, cell = new Uint8Array(N);
@@ -845,7 +926,6 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       var n = PH[i][0];
       if (n === 'dust' && (!ok || built !== Math.round(stage.getBoundingClientRect().width))) build();
       var cls = !ok && n in CLS_FB ? CLS_FB[n] : CLS[n];
-      if (n === 'shake' && cycled) cls = ' s-shake pile-on';
       cupWrap.className = 'cup-wrap' + cls;
       if (n === 'dust' || n === 'void') resetWind();
       if (n === 'rest') cycled = true;
@@ -857,13 +937,13 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       var n = PH[idx][0], d = PH[idx][1];
       if (n === 'hold' && !tapped) el = Math.min(el, 80);
       if (n === 'hold' && tapped) el = d;
-      if (el >= d){ var ni = (idx + 1) % PH.length; if (PH[ni][0] === 'fill' && cycled) ni++; if (PH[ni][0] === 'shake' && cycled) ni = 2; tapped = false; enter(ni, el - d); n = PH[idx][0]; d = PH[idx][1]; }
+      if (el >= d){ var ni = (idx + 1) % PH.length; tapped = false; enter(ni, el - d); n = PH[idx][0]; d = PH[idx][1]; }
       dtf = Math.min(raw, 50) / 16.7; force = n === 'dust';
       if (ptr.on && ts - ptr.t > 140){ ptr.on = false; ptr.vx = ptr.vy = 0; }
       var p = Math.min(el / d, 1);
       if (ok && (n === 'dust' || n === 'form')){
         if (!lite && raw < 200){ fN++; fT += raw; if (fN >= 24){ if (fT / fN > 26) lite = true; fN = 0; fT = 0; } }
-        if (n === 'dust') draw(true, p); else draw(true, 1 - p);
+        if (n === 'dust') draw(false, p); else draw(false, 1 - p);
         ptr.burst = 0;
       }
       raf = requestAnimationFrame(frame);
@@ -891,15 +971,18 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       var sr = stage.getBoundingClientRect();
       aim(Math.max(0, Math.min(1, (e.clientX - sr.left) / sr.width)), Math.max(0, Math.min(1, (e.clientY - sr.top) / sr.height)));
       tapped = true;
+      if (cupApi.tap) cupApi.tap();
     });
     var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ ok = false; built = 0; }, 200); });
   }
 
   /* factory: crank lever, rail items, climbing logs */
   (function(){
-    var svg = document.getElementById('fac'); if (!svg) return;
+    if (!document.getElementById('fac')) return;
     var FL=[[1338,684],[1333,689],[1327,693],[1321,696],[1315,699],[1309,702],[1304,706],[1302,712],[1303,718],[1307,723],[1313,726],[1319,728],[1325,729],[1331,730],[1337,731],[1343,731],[1349,731],[1355,731],[1361,731],[1367,731],[1373,731],[1379,730],[1385,729],[1391,728],[1397,728],[1403,727],[1409,725],[1415,724],[1421,721],[1427,720],[1433,719],[1439,717],[1445,715],[1451,713],[1457,710],[1463,707],[1469,704],[1475,701],[1481,697],[1487,692],[1492,686],[1494,680],[1494,674],[1493,668],[1488,663],[1482,658],[1478,652],[1474,646],[1474,645]],FU=[[1295,660],[1290,663],[1285,666],[1280,668],[1275,669],[1270,670],[1265,670],[1260,670],[1255,670],[1250,670],[1245,669],[1240,669],[1235,669],[1230,668],[1225,667],[1220,666],[1215,664],[1210,663],[1205,660],[1200,657],[1196,652],[1195,647],[1194,642],[1196,637],[1198,632],[1202,627],[1207,624],[1212,622],[1217,620],[1221,617],[1225,612],[1227,610]];
     var NS = 'http://www.w3.org/2000/svg';
+    [document.getElementById('fac'), document.getElementById('facCard')].forEach(function(svg){
+    if (!svg) return;
     var gP = svg.querySelector('#facPop'), tapEl = svg.querySelector('#facTap'), hintEl = svg.querySelector('#facHint'), gB = svg.querySelector('#facBehind'), gF = svg.querySelector('#facFront'), gL = svg.querySelector('#facLogs'), lever = svg.querySelector('#facLever');
     function smooth(p){ var q = []; for (var i = 0; i < p.length; i++){ var a = Math.max(0, i - 2), b = Math.min(p.length - 1, i + 2), x = 0, y = 0, n = 0; for (var j = a; j <= b; j++){ x += p[j][0]; y += p[j][1]; n++; } q.push([x / n, y / n]); } q[0] = p[0]; q[q.length - 1] = p[p.length - 1]; return q; }
     function mk(raw, ext){
@@ -981,6 +1064,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       try { if (navigator.vibrate) navigator.vibrate(14); } catch (err) {}
     }
     if (tapEl) tapEl.addEventListener('click', tap);
+    });
   })();
 
 
