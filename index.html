@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/rna1qzu.css">
 <link rel="preload" as="image" href="images/poster-hero.webp" type="image/webp">
-<script>document.documentElement.className="js"</script>
+<script>document.documentElement.className="js ld"</script>
 <style>
 @font-face{font-family:"Fredoka";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/fredoka-600.woff2") format("woff2")}
 @font-face{font-family:"Fredoka";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/fredoka-700.woff2") format("woff2")}
@@ -152,6 +152,7 @@ h1 .l2{color:var(--yellow)}
 @keyframes tipFlash{0%{opacity:0;translate:-50% -46%}16%{opacity:1;translate:-50% -50%}80%{opacity:1;translate:-50% -50%}100%{opacity:0;translate:-50% -54%}}
 .ha-fac{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.ld .hero *{animation-play-state:paused!important}
 @keyframes pop-in{from{opacity:0;transform:translateY(34px) scale(.9) rotate(-1.5deg)}to{opacity:1;transform:none}}
 .hero .chip{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 h1 .l1{animation:pop-in .75s cubic-bezier(.3,1.35,.5,1) .08s both}
@@ -191,7 +192,7 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .stat dt{font-size:12px;font-weight:700}
 .stat dd{margin:0;font-family:var(--display);font-weight:700;line-height:1.05}
 .stat .num{font-size:26px;letter-spacing:-.01em}
-.stat .eq{display:block;margin-top:6px;font-family:var(--body);font-style:normal;font-size:10.5px;font-weight:700;line-height:1.3;opacity:.72}
+.stat .eq{display:block;min-height:2.6em;margin-top:6px;font-family:var(--body);font-style:normal;font-size:10.5px;font-weight:700;line-height:1.3;opacity:.72}
 .stat small{display:block;font-family:var(--body);font-size:11.5px;font-weight:700;margin-top:1px}
 .stat:nth-child(1) .num{color:var(--blue)} .stat:nth-child(2) .num{color:color(display-p3 0.839 0.220 0.624)} .stat:nth-child(3) .num{color:var(--blue)}
 .stat:nth-child(4) .num{color:color(display-p3 0.024 0.478 0.227)} .stat:nth-child(5) .num{color:var(--red)} .stat:nth-child(6) .num{color:var(--ink)}
@@ -309,6 +310,8 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 /* source + footer */
 .source{background:var(--ink);color:var(--cream)}
 .source h2{color:var(--yellow)}
+.source h3.sg{margin-top:22px;font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.06em;color:var(--yellow)}
+.source h3.sg+ul{margin-top:8px}
 .source ul{margin-top:16px;list-style:none;display:grid;gap:10px;font-size:13.5px;line-height:1.5}
 .source li{padding-left:16px;position:relative}
 .source li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--hot)}
@@ -368,7 +371,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .stack{display:flex;height:24px;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden}
 .stack i{display:block}
 .stack.fx i{transform-origin:left center;animation:segGrow .75s cubic-bezier(.3,.8,.2,1) both}
-.stack.fx i:nth-child(1){animation-delay:.25s}.stack.fx i:nth-child(2){animation-delay:.8s}.stack.fx i:nth-child(3){animation-delay:1.25s}
+.stack.fx i:nth-child(1){animation-delay:.25s}.stack.fx i:nth-child(2){animation-delay:.8s}.stack.fx i:nth-child(3){animation-delay:1.25s}.stack.fx i:nth-child(4){animation-delay:1.7s}
 .stack.fx i:nth-child(1){animation-name:segGrow,segPulse;animation-duration:.75s,.6s;animation-delay:.25s,1.1s}
 @keyframes segGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes segPulse{0%,100%{filter:none}40%{filter:brightness(1.25) saturate(1.3)}}
@@ -644,7 +647,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     <section class="hero dots" aria-labelledby="title">
       <span class="chip">CASE 01 — COFFEE</span>
       <h1 id="title"><span class="l1">What You</span><span class="l2">Don't See</span></h1>
-      <p class="lead">커피 한 잔이 내 손에 오기까지, 보이지 않던 31단계가 있어요.</p>
+      <p class="lead">커피 한 잔이 내 손에 오기까지,<br>보이지 않던 31단계가 있어요.</p>
       <div class="hero-art" role="img" aria-label="커다란 커피 컵 안에 고래가 있고, 컵 주위로 커피 농장, 선박, 생수병, 벌목 현장이 이어지는 일러스트">
         <img class="ha-base" src="images/poster-hero.webp" width="1600" height="1897" alt="">
 <svg class="ha-fac ha-lq" id="lq" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="lqc"><path id="lqp" d=""/></clipPath></defs><image href="images/liquid.webp" x="493" y="466" width="682" height="984" clip-path="url(#lqc)"/><g clip-path="url(#lqc)"><path id="lqBand" fill="#ff3a4a" opacity=".0" d=""/></g><path id="lqLine" fill="none" stroke="#7c0a14" stroke-width="5" stroke-linejoin="round" opacity="0" d=""/></svg>
@@ -775,7 +778,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     <section class="sec disposal" id="disposal" aria-labelledby="h-disposal">
       <p class="eyebrow">Disposal</p>
       <h2 id="h-disposal">사용은 20분,<br>분해는 최대 200년이 걸려요</h2>
-      <p class="sub">여기서 ‘사용’은 커피를 받아서 다 마실 때까지의 시간이에요. 컵이 쓰이는 건 그 잠깐뿐인데, 버려진 뒤에는 아주 오래 남아요.</p>
+      <p class="sub">여기서 ‘사용’은 커피를 받아서 다 마실 때까지의 시간이에요.<br>컵이 쓰이는 건 그 잠깐뿐,<br>버려진 뒤에는 아주 오래 남아요.</p>
       <div class="cup-wrap" id="cupWrap" role="img" aria-label="뚜껑과 빨대가 달린 컵. 바닥에 버려진 컵이 가득 쌓여 있다">
         <div class="cup-stage">
           <div class="cup-shake">
@@ -826,7 +829,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
           <p class="cmp-t" id="cmpTxt"></p>
         </div>
         <p class="mine-note">하루 최대 10잔까지 계산해요. 한국 성인 평균은 하루 약 1.1잔이에요.</p>
-        <p class="mine-note">컵 한 잔의 수치(물 350L · 탄소 0.20kg · 농부 몫 약 200원)에 잔 수를 곱한 추정값이에요.</p>
+        <p class="mine-note">컵 한 잔의 수치(물 350L · 탄소 0.20kg · 농부 몫 약 200원)에<br>잔 수를 곱한 추정값이에요.</p>
         <button class="rc-btn" id="mReceipt" type="button">내 영수증 이미지로 저장</button>
       </div>
       <div class="life-box" id="lifeBox">
@@ -840,7 +843,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <p class="life-n"><b id="lN">3,650</b><small>개의 컵</small></p>
         <p class="life-eq" id="lEq"></p>
         <div class="life-bars" id="lBars"></div>
-        <p class="mine-note">컵 하나를 12cm로 보고 한 줄로 쌓았을 때의 높이예요. 건물 높이는 공식 수치를 반올림했어요.</p>
+        <p class="mine-note">컵 하나를 12cm로 보고 한 줄로 쌓았을 때의 높이예요.<br>건물 높이는 공식 수치를 반올림했어요.</p>
       </div>
     </section>
 
@@ -926,13 +929,38 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     <section class="sec source" id="source" aria-labelledby="h-source">
       <p class="eyebrow">Source</p>
       <h2 id="h-source">데이터 출처</h2>
+      <h3 class="sg">31단계 · 39,900km</h3>
+      <ul>
+        <li>Journal of Korea TAPPI, 수입 펄프 가격과 목재칩 가격 간의 동태적 인과관계 분석 (2024)</li>
+        <li>서울아리수본부, 서울의 상수원 · 아리수 정수 과정</li>
+        <li>한국화학산업협회, 국내 단지 소개 및 계통도</li>
+      </ul>
+      <h3 class="sg">물 사용량 350L</h3>
       <ul>
         <li>Water Footprint Network (2003, 2011)</li>
+      </ul>
+      <h3 class="sg">탄소 발자국 0.20kg</h3>
+      <ul>
         <li>Scientific Reports, Carbon &amp; Water Footprint of Coffee in Finland (2020)</li>
+        <li>Science of the Total Environment, Carbon Footprint of Typical Coffee Consumption (2024)</li>
+        <li>BioResources, Life Cycle Carbon Footprint Analysis of Pulp and Paper Grades (2020)</li>
         <li>U.S. EPA, Passenger Vehicle Emissions</li>
+      </ul>
+      <h3 class="sg">농부 몫 · 노동</h3>
+      <ul>
         <li>ILO, Wages and Working Conditions in the Coffee Sector (2020)</li>
         <li>U.S. DOL ILAB, List of Goods (2024)</li>
         <li>Fairtrade International, Q&amp;A (2023)</li>
+      </ul>
+      <h3 class="sg">폐기 기간 200년</h3>
+      <ul>
+        <li>NOAA, A Guide to Plastic in the Ocean</li>
+        <li>BioResources, The Future of Single-Use Paper Coffee Cups</li>
+        <li>서울연구원, 커피 전문점 내 일회용 컵 사용 감축을 위한 정책 대안 연구 (2024)</li>
+      </ul>
+      <h3 class="sg">한국 평균 비교</h3>
+      <ul>
+        <li>유로모니터, 1인당 연간 커피 소비량 (2023, 한국 405잔 · 세계 152잔)</li>
       </ul>
       <p class="disc">수치는 대표 조건을 기준으로 한 추정값이며, 생산지 · 운송 · 제품 구성에 따라 달라질 수 있어요. 이동 거리는 서울 카페를 도착지로 계산했어요.</p>
       <div class="up-wrap"><a class="up" href="#top">처음으로 <span aria-hidden="true">↑</span></a></div>
@@ -993,12 +1021,13 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 <template id="t-labor">
   <p class="big">5<small>%</small></p>
   <p>커피 한 잔의 소비자 가격 중 농부에게 돌아가는 몫이에요.</p>
-  <div class="stack" role="img" aria-label="농부 5퍼센트, 무역 물류 포장과 소매 카페 50퍼센트, 로스터와 브랜드 45퍼센트">
-    <i style="width:5%;background:var(--red)"></i><i style="width:50%;background:var(--yellow)"></i><i style="width:45%;background:var(--bright)"></i>
+  <div class="stack" role="img" aria-label="농부 5퍼센트, 무역 물류 포장 18퍼센트, 소매 카페 32퍼센트, 로스터와 브랜드 45퍼센트">
+    <i style="width:5%;background:var(--red)"></i><i style="width:18%;background:var(--sky)"></i><i style="width:32%;background:var(--yellow)"></i><i style="width:45%;background:var(--bright)"></i>
   </div>
   <ul class="legend">
     <li><i style="background:var(--red)"></i>농부 5%</li>
-    <li><i style="background:var(--yellow)"></i>무역 · 물류 · 포장, 소매 · 카페 50%</li>
+    <li><i style="background:var(--sky)"></i>무역 · 물류 · 포장 등 18%</li>
+    <li><i style="background:var(--yellow)"></i>소매 · 카페 32%</li>
     <li><i style="background:var(--bright)"></i>로스터 · 브랜드 45%</li>
   </ul>
   <p class="src">출처: ILO, Wages and Working Conditions in the Coffee Sector (2020) · U.S. DOL ILAB List of Goods (2024) · Fairtrade International Q&amp;A (2023)</p>
@@ -1701,7 +1730,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   var end = document.createElement('li'); end.className = 'pend'; end.innerHTML = '컵 한 잔이 내 손에 도착했어요.<br>이 모든 단계가 ₩4,000 안에 들어 있어요.'; host.appendChild(end);
   var path = document.getElementById('path'), svg = document.getElementById('pathSvg'), pbg = document.getElementById('pathBg'), pout = document.getElementById('pathOut'), pfg = document.getElementById('pathFg'), pcup = document.getElementById('pcup');
-  var pcN = document.getElementById('pcN'), pcG = document.getElementById('pcG'), len = 1, pts = [], geoH = 0, geoW = 0, lastN = -1, lastG = -2;
+  var A = [0, 1], idxPrev = 0, tw = null, DUR = 640, pcN = document.getElementById('pcN'), pcG = document.getElementById('pcG'), len = 1, pts = [], geoH = 0, geoW = 0, lastN = -1, lastG = -2;
   function geo(){
     var pr = path.getBoundingClientRect(), W = pr.width, H = path.offsetHeight; geoH = H; geoW = W;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -1711,13 +1740,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var last = pts[pts.length - 1]; d += ' C' + last.x + ' ' + (last.y + 50) + ' ' + (W * .5) + ' ' + (last.y + 40) + ' ' + (W * .5) + ' ' + (last.y + 90);
     pbg.setAttribute('d', d); pout.setAttribute('d', d); pfg.setAttribute('d', d);
     len = pfg.getTotalLength(); pout.style.strokeDasharray = pfg.style.strokeDasharray = len + ' ' + len;
+    A = [0].concat(pts.map(function(q){ return lenForY(q.y); })).concat([len]);
   }
   function yAt(L){ return pfg.getPointAtLength(L).y; }
   function lenForY(y){ var lo = 0, hi = len; for (var it = 0; it < 16; it++){ var mid = (lo + hi) / 2; if (yAt(mid) < y) lo = mid; else hi = mid; } return (lo + hi) / 2; }
   var rafId = 0, near = false, Lt = 0, Lc = 0, tiltC = 0, tiltT = 0, lastTs = 0;
   function target(){
     var pr = path.getBoundingClientRect(), focus = window.innerHeight * .55 - pr.top;
-    Lt = focus <= 0 ? 0 : lenForY(Math.max(0, Math.min(geoH, focus)));
+    var Lr = focus <= 0 ? 0 : lenForY(Math.max(0, Math.min(geoH, focus))), q = 0;
+    while (q < A.length - 1 && A[q + 1] <= Lr) q++;
+    var idx;
+    if (q >= A.length - 1) idx = A.length - 1;
+    else { var u = (Lr - A[q]) / Math.max(1, A[q + 1] - A[q]); idx = idxPrev === q + 1 ? (u >= .25 ? q + 1 : q) : (u >= .42 ? q + 1 : q); }
+    idxPrev = idx; Lt = A[idx];
     return focus;
   }
   function render(focus){
@@ -1734,13 +1769,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function loop(ts){
     rafId = 0;
     var dt = Math.min(.05, (ts - (lastTs || ts)) / 1000); lastTs = ts;
-    var f = target(), d = Lt - Lc;
-    Lc += d * (1 - Math.exp(-dt * 7.5));
-    if (Math.abs(Lt - Lc) < .4) Lc = Lt;
+    var f = target(), moving = false;
+    if (!tw || tw.to !== Lt) tw = {from: Lc, to: Lt, t0: ts};
+    var u = Math.min(1, (ts - tw.t0) / DUR);
+    if (u < 1){ Lc = tw.from + (tw.to - tw.from) * easeB(u); moving = true; } else Lc = tw.to;
+    Lc = Math.max(0, Math.min(len, Lc));
     render(f);
-    if (near && (Lc !== Lt || Math.abs(tiltT - tiltC) > .25)){ rafId = requestAnimationFrame(loop); } else { lastTs = 0; }
+    if (near && (moving || Math.abs(tiltT - tiltC) > .25)){ rafId = requestAnimationFrame(loop); } else { lastTs = 0; }
   }
-  function update(){ var f = target(); Lc = Lt; render(f); }
+  function easeB(u){ var c1 = 1.35, c2 = c1 * 1.525; return u < .5 ? (Math.pow(2 * u, 2) * ((c2 + 1) * 2 * u - c2)) / 2 : (Math.pow(2 * u - 2, 2) * ((c2 + 1) * (2 * u - 2) + c2) + 2) / 2; }
+  function update(){ var f = target(); Lc = Lt; tw = {from: Lt, to: Lt, t0: 0}; render(f); }
   function sched(){ if (!rafId && near){ lastTs = 0; rafId = requestAnimationFrame(loop); } }
   function build(){ geo(); update(); }
   if (reduce || !('IntersectionObserver' in window)){
@@ -1922,7 +1960,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   addEventListener('scroll', act, { passive: true }); act();
   /* loader */
   var ld = document.getElementById('loader'), t0 = performance.now(), gone = false;
-  function hide(){ if (gone || !ld) return; gone = true; ld.classList.add('out'); setTimeout(function(){ if (ld.parentNode) ld.parentNode.removeChild(ld); }, 700); }
+  function hide(){ if (gone || !ld) return; gone = true; document.documentElement.classList.remove('ld'); ld.classList.add('out'); setTimeout(function(){ if (ld.parentNode) ld.parentNode.removeChild(ld); }, 700); }
   function ready(){ var w = Math.max(0, 900 - (performance.now() - t0)); setTimeout(hide, w); }
   if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
   setTimeout(hide, 4500);
