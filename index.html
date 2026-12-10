@@ -91,20 +91,16 @@ h1 span{display:block}
 h1 .l1{color:var(--yellow)}
 h1 .l2{color:var(--yellow)}
 .hero p.lead{position:relative;z-index:1;margin-top:14px;max-width:17em;font-size:16px;font-weight:700;line-height:1.5}
-.hero-tapwrap{position:relative;z-index:3;margin-top:16px;display:flex;justify-content:flex-start}
-.hero-guide{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px;padding-bottom:26px}
 .hero-tap{display:flex;align-items:center;gap:10px;margin:0;padding:10px 18px 10px 14px;background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);text-align:left;transition:opacity .5s,transform .5s var(--ease)}
 .hero-tap svg{flex:none;animation:tapNudge 1.6s ease-in-out infinite}
 .hero-tap span{display:block}
 .hero-tap b{display:block;font-size:14px;font-weight:800;line-height:1.3}
 .hero-tap small{display:block;font-size:12px;font-weight:600;opacity:.7;line-height:1.3}
 .hero-tapwrap.done .hero-tap{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .5s var(--ease)}
-.hero-go{display:flex;align-items:center;gap:4px;margin:0;font-size:12.5px;font-weight:700;opacity:.75}
-.hero-go svg{animation:goBounce 1.4s ease-in-out infinite}
 @keyframes tapNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes goBounce{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
-@media (prefers-reduced-motion:reduce){.hero-tap svg,.hero-go svg{animation:none}}
-.hero-guide,.hero-tapwrap{animation:rise .7s cubic-bezier(.2,.8,.2,1) .7s both}
+@media (prefers-reduced-motion:reduce){.hero-tap svg{animation:none}}
+.hero-tapwrap{position:absolute;left:50%;top:46%;z-index:6;translate:-50% -50%;width:max-content;max-width:92%;pointer-events:none;animation:tapIn .7s cubic-bezier(.2,.8,.2,1) 1.1s both}
+@keyframes tapIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 .hero-art{position:relative;z-index:2;width:calc(100% + 40px);margin:6px -20px 0;pointer-events:none}
 .hero-art img{max-width:none}
 .hero-art .ha-base{width:100%;height:auto}
@@ -161,9 +157,6 @@ h1 .l2{color:var(--yellow)}
 @keyframes chB{0%{opacity:0}58%{opacity:1}86%{opacity:0}}
 .ha-whale,.ha-drops{translate:0 var(--wd,0px)}
 .ha-drops{filter:opacity(var(--dv,1))}
-.hero-tip{position:absolute;left:50%;top:46%;z-index:6;translate:-50% -50%;margin:0;padding:11px 18px;max-width:86%;text-align:center;font-size:14px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:#fff;background:rgba(63,33,11,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:99px;pointer-events:none;opacity:0;white-space:nowrap}
-.js.hero-ready .hero-tip{animation:tipFlash 5.2s ease 1.2s both}
-@keyframes tipFlash{0%{opacity:0;translate:-50% -46%}16%{opacity:1;translate:-50% -50%}80%{opacity:1;translate:-50% -50%}100%{opacity:0;translate:-50% -54%}}
 .ha-fac{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
 .ld .hero *{animation-play-state:paused!important}
@@ -410,9 +403,9 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 
 /* ---------- intro (about) ---------- */
 .intro{background:var(--pink)}
-.iq{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
-.iq li{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--cream);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);font-size:15px;font-weight:800;letter-spacing:-.02em}
-.iq small{flex:none;min-width:54px;font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.1em;opacity:.55}
+.iq{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.iq li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.iq svg{display:block;overflow:visible}
 .ilead{margin:20px 0 0;font-size:16px;font-weight:700;line-height:1.6;word-break:keep-all}
 .iproj{margin-top:22px;padding:18px 18px 16px;background:var(--yellow);border:2.5px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink)}
 .iproj p{margin:0}
@@ -422,9 +415,9 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .iwhy{margin:24px 0 0;font-size:16px;font-weight:700;line-height:1.65;word-break:keep-all}
 .iwhy mark{background:linear-gradient(transparent 58%,var(--yellow) 58%);color:inherit;font-weight:800;padding:0 1px}
 .iflow{list-style:none;padding:0;margin:24px 0 0;display:flex;align-items:stretch;gap:0}
-.iflow li{position:relative;flex:1;padding:10px 6px 9px;text-align:center;background:var(--cream);border:2.5px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;gap:2px}
-.iflow li+li{margin-left:18px}
-.iflow li+li::before{content:"";position:absolute;left:-15px;top:50%;width:11px;height:11px;border-top:2.5px solid var(--ink);border-right:2.5px solid var(--ink);transform:translateY(-50%) rotate(45deg) scale(.8)}
+.iflow li{position:relative;flex:1;padding:10px 6px 9px;text-align:center;background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;display:flex;flex-direction:column;gap:2px}
+.iflow li+li{margin-left:26px}
+.iflow li+li::before{content:"";position:absolute;left:-19px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-top:2.5px solid var(--ink);border-right:2.5px solid var(--ink);transform:rotate(45deg)}
 .iflow small{font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.1em;opacity:.6}
 .iflow b{font-size:15px;font-weight:800}
 .iflow .here{background:var(--hot);box-shadow:3px 3px 0 var(--ink)}
@@ -696,9 +689,6 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       <span class="chip">CASE 01 — COFFEE</span>
       <h1 id="title"><span class="l1">What You</span><span class="l2">Don't See</span></h1>
       <p class="lead">커피 한 잔이 내 손에 오기까지,<br>보이지 않던 31단계가 있어요.</p>
-      <div class="hero-tapwrap">
-        <p class="hero-tap" id="heroTap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11m0-1.5a1.8 1.8 0 0 1 3.6 0V12m0-1a1.8 1.8 0 0 1 3.4 0v4.5A6.5 6.5 0 0 1 12.5 22h-1.2A6 6 0 0 1 7 20l-3.2-3.6a1.9 1.9 0 0 1 2.7-2.6L9 15.5"/></svg><span><b>그림을 직접 눌러보세요</b><small>빨대 끝은 꾹 · 공장과 나무는 톡</small></span></p>
-      </div>
       <div class="hero-art" role="img" aria-label="커다란 커피 컵 안에 고래가 있고, 컵 주위로 커피 농장, 선박, 생수병, 벌목 현장이 이어지는 일러스트">
         <img class="ha-base" src="images/poster-hero.webp" width="1600" height="1897" alt="">
 <svg class="ha-fac ha-lq" id="lq" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="lqc"><path id="lqp" d=""/></clipPath><filter id="lqw" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter><mask id="lqm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1897"><image href="images/liquid.webp" x="493" y="466" width="682" height="984" filter="url(#lqw)"/></mask></defs><image href="images/liquid.webp" x="493" y="466" width="682" height="984" clip-path="url(#lqc)"/><g mask="url(#lqm)"><g clip-path="url(#lqc)"><path id="lqBand" fill="#ff3a4a" opacity=".0" d=""/></g><path id="lqLine" fill="none" stroke="#7c0a14" stroke-width="5" stroke-linejoin="round" opacity="0" d=""/></g></svg>
@@ -712,7 +702,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
           <g id="facPop"></g>
           <image id="facLever" href="images/fac-lever.webp" x="1423" y="553" width="111" height="107"/>
           <circle class="ha-hint" id="facHint" cx="1511" cy="574" r="30" fill="none" stroke="#fff" stroke-width="7"/>
-          <rect id="facTap" x="1225" y="440" width="270" height="270" fill="transparent"/>
+          <rect id="facTap" x="1215" y="430" width="365" height="290" fill="transparent"/>
         </svg>
 <svg class="ha-fac ha-fz" id="fz" viewBox="0 0 1600 1897" aria-hidden="true">
 <defs><clipPath id="hgc1"><rect x="0" y="0" width="1" height="1"/></clipPath><clipPath id="hgc2"><rect x="0" y="0" width="1" height="1"/></clipPath><clipPath id="hgc3"><rect x="0" y="0" width="1" height="1"/></clipPath><clipPath id="hgc4"><rect x="0" y="0" width="1" height="1"/></clipPath></defs>
@@ -748,7 +738,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 <g id="zFx"></g>
 <g id="exA" transform="translate(1417 1296)"><image href="images/ex-arm.webp" width="124" height="130"/></g>
 <g id="exB" transform="translate(1354 1332)"><image href="images/ex-body.webp" width="112" height="93"/></g>
-<circle class="ha-hint" id="strawHint" cx="596" cy="30" r="30" fill="none" stroke="#fff" stroke-width="7"/><circle id="strawHit" cx="598" cy="40" r="72" fill="transparent"/>
+<circle class="ha-hint" id="treeHint" cx="1361" cy="1150" r="30" fill="none" stroke="#fff" stroke-width="7"/><circle class="ha-hint" id="strawHint" cx="596" cy="30" r="30" fill="none" stroke="#fff" stroke-width="7"/><circle id="strawHit" cx="598" cy="40" r="72" fill="transparent"/>
 </svg>
         <img class="ha ha-float f1" src="images/float1.webp" width="72" height="34" alt="">
         <img class="ha ha-float f2" src="images/float2.webp" width="128" height="53" alt="">
@@ -761,9 +751,9 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <svg class="ha-fac" id="sa" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="sac"><rect id="sar" x="690" y="784" width="150" height="0"/></clipPath></defs><image href="images/straw-air.webp" x="690" y="770" width="150" height="240" clip-path="url(#sac)"/></svg>
         <img class="ha ha-drops l" src="images/whale-dropsL.webp" width="800" height="736" alt="">
         <img class="ha ha-drops r" src="images/whale-dropsR.webp" width="800" height="736" alt="">
-      </div>
-      <div class="hero-guide">
-        <p class="hero-go">아래로 스크롤하면 시작돼요<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></p>
+        <div class="hero-tapwrap">
+          <p class="hero-tap" id="heroTap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11m0-1.5a1.8 1.8 0 0 1 3.6 0V12m0-1a1.8 1.8 0 0 1 3.4 0v4.5A6.5 6.5 0 0 1 12.5 22h-1.2A6 6 0 0 1 7 20l-3.2-3.6a1.9 1.9 0 0 1 2.7-2.6L9 15.5"/></svg><span><b>그림을 직접 눌러보세요</b><small>빨대 끝은 꾹 · 공장과 나무는 톡</small></span></p>
+        </div>
       </div>
     </section>
 
@@ -771,9 +761,9 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       <p class="eyebrow">Background</p>
       <h2 id="h-about">왜 우리는 과정을<br>들여다보지 못할까요?</h2>
       <ul class="iq">
-        <li><small>PAY</small><span>몇 초면 끝나는 결제</span></li>
-        <li><small>ASK</small><span>질문하면 바로 오는 답변</span></li>
-        <li><small>ORDER</small><span>주문하면 집 앞까지</span></li>
+        <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="50" height="34" rx="6" fill="var(--yellow)"/><path d="M7 27h50"/><path d="M14 41h12"/><circle cx="48" cy="44" r="10" fill="var(--hot)"/><path d="m43.5 44 3.3 3.3 5.4-6.2"/></svg><span>몇 초면 끝나는<br>결제</span></li>
+        <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="var(--sky)"/><path d="M19 20a4.5 4.5 0 1 1 6.2 4.1c-1.3.6-1.7 1.4-1.7 2.6"/><path d="M23.6 31h.01" stroke-width="3.6"/><path d="M30 28h26a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-4v7l-8-7H30a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z" fill="var(--yellow)"/><path d="M33 39h2m5 0h2m5 0h2" stroke-width="3.6"/></svg><span>질문하면 바로<br>오는 답변</span></li>
+        <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 14 52 22v22L30 52 8 44V22z" fill="var(--yellow)"/><path d="M8 22l22 8 22-8M30 30v22"/><path d="M19 18l22 8" stroke-width="2.6"/><path d="M2 54h10M0 46h8" stroke-width="2.6"/><circle cx="52" cy="14" r="6" fill="var(--hot)"/></svg><span>주문하면<br>집 앞까지</span></li>
       </ul>
       <p class="ilead">결과는 더 빠르고 매끄러워졌지만,<br>그 사이의 과정은 점점 보이지 않게 되었어요.</p>
       <div class="iproj">
@@ -1327,24 +1317,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         r1 = Math.abs(r1); r2 = Math.abs(r2); r3 = Math.abs(r3);
         var cx0 = (bx + .5) * bw, cy0 = sy + sH / 2;
         mc.beginPath();
-        for (var qq = 0; qq < 3; qq++){
-          var ra = Math.abs(Math.sin(b * (3.1 + qq * 5.7) + qq)), rb = Math.abs(Math.sin(b * (7.3 + qq * 2.9) + qq * 2)), rc = Math.abs(Math.sin(b * (1.7 + qq * 4.3) + qq * 3));
-          var ccx = cx0 + (ra - .5) * bw * .32, ccy = cy0 + (rb - .5) * sH * .32, rr = bw * (.26 + rc * .14);
-          mc.moveTo(ccx + rr, ccy); mc.arc(ccx, ccy, rr, 0, 6.2832);
+        var hn = function(k, m2){ return Math.abs(Math.sin(b * (12.9 + k * 3.7) + m2 * 78.2) * 43758.5453) % 1; };
+        var nv = 4 + ((hn(1, 1) * 2.99) | 0), off = hn(2, 2) * 6.2832, el = .45 + hn(3, 3) * .75, rot = hn(4, 4) * 3.1416, bs = bw * (.38 + hn(5, 5) * .14);
+        for (var qq = 0; qq < nv; qq++){
+          var an = off + qq * 6.2832 / nv + (hn(6 + qq, 6) - .5) * .9, rq = bs * (.45 + hn(20 + qq, 7) * .75);
+          var ux = Math.cos(an) * rq * el, uy = Math.sin(an) * rq, px = cx0 + ux * Math.cos(rot) - uy * Math.sin(rot), py = cy0 + ux * Math.sin(rot) + uy * Math.cos(rot);
+          if (qq) mc.lineTo(px, py); else mc.moveTo(px, py);
         }
+        mc.closePath();
         mc.fill();
       }
       a.globalCompositeOperation = 'destination-in'; a.drawImage(m, 0, 0);
     }
     function makeStamps(){
       stamps = [];
-      for (var v = 0; v < 4; v++){
-        var c = document.createElement('canvas'); c.width = c.height = 48; var x = c.getContext('2d'); x.fillStyle = '#000'; x.beginPath();
-        for (var k = 0; k < 4; k++){
-          var ang = (v * 1.7 + k * 1.9), rr = 15 + ((v * 5 + k * 3) % 5), cxx = 24 + Math.cos(ang) * 5, cyy = 24 + Math.sin(ang) * 5;
-          x.moveTo(cxx + rr, cyy); x.arc(cxx, cyy, rr, 0, 6.2832);
+      for (var v = 0; v < 6; v++){
+        var c = document.createElement('canvas'); c.width = c.height = 48; var x = c.getContext('2d'); x.fillStyle = '#000';
+        for (var k = 0; k < 3; k++){
+          var hh = function(m){ return Math.abs(Math.sin((v * 7 + k * 3 + 1) * (m + 1.3) * 12.9898) * 43758.5453) % 1; };
+          var nv = 5 + ((hh(1) * 3) | 0), off = hh(2) * 6.2832, rr = 15 + hh(3) * 7, cxx = 24 + (hh(4) - .5) * 9, cyy = 24 + (hh(5) - .5) * 9, el = .7 + hh(6) * .5, rot = hh(7) * 3.14;
+          x.beginPath();
+          for (var q = 0; q < nv; q++){
+            var an = off + q * 6.2832 / nv + (hh(8 + q) - .5) * .7, rq = rr * (.65 + hh(20 + q) * .55), ux = Math.cos(an) * rq * el, uy = Math.sin(an) * rq;
+            var px = cxx + ux * Math.cos(rot) - uy * Math.sin(rot), py = cyy + ux * Math.sin(rot) + uy * Math.cos(rot);
+            if (q) x.lineTo(px, py); else x.moveTo(px, py);
+          }
+          x.closePath(); x.fill();
         }
-        x.fill(); stamps.push(c);
+        stamps.push(c);
       }
     }
     function draw(withPile, p){
@@ -1384,7 +1384,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (er.length){
         ctx.globalCompositeOperation = 'destination-out';
         var ew = dw * 2.3, eh = dh * 2.3;
-        for (var e = 0; e < er.length; e++){ var ei = er[e]; ctx.drawImage(stamps[ei & 3], ox + ((ei % BX) + .5) * dw - ew / 2, oy + (((ei / BX) | 0) + .5) * dh - eh / 2, ew, eh); }
+        for (var e = 0; e < er.length; e++){ var ei = er[e]; ctx.drawImage(stamps[(ei * 5 + (ei >> 3)) % 6], ox + ((ei % BX) + .5) * dw - ew / 2, oy + (((ei / BX) | 0) + .5) * dh - eh / 2, ew, eh); }
         ctx.globalCompositeOperation = 'source-over';
       }
       var src = atl || imE;
@@ -1602,6 +1602,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     trees.forEach(function(tr){
       var m = fz.getBoundingClientRect;
       tr.tb.addEventListener('pointerdown', function(e){
+        var th = fz.querySelector('#treeHint'); if (th) th.classList.add('off');
         if (tr.st) return;
         var r = art.getBoundingClientRect(), k = 1600 / r.width, px = (e.clientX - r.left) * k;
         var tx = +tr.g.getAttribute('transform').match(/translate\(([-\d.]+)/)[1] + tr.bx;
