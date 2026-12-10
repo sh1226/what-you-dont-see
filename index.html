@@ -240,9 +240,10 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 .sc-road{left:0;top:2cqw;width:100%}
 .sc-fence{position:absolute;left:0;right:0;top:27cqw;height:7.5cqw;background:url(images/fence.webp) left center/auto 100% repeat-x}
 .sc-truck{width:32cqw;top:12cqw;left:-34cqw;scale:-1 1;animation:scTruck 4.6s cubic-bezier(.3,0,.7,1) infinite}
-.sc-ship{width:64cqw;bottom:3cqw;left:-70cqw;animation:scShip 10s linear infinite}
+.sc-ship{width:min(64cqw,230px);bottom:40px;left:-70cqw;animation:scShip 10s linear infinite}
 .sc-wave{position:absolute;height:0;border-top:2.5px dashed rgba(255,255,255,.55);width:22cqw}
-.sc-wave.w1{left:12cqw;top:50cqw}.sc-wave.w2{left:66cqw;top:62cqw}
+.sc-wave{z-index:0}.sc-ship{z-index:1}
+.sc-wave.w1{left:12cqw;bottom:66px}.sc-wave.w2{left:62cqw;bottom:48px}
 @keyframes scTruck{from{left:-34cqw}to{left:100%}}
 @keyframes scShip{0%{left:-70cqw;margin-bottom:0}25%{margin-bottom:-2px}50%{margin-bottom:1px}75%{margin-bottom:-2px}100%{left:100%;margin-bottom:0}}
 .c-supply{background:var(--yellow)} .c-distance{background:var(--hot)}
@@ -513,6 +514,8 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .mine{background:linear-gradient(var(--sky),var(--butter) 150px)}
 .mine-box{margin-top:22px;padding:16px;border:2.5px solid var(--ink);border-radius:20px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stepper,.seg{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{touch-action:manipulation}
 .stepper button{flex:none;width:52px;height:52px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;box-shadow:3px 3px 0 var(--ink);font-family:var(--body);font-size:28px;font-weight:800;line-height:1;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stepper button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .st-n{text-align:center}
@@ -910,8 +913,8 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
             <img class="sc-road" src="images/road.webp" width="1472" height="366" loading="lazy" alt="">
             <i class="sc-fence"></i>
             <img class="sc-truck" src="images/truck-yellow.webp" width="300" height="131" loading="lazy" alt="">
-            <img class="sc-ship" src="images/ship-1.webp" width="560" height="265" loading="lazy" alt="">
             <i class="sc-wave w1"></i><i class="sc-wave w2"></i>
+            <img class="sc-ship" src="images/ship-1.webp" width="560" height="265" loading="lazy" alt="">
           </span>
         </button>
         <button class="card c-foot" data-sheet="foot">
