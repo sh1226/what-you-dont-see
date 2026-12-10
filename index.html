@@ -430,7 +430,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .guess{background:linear-gradient(var(--pink),var(--sky) 150px)}
 .g-box{margin-top:22px;padding:18px 16px 16px;border:2.5px solid var(--ink);border-radius:20px;background:var(--cream);box-shadow:4px 4px 0 var(--ink)}
 .g-step{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;opacity:.65}
-.g-q{margin-top:6px;font-size:17px;font-weight:800;line-height:1.45;word-break:keep-all}
+.g-q{margin-top:6px;white-space:nowrap;font-weight:800;line-height:1.45;word-break:keep-all}
 .g-val{margin-top:14px;text-align:center}
 .g-val b{font-family:var(--display);font-size:56px;line-height:1;letter-spacing:-.02em;color:var(--hot)}
 .g-val small{margin-left:6px;font-size:16px;font-weight:800}
@@ -1591,7 +1591,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* unified section reveal */
   if (!reduce && 'IntersectionObserver' in window){
-    var RV = [['.sec .eyebrow',0],['.sec h2',.07],['.sec .sub',.14],['.cup-wrap',.12],['.cards .card',-1],['.steps-wrap',.2],['.glance-box',.2],['.glance .btn',.3],['.source ul',.2],['.source .disc',.28],['.foot-note',.1],['.ending p',0],['.ending .up',.12]];
+    var RV = [['.sec .eyebrow',0],['.sec h2',.07],['.sec .sub',.14],['.cup-wrap',.12],['.cards .card',-1],['.steps-wrap',.2],['.glance-box',.2],['.glance .btn',.3],['.source ul',.2],['.source .disc',.28],['.foot-note',.1],['.ending .eyebrow',0],['.ending .end-h',.07],['.ending p:not(.eyebrow)',.14],['.ending .up',.12]];
     var rvIo = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); rvIo.unobserve(e.target); } }); }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
     RV.forEach(function(r){
       [].forEach.call(document.querySelectorAll(r[0]), function(n, i){
@@ -1813,17 +1813,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function nf(x){ return Math.round(x).toLocaleString('ko-KR'); }
   function buzz(){ try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) {} }
   var Q = [
-    {q:'커피 한 잔을 만드는 데 쓰인 물은<br>2L 생수병으로 몇 병일까요?', min:0, max:400, step:5, def:40, a:175, u:'병'},
-    {q:'4,000원짜리 커피에서 커피 농부에게 돌아가는 몫은<br>몇 %일까요?', min:0, max:50, step:1, def:25, a:5, u:'%'},
-    {q:'버려진 컵이 완전히 사라지려면, 최대 몇 년이 걸릴까요?', min:0, max:500, step:10, def:20, a:200, u:'년'}
+    {q:'한 잔에 쓰인 물은 2L 생수병 몇 병일까요?', min:0, max:400, step:5, def:40, a:175, u:'병'},
+    {q:'4,000원 커피, 농부 몫은 몇 %일까요?', min:0, max:50, step:1, def:25, a:5, u:'%'},
+    {q:'버려진 컵이 사라지려면 최대 몇 년일까요?', min:0, max:500, step:10, def:20, a:200, u:'년'}
   ];
+  var qSize = 17;
+  function qFit(){ var e = document.getElementById('gQ'), keep = e.innerHTML, w = e.clientWidth;
+    if (w){ var m = 17; Q.forEach(function(z){ e.innerHTML = z.q; var g = 17; e.style.fontSize = g + 'px'; while (g > 13 && e.scrollWidth > w){ g -= .5; e.style.fontSize = g + 'px'; } if (g < m) m = g; }); qSize = m; e.innerHTML = keep; }
+    e.style.fontSize = qSize + 'px'; }
+  addEventListener('resize', qFit);
   var box = document.getElementById('gBox');
   if (box){
     var i = 0, hits = 0, rg = document.getElementById('gR'), gv = document.getElementById('gV');
     function $(id){ return document.getElementById(id); }
     function showQ(){
       var Z = Q[i]; box.classList.remove('revealed'); box.removeAttribute('data-done'); $('gAns').hidden = true; $('gSum').hidden = true;
-      $('gStep').textContent = (i + 1) + ' / ' + Q.length; $('gQ').innerHTML = Z.q; $('gU').textContent = Z.u;
+      $('gStep').textContent = (i + 1) + ' / ' + Q.length; $('gQ').innerHTML = Z.q; qFit(); $('gU').textContent = Z.u;
       rg.min = Z.min; rg.max = Z.max; rg.step = Z.step; rg.value = Z.def; gv.textContent = nf(Z.def);
       $('gMin').textContent = nf(Z.min) + Z.u; $('gMax').textContent = nf(Z.max) + Z.u;
     }
@@ -1968,14 +1973,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* toc active */
   var links = [].slice.call(document.querySelectorAll('nav#menu a')), secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
   function act(){
-    var y = innerHeight * .35, cur = -1;
+    var y = innerHeight * .6, cur = -1;
     secs.forEach(function(sec, k){ if (sec && sec.getBoundingClientRect().top <= y) cur = k; });
     links.forEach(function(a, k){ a.classList.toggle('on', k === cur); if (k === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', act, { passive: true }); act();
   /* loader */
   var ld = document.getElementById('loader'), t0 = performance.now(), gone = false;
-  function hide(){ if (gone || !ld) return; gone = true; document.documentElement.classList.remove('ld'); ld.classList.add('out'); setTimeout(function(){ if (ld.parentNode) ld.parentNode.removeChild(ld); }, 700); }
+  function hide(){ if (gone || !ld) return; gone = true; ld.classList.add('out'); setTimeout(function(){ document.documentElement.classList.remove('ld'); }, 220); setTimeout(function(){ if (ld.parentNode) ld.parentNode.removeChild(ld); }, 700); }
   function ready(){ var w = Math.max(0, 900 - (performance.now() - t0)); setTimeout(hide, w); }
   if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
   setTimeout(hide, 4500);
