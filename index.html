@@ -662,6 +662,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .cup-pile{--f:50%}.cup-dust{display:none!important}}
 
 /* ---------- responsive: tablet / desktop ---------- */
+.hero-frame{display:contents}
 @media (min-width:640px) and (max-width:959px){
   .app{max-width:640px}
   dialog.sheet{max-width:640px}
@@ -669,19 +670,20 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 @media (min-width:960px){
   :root{--pad:max(48px,calc((100vw - 1160px) / 2))}
   .app{max-width:none}
-  .bar{padding-left:var(--pad);padding-right:calc(var(--pad) - 6px)}
-  nav#menu{left:auto;right:calc(var(--pad) - 6px);top:calc(100% + 8px);width:340px;border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:8px 14px 12px}
+  .bar{padding-left:clamp(24px,2.6vw,40px);padding-right:clamp(18px,2vw,32px)}
+  nav#menu{left:auto;right:clamp(18px,2vw,32px);top:calc(100% + 8px);width:340px;border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:8px 14px 12px}
   .hero,.sec,.ending{padding-left:var(--pad);padding-right:var(--pad)}
   h2{font-size:clamp(36px,3.6vw,48px);line-height:1.22}
   .eyebrow{font-size:14px;margin-bottom:10px}
   .sub{font-size:18px;margin-top:12px}
   .sec{padding-top:88px;padding-bottom:96px}
   /* hero */
-  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(600px,46vw,calc((100vh - 150px) * .84)));column-gap:clamp(40px,5vw,72px);grid-template-rows:1fr auto auto auto 1fr;padding-top:56px;padding-bottom:64px;min-height:calc(100vh - 54px);min-height:calc(100dvh - 54px)}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(600px,46vw,calc((100vh - 200px) * .84)));column-gap:clamp(40px,5vw,72px);grid-template-rows:1fr auto auto auto 1fr;padding-top:56px;padding-bottom:64px;min-height:calc(100vh - 54px);min-height:calc(100dvh - 54px)}
   .hero .chip{grid-column:1;grid-row:2;justify-self:start}
-  .hero h1{grid-column:1;grid-row:3;font-size:clamp(68px,8.4vw,128px);margin-top:20px}
+  .hero h1{grid-column:1;grid-row:3;font-size:clamp(60px,6.8vw,104px);margin-top:20px}
   .hero p.lead{grid-column:1;grid-row:4;max-width:none;margin-top:26px;font-size:clamp(19px,1.8vw,24px)}
-  .hero-art{grid-column:2;grid-row:1 / -1;width:100%;margin:0;border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;align-self:center}
+  .hero-frame{display:block;grid-column:2;grid-row:1 / -1;align-self:center;padding-top:clamp(28px,3.2vw,44px);border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+  .hero-art{width:100%;margin:0}
   .hero-tapwrap{top:44%}
   /* about */
   .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(40px,6vw,88px);align-items:start}
@@ -768,7 +770,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       <span class="chip">CASE 01 — COFFEE</span>
       <h1 id="title"><span class="l1">What You</span><span class="l2">Don't See</span></h1>
       <p class="lead">커피 한 잔이 내 손에 오기까지,<br>보이지 않던 31단계가 있어요.</p>
-      <div class="hero-art" role="img" aria-label="커다란 커피 컵 안에 고래가 있고, 컵 주위로 커피 농장, 선박, 생수병, 벌목 현장이 이어지는 일러스트">
+      <div class="hero-frame"><div class="hero-art" role="img" aria-label="커다란 커피 컵 안에 고래가 있고, 컵 주위로 커피 농장, 선박, 생수병, 벌목 현장이 이어지는 일러스트">
         <img class="ha-base" src="images/poster-hero.webp" width="1600" height="1897" alt="">
 <svg class="ha-fac ha-lq" id="lq" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="lqc"><path id="lqp" d=""/></clipPath><filter id="lqw" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter><mask id="lqm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1897"><image href="images/liquid.webp" x="493" y="466" width="682" height="984" filter="url(#lqw)"/></mask></defs><image href="images/liquid.webp" x="493" y="466" width="682" height="984" clip-path="url(#lqc)"/><g mask="url(#lqm)"><g clip-path="url(#lqc)"><path id="lqBand" fill="#ff3a4a" opacity=".0" d=""/></g><path id="lqLine" fill="none" stroke="#7c0a14" stroke-width="5" stroke-linejoin="round" opacity="0" d=""/></g></svg>
         <svg class="ha-fac" id="fac" viewBox="0 0 1600 1897" aria-hidden="true">
@@ -833,7 +835,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
         <div class="hero-tapwrap">
           <p class="hero-tap" id="heroTap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11m0-1.5a1.8 1.8 0 0 1 3.6 0V12m0-1a1.8 1.8 0 0 1 3.4 0v4.5A6.5 6.5 0 0 1 12.5 22h-1.2A6 6 0 0 1 7 20l-3.2-3.6a1.9 1.9 0 0 1 2.7-2.6L9 15.5"/></svg><span><b>그림을 직접 눌러보세요</b><small>빨대 끝은 꾹 · 공장과 나무는 톡</small></span></p>
         </div>
-      </div>
+      </div></div>
     </section>
 
     <section class="sec intro" id="about" aria-labelledby="h-about">
@@ -1286,21 +1288,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function build(){
       if (!fx){ fx = document.createElement('div'); fx.className = 'trashfx'; fx.setAttribute('aria-hidden', 'true'); ground = document.createElement('div'); ground.className = 'tg'; sec.appendChild(fx); }
       fx.textContent = ''; fx.appendChild(ground); items = [];
-      var W = sec.clientWidth || 390, H = sec.clientHeight || 900, N = 30, COLS = 6, SP = Math.max(26, Math.round(W / 14)), seed = 7;
+      var W = sec.clientWidth || 390, H = sec.clientHeight || 900, N = 30, COLS = 6, SP = Math.min(40, Math.max(26, Math.round(W / 14))), seed = 7;
       function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
       var rows = Math.ceil(H / SP) + 2, cols = Math.ceil(W / SP) + 1, frag = document.createDocumentFragment();
       for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++){
         var x = c * SP + (r % 2 ? SP / 2 : 0) + (rnd() - .5) * SP * .9, y = H - r * SP * .8 + (rnd() - .5) * SP * .7;
         var sz = SP * (1.45 + rnd() * .75), k = (rnd() * N) | 0, e = document.createElement('i');
         e.className = 'tr'; e.style.cssText = 'width:' + sz.toFixed(0) + 'px;height:' + sz.toFixed(0) + 'px;left:' + (x - sz / 2).toFixed(0) + 'px;top:' + (y - sz / 2).toFixed(0) + 'px;--r:' + ((rnd() * 360) | 0) + 'deg;z-index:' + (1000 - r) + ';background-size:' + (COLS * sz).toFixed(0) + 'px auto;background-position:' + (-(k % COLS) * sz).toFixed(0) + 'px ' + (-((k / COLS) | 0) * sz).toFixed(0) + 'px';
-        e._t = (H - y) / H * .96 + rnd() * .04; frag.appendChild(e); items.push(e);
+        e._t = Math.max(.04, (H - y) / H * .96 + rnd() * .04); frag.appendChild(e); items.push(e);
       }
       fx.appendChild(frag); built = 1; bw = W; bh = H; shown = -1; apply();
     }
     function apply(){
       if (!fx) return;
       var h = lv * 1.06 * bh - 26; ground.style.height = Math.max(0, h) + 'px';
-      for (var i = 0; i < items.length; i++){ var on = items[i]._t <= lv * 1.04; if (on !== !!items[i]._on){ items[i]._on = on; items[i].classList.toggle('on', on); } }
+      for (var i = 0; i < items.length; i++){ var on = lv > .002 && items[i]._t <= lv * 1.04; if (on !== !!items[i]._on){ items[i]._on = on; items[i].classList.toggle('on', on); } }
     }
     function set(p, haptic){
       lv = Math.max(0, Math.min(1, p));
