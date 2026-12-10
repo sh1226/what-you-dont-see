@@ -272,6 +272,9 @@ h2{font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
 /* journey */
 .journey{background:linear-gradient(var(--butter),var(--lpink) 150px)}
 .steps-wrap{margin:8px -20px 0}
+.sub .one{white-space:nowrap;font-size:min(1em,3.55vw)}
+.steps{scrollbar-width:none;-ms-overflow-style:none}
+.steps::-webkit-scrollbar{display:none;width:0;height:0}
 .steps{display:flex;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 20px 4px;-webkit-overflow-scrolling:touch}
 .steps li{position:relative;flex:none;width:96px;scroll-snap-align:start;text-align:center}
 .steps li::before{content:"";position:absolute;z-index:0;top:32px;left:-50%;width:100%;border-top:3px dotted var(--ink)}
@@ -565,10 +568,10 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .retract .slot::after{animation:led .35s steps(2) 4}
 @keyframes printIn{0%{translate:0 0}8%{translate:0 0}28%{translate:0 -6%}33%{translate:0 -6%}52%{translate:0 -31%}57%{translate:0 -31%}76%{translate:0 -62%}81%{translate:0 -62%}100%{translate:0 -104%}}
 @keyframes printOut{0%{translate:0 -104%}12%{translate:0 -88%}17%{translate:0 -88%}36%{translate:0 -62%}41%{translate:0 -62%}60%{translate:0 -31%}65%{translate:0 -31%}84%{translate:0 -6%}89%{translate:0 -6%}100%{translate:0 0}}
-.receipt-sec.dots{background:linear-gradient(var(--sky),color(display-p3 0.365 0.651 0.910 / 0)) 0 0/100% 170px no-repeat,color(display-p3 1.000 0.565 0.875) url(images/wallpaper.webp) center/cover no-repeat}
+.receipt-sec.dots{background:linear-gradient(color(display-p3 1.000 0.565 0.875 / 0),color(display-p3 1.000 0.565 0.875)) 0 100%/100% 90px no-repeat,linear-gradient(var(--sky),color(display-p3 0.365 0.651 0.910 / 0)) 0 0/100% 170px no-repeat,color(display-p3 1.000 0.565 0.875) url(images/wallpaper.webp) center/cover no-repeat}
 /* ---------- ending ---------- */
-.ending{padding:44px 20px 140px;text-align:center;margin-top:-1px}
-.ending.dots{background:linear-gradient(color(display-p3 0.247 0.129 0.043 / 0),var(--ink)) 0 100%/100% 130px no-repeat,color(display-p3 1.000 0.565 0.875) url(images/wallpaper.webp) center bottom/cover no-repeat}
+.ending{padding:44px 20px 140px;text-align:center;margin-top:0}
+.ending.dots{background:linear-gradient(color(display-p3 0.247 0.129 0.043 / 0),var(--ink)) 0 100%/100% 130px no-repeat,linear-gradient(color(display-p3 1.000 0.565 0.875),color(display-p3 1.000 0.565 0.875 / 0)) 0 0/100% 90px no-repeat,color(display-p3 1.000 0.565 0.875) url(images/wallpaper.webp) center bottom/cover no-repeat}
 .end-h{font-size:24px;line-height:1.3;letter-spacing:-.03em;margin:4px 0 16px}
 .ending .eyebrow{margin:0}
 .acts{list-style:none;padding:0;margin:0 0 16px;text-align:left;display:grid;gap:10px}
@@ -650,7 +653,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       <p class="lead">커피 한 잔이 내 손에 오기까지,<br>보이지 않던 31단계가 있어요.</p>
       <div class="hero-art" role="img" aria-label="커다란 커피 컵 안에 고래가 있고, 컵 주위로 커피 농장, 선박, 생수병, 벌목 현장이 이어지는 일러스트">
         <img class="ha-base" src="images/poster-hero.webp" width="1600" height="1897" alt="">
-<svg class="ha-fac ha-lq" id="lq" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="lqc"><path id="lqp" d=""/></clipPath></defs><image href="images/liquid.webp" x="493" y="466" width="682" height="984" clip-path="url(#lqc)"/><g clip-path="url(#lqc)"><path id="lqBand" fill="#ff3a4a" opacity=".0" d=""/></g><path id="lqLine" fill="none" stroke="#7c0a14" stroke-width="5" stroke-linejoin="round" opacity="0" d=""/></svg>
+<svg class="ha-fac ha-lq" id="lq" viewBox="0 0 1600 1897" aria-hidden="true"><defs><clipPath id="lqc"><path id="lqp" d=""/></clipPath><filter id="lqw" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter><mask id="lqm" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1897"><image href="images/liquid.webp" x="493" y="466" width="682" height="984" filter="url(#lqw)"/></mask></defs><image href="images/liquid.webp" x="493" y="466" width="682" height="984" clip-path="url(#lqc)"/><g mask="url(#lqm)"><g clip-path="url(#lqc)"><path id="lqBand" fill="#ff3a4a" opacity=".0" d=""/></g><path id="lqLine" fill="none" stroke="#7c0a14" stroke-width="5" stroke-linejoin="round" opacity="0" d=""/></g></svg>
         <svg class="ha-fac" id="fac" viewBox="0 0 1600 1897" aria-hidden="true">
           <g id="facBehind"></g>
           <image href="images/fac-occL.webp" x="1229" y="545" width="63" height="95"/>
@@ -778,7 +781,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
     <section class="sec disposal" id="disposal" aria-labelledby="h-disposal">
       <p class="eyebrow">Disposal</p>
       <h2 id="h-disposal">사용은 20분,<br>분해는 최대 200년이 걸려요</h2>
-      <p class="sub">여기서 ‘사용’은 커피를 받아서 다 마실 때까지의 시간이에요.<br>컵이 쓰이는 건 그 잠깐뿐,<br>버려진 뒤에는 아주 오래 남아요.</p>
+      <p class="sub">여기서 ‘사용’은 커피를 받아서 다 마실 때까지의 시간이에요.<br><span class="one">컵이 쓰이는 건 그 잠깐뿐, 버려진 뒤에는 아주 오래 남아요.</span></p>
       <div class="cup-wrap" id="cupWrap" role="img" aria-label="뚜껑과 빨대가 달린 컵. 바닥에 버려진 컵이 가득 쌓여 있다">
         <div class="cup-stage">
           <div class="cup-shake">
@@ -916,10 +919,10 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
       <p class="eyebrow">What Now</p>
       <h2 class="end-h">그럼, 뭘 할 수 있을까요?</h2>
       <ul class="acts">
-        <li><b>1</b><span><strong>내 컵 가져가기</strong>텀블러나 다회용컵을 쓰면 컵·뚜껑·빨대가 통째로 줄어요. 할인해 주는 매장도 있어요.</span></li>
+        <li><b>1</b><span><strong>내 컵 가져가기</strong>텀블러나 다회용컵을 쓰면 컵·뚜껑·빨대가 통째로 줄어요.<br>할인해 주는 매장도 있어요.</span></li>
         <li><b>2</b><span><strong>빨대·홀더 사양하기</strong>꼭 필요하지 않다면 “빼 주세요” 한마디면 돼요.</span></li>
         <li><b>3</b><span><strong>버릴 땐 나눠서</strong>남은 음료는 비우고, 뚜껑·빨대·홀더·컵을 분리해서 배출해요.</span></li>
-        <li><b>4</b><span><strong>누가 만든 커피인지 묻기</strong>원산지나 공정무역 표시를 확인해 보면, 영수증 뒤의 숫자가 달라 보여요.</span></li>
+        <li><b>4</b><span><strong>누가 만든 커피인지 묻기</strong>원산지나 공정무역 표시를 확인해 보세요.<br>영수증 뒤에 가려진 숫자가 달라 보이기 시작해요.</span></li>
       </ul>
       <p class="end-note">한 사람의 선택만으로 구조가 바뀌지는 않아요. 그래도 알고 나면, 질문이 달라져요.</p>
       <button type="button" class="rc-btn end-share" id="shareBtn">이 이야기 공유하기</button>
@@ -1223,48 +1226,59 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!atl) makeAtlas();
     }
     /* round, irregular particles: bake every block into a blob-shaped tile once, so flying pieces are not square */
-    var atl = null;
+    var atl = null, pc = null, stamps = null;
     function makeAtlas(){
       var W = imE.naturalWidth, H = imE.naturalHeight, bw = W / BX, bh = 2 * H / GY, i, b, bx, by, sy, sH;
       atl = document.createElement('canvas'); atl.width = W; atl.height = H;
       var a = atl.getContext('2d', {colorSpace:'display-p3'}), m = document.createElement('canvas'); m.width = W; m.height = H; var mc = m.getContext('2d');
       a.drawImage(imE, 0, 0); mc.fillStyle = '#000';
+      pc = document.createElement('canvas'); pc.width = W; pc.height = H; var pcx = pc.getContext('2d', {colorSpace:'display-p3'});
       for (i = 0; i < blk.length; i++){
         b = blk[i]; bx = b % BX; by = (b / BX) | 0; sy = by * bh; sH = Math.min(bh, H - sy);
-        if (bP[b]) a.drawImage(imF, bx * bw, sy, bw, sH, bx * bw, sy, bw, sH);
+        if (bP[b]){ a.drawImage(imF, bx * bw, sy, bw, sH, bx * bw, sy, bw, sH); pcx.drawImage(imF, bx * bw, sy, bw, sH, bx * bw, sy, bw, sH); }
         var r1 = (Math.sin(b * 12.9898) * 43758.5453) % 1, r2 = (Math.sin(b * 78.233) * 12345.6789) % 1, r3 = (Math.sin(b * 39.346) * 9876.5432) % 1;
         r1 = Math.abs(r1); r2 = Math.abs(r2); r3 = Math.abs(r3);
-        mc.beginPath(); mc.ellipse((bx + .5) * bw, sy + sH / 2, bw * (.36 + r1 * .16), sH / bh * bh * (.36 + r2 * .16), r3 * 3.14, 0, 6.2832); mc.fill();
+        var cx0 = (bx + .5) * bw, cy0 = sy + sH / 2;
+        mc.beginPath();
+        for (var qq = 0; qq < 3; qq++){
+          var ra = Math.abs(Math.sin(b * (3.1 + qq * 5.7) + qq)), rb = Math.abs(Math.sin(b * (7.3 + qq * 2.9) + qq * 2)), rc = Math.abs(Math.sin(b * (1.7 + qq * 4.3) + qq * 3));
+          var ccx = cx0 + (ra - .5) * bw * .32, ccy = cy0 + (rb - .5) * sH * .32, rr = bw * (.26 + rc * .14);
+          mc.moveTo(ccx + rr, ccy); mc.arc(ccx, ccy, rr, 0, 6.2832);
+        }
+        mc.fill();
       }
       a.globalCompositeOperation = 'destination-in'; a.drawImage(m, 0, 0);
+    }
+    function makeStamps(){
+      stamps = [];
+      for (var v = 0; v < 4; v++){
+        var c = document.createElement('canvas'); c.width = c.height = 48; var x = c.getContext('2d'); x.fillStyle = '#000'; x.beginPath();
+        for (var k = 0; k < 4; k++){
+          var ang = (v * 1.7 + k * 1.9), rr = 15 + ((v * 5 + k * 3) % 5), cxx = 24 + Math.cos(ang) * 5, cyy = 24 + Math.sin(ang) * 5;
+          x.moveTo(cxx + rr, cyy); x.arc(cxx, cyy, rr, 0, 6.2832);
+        }
+        x.fill(); stamps.push(c);
+      }
     }
     function draw(withPile, p){
       ctx.clearRect(0, 0, cv.width, cv.height);
       var W = imE.naturalWidth, H = imE.naturalHeight, bw = W / BX, bh = 2 * H / GY, dw = bw * scl, dh = bh * scl, s0 = dw * 1.04;
-      var runI = -1, runLen = 0, runPile = 0, runPrev = -2;
-      function flush(){
-        if (runI < 0) return;
-        var bx = runI % BX, by = (runI / BX) | 0, sy = by * bh, sH = Math.min(bh, H - sy);
-        var x0 = Math.round(ox + bx * dw), x1 = Math.round(ox + (bx + runLen) * dw), y0 = Math.round(oy + by * dh), y1 = Math.round(oy + by * dh + sH * scl);
-        ctx.drawImage(imE, bx * bw, sy, bw * runLen, sH, x0, y0, x1 - x0, y1 - y0);
-        if (runPile) ctx.drawImage(imF, bx * bw, sy, bw * runLen, sH, x0, y0, x1 - x0, y1 - y0);
-        runI = -1; runLen = 0;
-      }
-      ctx.globalAlpha = 1;
+      if (!stamps) makeStamps();
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      ctx.drawImage(imE, ox, oy, W * scl, H * scl);
+      if (withPile && pc) ctx.drawImage(pc, ox, oy, W * scl, H * scl);
+      var fl = [], er = [];
       var P = ptr.on ? ptr : null, R = 42 * dpr, R2 = R * R, rad = P && P.burst ? 9 : 3, fr = Math.pow(.93, dtf);
       for (var k = 0, n = blk.length; k < n; k++){
         var i = blk[k], t = (p - dl[i]) / LOCAL;
-        if (t >= 1) continue;
-        var bx = i % BX, by = (i / BX) | 0, pile = withPile && bP[i] ? 1 : 0;
+        var bx = i % BX, by = (i / BX) | 0;
         if (t <= 0 && P && force){
           var ddx = ox + (bx + .5) * dw - P.x, ddy = oy + (by + .5) * dh - P.y;
           if (ddx * ddx + ddy * ddy < R2){ dl[i] = p - .0006; t = .0016; }
         }
-        if (t <= 0){
-          if (runI >= 0 && runPrev === i - 1 && runPile === pile && (runI / BX | 0) === by){ runLen++; runPrev = i; }
-          else { flush(); runI = i; runLen = 1; runPile = pile; runPrev = i; }
-          continue;
-        }
+        if (t <= 0) continue;
+        er.push(i);
+        if (t >= 1) continue;
         if (lite && (i & 1)) continue;
         var al = t < .3 ? 1 : 1 - (t - .3) / .7; if (al < .04) continue; al = al * al;
         var a = t * t * Math.sqrt(t), b = Math.pow(t, 1.35), q = t * 4; if (q > 1) q = 1;
@@ -1278,10 +1292,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         wx[i] += wvx[i] * dtf; wy[i] += wvy[i] * dtf; wvx[i] *= fr; wvy[i] *= fr;
         x += wx[i]; y += wy[i];
         var sy = by * bh, sH = Math.min(bh, H - sy);
-        flush(); ctx.globalAlpha = al;
-        ctx.drawImage(atl || imE, bx * bw, sy, bw, sH, x, y, sz, sz * sH / bh);
+        fl.push(al, x, y, sz, sz * sH / bh, bx * bw, sy, sH);
       }
-      ctx.globalAlpha = 1; flush();
+      if (er.length){
+        ctx.globalCompositeOperation = 'destination-out';
+        var ew = dw * 2.3, eh = dh * 2.3;
+        for (var e = 0; e < er.length; e++){ var ei = er[e]; ctx.drawImage(stamps[ei & 3], ox + ((ei % BX) + .5) * dw - ew / 2, oy + (((ei / BX) | 0) + .5) * dh - eh / 2, ew, eh); }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      var src = atl || imE;
+      for (var f = 0; f < fl.length; f += 8){ ctx.globalAlpha = fl[f]; ctx.drawImage(src, fl[f + 5], fl[f + 6], bw, fl[f + 7], fl[f + 1], fl[f + 2], fl[f + 3], fl[f + 4]); }
+      ctx.globalAlpha = 1;
     }
     function enter(i, carry){
       idx = i; el = carry || 0;
@@ -1747,12 +1768,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var rafId = 0, near = false, Lt = 0, Lc = 0, tiltC = 0, tiltT = 0, lastTs = 0;
   function target(){
     var pr = path.getBoundingClientRect(), focus = window.innerHeight * .55 - pr.top;
-    var Lr = focus <= 0 ? 0 : lenForY(Math.max(0, Math.min(geoH, focus))), q = 0;
-    while (q < A.length - 1 && A[q + 1] <= Lr) q++;
-    var idx;
-    if (q >= A.length - 1) idx = A.length - 1;
-    else { var u = (Lr - A[q]) / Math.max(1, A[q + 1] - A[q]); idx = idxPrev === q + 1 ? (u >= .25 ? q + 1 : q) : (u >= .42 ? q + 1 : q); }
-    idxPrev = idx; Lt = A[idx];
+    Lt = focus <= 0 ? 0 : lenForY(Math.max(0, Math.min(geoH, focus)));
     return focus;
   }
   function render(focus){
@@ -1769,16 +1785,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function loop(ts){
     rafId = 0;
     var dt = Math.min(.05, (ts - (lastTs || ts)) / 1000); lastTs = ts;
-    var f = target(), moving = false;
-    if (!tw || tw.to !== Lt) tw = {from: Lc, to: Lt, t0: ts};
-    var u = Math.min(1, (ts - tw.t0) / DUR);
-    if (u < 1){ Lc = tw.from + (tw.to - tw.from) * easeB(u); moving = true; } else Lc = tw.to;
-    Lc = Math.max(0, Math.min(len, Lc));
+    var f = target(), d = Lt - Lc;
+    Lc += d * (1 - Math.exp(-dt * 11));
+    if (Math.abs(Lt - Lc) < .3) Lc = Lt;
+    var moving = Lc !== Lt;
     render(f);
     if (near && (moving || Math.abs(tiltT - tiltC) > .25)){ rafId = requestAnimationFrame(loop); } else { lastTs = 0; }
   }
   function easeB(u){ var c1 = 1.35, c2 = c1 * 1.525; return u < .5 ? (Math.pow(2 * u, 2) * ((c2 + 1) * 2 * u - c2)) / 2 : (Math.pow(2 * u - 2, 2) * ((c2 + 1) * (2 * u - 2) + c2) + 2) / 2; }
-  function update(){ var f = target(); Lc = Lt; tw = {from: Lt, to: Lt, t0: 0}; render(f); }
+  function update(){ var f = target(); Lc = Lt; render(f); }
   function sched(){ if (!rafId && near){ lastTs = 0; rafId = requestAnimationFrame(loop); } }
   function build(){ geo(); update(); }
   if (reduce || !('IntersectionObserver' in window)){
@@ -1798,8 +1813,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function nf(x){ return Math.round(x).toLocaleString('ko-KR'); }
   function buzz(){ try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) {} }
   var Q = [
-    {q:'커피 한 잔을 만드는 데 쓰인 물은, 2L 생수병으로 몇 병일까요?', min:0, max:400, step:5, def:40, a:175, u:'병'},
-    {q:'4,000원짜리 커피에서 커피 농부에게 돌아가는 몫은 몇 %일까요?', min:0, max:50, step:1, def:25, a:5, u:'%'},
+    {q:'커피 한 잔을 만드는 데 쓰인 물은<br>2L 생수병으로 몇 병일까요?', min:0, max:400, step:5, def:40, a:175, u:'병'},
+    {q:'4,000원짜리 커피에서 커피 농부에게 돌아가는 몫은<br>몇 %일까요?', min:0, max:50, step:1, def:25, a:5, u:'%'},
     {q:'버려진 컵이 완전히 사라지려면, 최대 몇 년이 걸릴까요?', min:0, max:500, step:10, def:20, a:200, u:'년'}
   ];
   var box = document.getElementById('gBox');
@@ -1808,7 +1823,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function $(id){ return document.getElementById(id); }
     function showQ(){
       var Z = Q[i]; box.classList.remove('revealed'); box.removeAttribute('data-done'); $('gAns').hidden = true; $('gSum').hidden = true;
-      $('gStep').textContent = (i + 1) + ' / ' + Q.length; $('gQ').textContent = Z.q; $('gU').textContent = Z.u;
+      $('gStep').textContent = (i + 1) + ' / ' + Q.length; $('gQ').innerHTML = Z.q; $('gU').textContent = Z.u;
       rg.min = Z.min; rg.max = Z.max; rg.step = Z.step; rg.value = Z.def; gv.textContent = nf(Z.def);
       $('gMin').textContent = nf(Z.min) + Z.u; $('gMax').textContent = nf(Z.max) + Z.u;
     }
