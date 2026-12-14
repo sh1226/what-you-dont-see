@@ -248,15 +248,17 @@ section,footer{position:relative;z-index:1}
   #gut .rail i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--lime);opacity:1;border-radius:2px}
   #gut .g-k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
   #gut .g-k b{color:var(--lime);font-weight:600;transition:color .3s}
-  #gut .g-r{position:absolute;right:44px;top:50%;transform:translateY(-50%);width:176px;text-align:right}
+  #gut .g-r{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:200px;text-align:right}
   #gut .g-t{font-size:10px;letter-spacing:.1em;margin-bottom:14px;line-height:1.5}
   #gut .g-n{font-size:11px;margin-top:10px;letter-spacing:.04em}
-  #gut .g-n b{display:block;font-family:var(--title);font-weight:700;font-size:30px;line-height:1.1;color:var(--ink);letter-spacing:-.01em;transition:color .3s}
+  #gut .g-n b{display:block;font-family:var(--title);font-weight:700;font-size:26px;line-height:1.1;color:var(--ink);letter-spacing:-.01em;transition:color .3s}
   #gut .g-f{font-size:9.5px;line-height:1.6;margin-top:16px;opacity:.7}
   #gut.lm{color:#37461a}
   #gut.lm .rail i{background:#0c0c10}
   #gut.lm .g-k b,#gut.lm .g-n b{color:#0c0c10}
 }
+.think-t{display:flex;justify-content:flex-end;margin:6px 0 4px}
+.think-t .again{margin:0}
 </style>
 </head>
 <body>
@@ -301,11 +303,11 @@ section,footer{position:relative;z-index:1}
 <canvas id="ghost" aria-hidden="true"></canvas>
 <aside id="gut" aria-hidden="true">
   <div class="g-l"><div class="rail"><i id="gRail"></i></div><div class="g-k"><b id="gPct">0</b>% · <span id="gSec">intro</span></div></div>
-  <div class="g-r"><div class="g-t">가정 · 1초에 질문 1개씩<br>이 페이지에 머무는 동안</div>
+  <div class="g-r"><div class="g-t">전 세계 ChatGPT가<br>이 페이지에 머무는 동안</div>
     <div class="g-n"><b id="gq">0</b>질문</div>
-    <div class="g-n"><b id="gw">0.0</b>Wh 전력</div>
-    <div class="g-n"><b id="gm">0.0</b>mL 냉각수(직접)</div>
-    <div class="g-f">질문 1개 = 0.24 Wh · 0.26 mL<br>Google 2025 중앙값 기준</div></div>
+    <div class="g-n"><b id="gw">0</b>kWh 전력</div>
+    <div class="g-n"><b id="gm">0</b>L 냉각수(직접)</div>
+    <div class="g-f">하루 25억 개(2025.7) ≈ 초당 2.9만 개<br>질문 1개 = 0.34 Wh · 0.32 mL<br>OpenAI 발표·CEO 주장 [11][12]</div></div>
 </aside>
 
 <main>
@@ -391,6 +393,7 @@ section,footer{position:relative;z-index:1}
     <div class="kick rv">05 — 생각하는 중</div>
     <h2 class="rv">한 번의 답이<br>오기까지</h2>
     <p class="lead rv">AI 창에는 “생각하는 중 ▸” 같은 접이식 패널이 있어요.<br>거기에 들어가야 할 단계를 펼쳐 봤어요.</p>
+    <div class="think-t rv"><button type="button" class="again" id="thinkAll" aria-pressed="false">모두 펼치기 ▾</button></div>
     <div class="think rv" id="think-l"></div>
   </div>
 </section>
@@ -438,6 +441,8 @@ section,footer{position:relative;z-index:1}
       <li id="s8"><a href="https://itif.org/publications/2025/09/09/the-data-center-water-problem-is-soluble/" target="_blank" rel="noopener">ITIF, The Data Center Water Problem Is Soluble (2025)</a><small>LBNL 추정 인용: 미국 데이터센터 2023년 직접 약 174억 갤런, 전력 생산의 간접 약 2,110억 갤런(약 12배).</small></li>
       <li id="s9"><a href="https://www.weforum.org/stories/2025/12/securing-data-centre-materials" target="_blank" rel="noopener">World Economic Forum, Securing data centre materials (2025)</a><small>데이터센터 1 MW당 광물 약 60~75톤, 주로 전력·냉각 설비에 쓰여요.</small></li>
       <li id="s10"><a href="https://techcrunch.com/2025/02/11/chatgpt-may-not-be-as-power-hungry-as-once-assumed" target="_blank" rel="noopener">TechCrunch, Epoch AI 분석 (2025)</a><small>ChatGPT 평균 질문 약 0.3 Wh로 추정. 같은 해 OpenAI CEO는 0.34 Wh라고 밝혔어요.</small></li>
+      <li id="s11"><a href="https://www.theverge.com/news/710867/openai-chatgpt-daily-prompts-2-billion" target="_blank" rel="noopener">The Verge, OpenAI says ChatGPT users send over 2.5 billion prompts every day (2025)</a><small>ChatGPT 하루 질문 25억 개 이상(2025년 7월, OpenAI 확인). 하루를 86,400초로 나눠 초당 약 2.9만 개로 환산했어요. 양옆 계기판의 기준이에요.</small></li>
+      <li id="s12"><a href="https://blog.samaltman.com/the-gentle-singularity" target="_blank" rel="noopener">Sam Altman, The Gentle Singularity (2025)</a><small>ChatGPT 평균 질문 약 0.34 Wh, 물 약 0.000085갤런(약 0.32 mL). 산출 방법이 공개되지 않은 기업 주장이에요.</small></li>
     </ol>
     <div class="up-wrap"><a class="up" href="#top">처음으로 <span aria-hidden="true">↑</span></a><a class="up" href="../">← CASE 01 — COFFEE</a></div>
     <p class="note rv" style="margin-top:22px">이 페이지의 숫자는 조건과 측정 방식에 따라 달라질 수 있어요. 추정과 보도, 기업 자체 측정은 구분해 표시했어요.</p>
@@ -782,6 +787,13 @@ window.FALL=(function(){
   var el=$('#think-l');
   el.innerHTML=S.map(function(s,k){return '<div class="st'+(k===0?' open':'')+'"><button><span>'+s[0]+'</span><i>'+s[1]+'</i></button><div class="sb">'+s[2]+'</div></div>'}).join('');
   el.querySelectorAll('.st button').forEach(function(b){b.onclick=function(){b.parentNode.classList.toggle('open')}});
+  var allB=$('#thinkAll'),allT=[];
+  allB.onclick=function(){
+    allT.forEach(clearTimeout);allT=[];
+    var st=[].slice.call(el.querySelectorAll('.st')),openAll=st.some(function(x){return !x.classList.contains('open')});
+    st.forEach(function(x,i){allT.push(setTimeout(function(){x.classList.toggle('open',openAll);if(window.__tick&&openAll)window.__tick('tap')},RM?0:i*85))});
+    allB.textContent=openAll?'모두 접기 ▴':'모두 펼치기 ▾';allB.setAttribute('aria-pressed',openAll?'true':'false');
+  };
 })();
 
 /* ---------- mine ---------- */
@@ -897,7 +909,7 @@ window.__lr=linkRefs;
 /* ---------- depth: scroll tint, gutters, ghost keywords ---------- */
 (function(){
   var ids=['top','about','guess','drop','usage','think','mine','pledge','source'];
-  var TINT={top:[12,12,16],about:[10,16,36],guess:[26,12,38],drop:[8,28,30],usage:[18,22,26],think:[34,12,30],mine:[10,30,18],pledge:[38,18,10],source:[12,12,16]};
+  var TINT={top:[12,12,16],about:[9,14,28],guess:[10,12,32],drop:[8,19,30],usage:[10,16,26],think:[8,14,31],mine:[8,18,29],pledge:[10,13,28],source:[12,12,16]};
   var secs=ids.map(function(i){return document.getElementById(i)}).filter(Boolean),mids=[],root=document.documentElement;
   var gut=document.getElementById('gut'),gR=document.getElementById('gRail'),gP=document.getElementById('gPct'),gS=document.getElementById('gSec');
   var gq=document.getElementById('gq'),gw=document.getElementById('gw'),gm=document.getElementById('gm');
@@ -960,7 +972,7 @@ window.__lr=linkRefs;
   setInterval(function(){
     if(document.hidden||!gut)return;
     var s=(performance.now()-t0)/1000;
-    gq.textContent=Math.floor(s);gw.textContent=(s*.24).toFixed(1);gm.textContent=(s*.26).toFixed(1);
+    var q=s*28935;gq.textContent=Math.floor(q).toLocaleString('en-US');gw.textContent=Math.floor(q*.34/1000).toLocaleString('en-US');gm.textContent=Math.floor(q*.32/1000).toLocaleString('en-US');
   },250);
   window.addEventListener('scroll',function(){dirty=true},{passive:true});
   window.addEventListener('resize',function(){measure();size()});
