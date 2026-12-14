@@ -640,7 +640,7 @@ button{touch-action:manipulation}
 .ending .cs-n{margin:12px 0 18px;font-size:12px;font-weight:600;opacity:.7;text-align:left}
 .end-share{margin-bottom:26px}
 .ending p{font-size:17px;font-weight:800;line-height:1.5;letter-spacing:-.02em}
-.up-wrap{text-align:center;margin-top:8px}
+.up-wrap{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:center;margin-top:8px}
 .up{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:10px 18px;border:2.5px solid var(--ink);border-radius:99px;background:var(--cream);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:14px;text-decoration:none;color:var(--ink)}
 .up:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 /* ---------- foot sheet water ---------- */
@@ -686,9 +686,13 @@ button{touch-action:manipulation}
 html,html *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2223%22 viewBox=%220 0 24 34%22%3E%3Cpath d=%22M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11 Z%22 fill=%22%23fbf9f6%22/%3E%3Cpath d=%22M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11%22 fill=%22none%22 stroke=%22%233f210b%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3Crect x=%222%22 y=%227%22 width=%2220%22 height=%224.2%22 rx=%222%22 fill=%22%23ffd21f%22 stroke=%22%233f210b%22 stroke-width=%221.8%22/%3E%3Cpath d=%22M14.5 7 L16 1.2%22 stroke=%22%233f210b%22 stroke-width=%223.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.5 7 L16 1.2%22 stroke=%22%23ff5bc0%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 8 5, auto !important}
 html.cup-down,html.cup-down *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2223%22 viewBox=%220 0 24 34%22%3E%3Cpath d=%22M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11 Z%22 fill=%22%23e8161c%22/%3E%3Cpath d=%22M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11%22 fill=%22none%22 stroke=%22%233f210b%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3Crect x=%222%22 y=%227%22 width=%2220%22 height=%224.2%22 rx=%222%22 fill=%22%23ffd21f%22 stroke=%22%233f210b%22 stroke-width=%221.8%22/%3E%3Cpath d=%22M14.5 7 L16 1.2%22 stroke=%22%233f210b%22 stroke-width=%223.6%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14.5 7 L16 1.2%22 stroke=%22%23ff5bc0%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 8 5, auto !important}
 
-.case-go{position:absolute;top:62px;right:14px;z-index:19;display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:99px;background:#0c0c10;color:#b6ff3c;text-decoration:none;box-shadow:0 2px 0 rgba(63,33,11,.25)}
-.case-go b{font-weight:800}
-html.kiosk .case-go,html.kiosk .case-nav{display:none!important}
+.csw{display:flex;gap:5px;min-width:0;margin-left:4px}
+.bar-r{margin-left:auto}
+.csw a{font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:.06em;padding:2px 8px;border:2px solid var(--ink);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--cream);white-space:nowrap}
+.csw a.on{background:var(--ink);color:var(--cream)}
+@media(max-width:400px){.brand b{font-size:15px}.csw a{font-size:9px;padding:2px 6px}.csw{gap:4px}.bar{padding-left:12px;gap:8px}.bar-r{gap:8px}}
+@media(min-width:960px){.csw{margin-left:14px}.csw a{font-size:12px;padding:3px 11px}}
+html.kiosk .csw,html.kiosk .case-nav,html.kiosk .up-wrap a[href="ai/"]{display:none!important}
 /* ---------- poster locate / pledge / kiosk / sound ---------- */
 .ha-hl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .4s;z-index:6}
 .ha-hl.on{opacity:1}
@@ -815,6 +819,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
 
   <header class="bar">
     <div class="brand"><a href="./" class="home" aria-label="처음으로"><b>What You Don't See</b></a></div>
+    <nav class="csw" aria-label="케이스 전환"><a class="on" href="./" aria-current="page">01 COFFEE</a><a href="ai/">02 AI / DATA</a></nav>
     <div class="bar-r"><svg class="sip" viewBox="0 0 24 34" aria-hidden="true"><defs><clipPath id="sipc"><path d="M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11 Z"/></clipPath></defs><path d="M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11 Z" fill="#f4f2f0"/><g clip-path="url(#sipc)"><rect id="sipL" x="0" y="11" width="24" height="22" style="fill:var(--red)"/></g><path d="M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11" fill="none" stroke="#3f210b" stroke-width="1.8" stroke-linejoin="round"/><rect x="2" y="7" width="20" height="4.2" rx="2" style="fill:var(--yellow)" stroke="#3f210b" stroke-width="1.8"/><path d="M14.5 7 L16 1.2" stroke="#3f210b" stroke-width="3.6" stroke-linecap="round"/><path d="M14.5 7 L16 1.2" stroke="#ff5bc0" stroke-width="1.6" stroke-linecap="round"/></svg><button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></div>
     <nav id="menu" hidden aria-label="페이지 안내">
       <a href="#about"><b>01</b><span>이 프로젝트</span><small>ABOUT</small></a>
@@ -827,11 +832,10 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
       <a href="#receipt"><b>08</b><span>영수증</span><small>RECEIPT</small></a>
       <a href="#now"><b>09</b><span>할 수 있는 일</span><small>WHAT NOW</small></a>
       <a href="#source"><b>10</b><span>데이터 출처</span><small>SOURCE</small></a>
-      <a href="ai/" class="case-nav"><b>→</b><span>케이스 02 · AI / 데이터</span><small>CASE 02</small></a>
+      <a href="ai/" class="case-nav"><b>→</b><span>CASE 02 — AI / DATA</span><small>CASE 02</small></a>
       <button type="button" id="sndBtn" class="snd" aria-pressed="true">효과음 · 진동 켜짐</button>
 </nav>
   </header>
-  <a class="case-go" href="ai/" aria-label="케이스 02 AI 데이터 보기">CASE 02 — AI / DATA <b>→</b></a>
 
   <main>
     <section class="hero dots" aria-labelledby="title">
@@ -1211,7 +1215,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
       </ul></div>
       </div>
       <p class="disc">수치는 대표 조건을 기준으로 한 추정값이며, 생산지 · 운송 · 제품 구성에 따라 달라질 수 있어요. 이동 거리는 서울 카페를 도착지로 계산했어요.</p>
-      <div class="up-wrap"><a class="up" href="#top">처음으로 <span aria-hidden="true">↑</span></a></div>
+      <div class="up-wrap"><a class="up" href="#top">처음으로 <span aria-hidden="true">↑</span></a><a class="up" href="ai/">CASE 02 — AI / DATA <span aria-hidden="true">→</span></a></div>
     </section>
   </main>
 
