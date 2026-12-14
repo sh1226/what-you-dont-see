@@ -702,11 +702,6 @@ html.kiosk .csw,html.kiosk .case-nav,html.kiosk .up-wrap a[href="ai/"]{display:n
 .ha-hl .hl-o{fill:none;stroke:#3f210b;stroke-width:4}
 .ha-hl text{font-family:var(--body,sans-serif);font-weight:900;font-size:62px;fill:#3f210b;text-anchor:middle;dominant-baseline:central}
 @keyframes hlPing{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.55);opacity:0}}
-.loc-back{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:12px 20px;border:2.5px solid var(--ink);border-radius:99px;background:var(--yellow);color:var(--ink);font:inherit;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink);transition:opacity .3s,transform .3s;cursor:pointer}
-.loc-back.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.steps li[data-loc]{cursor:pointer}
-.steps li[data-loc]::after{content:"↗";position:absolute;top:2px;right:10px;z-index:2;width:20px;height:20px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);font-size:11px;font-weight:900;line-height:1}
-.pn[data-loc]:active .l{text-decoration:underline}
 .pledge{margin:34px auto 6px;text-align:center}
 .pl-sub{margin:6px 0 16px;font-size:15px;font-weight:700;opacity:.8}
 .pl-opts{display:grid;grid-template-columns:1fr;gap:10px}
@@ -2007,7 +2002,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       k++;
       var nd = document.createElement('li'); nd.className = 'pn ' + (k % 2 ? 'L' : 'R'); nd.style.setProperty('--gc', G[i].c); nd.style.setProperty('--gt', G[i].t);
       nd.innerHTML = '<span class="d">' + k + '</span><span class="l">' + G[i].s[j] + '</span>';
-      nd.setAttribute('data-loc', LOCMAP[i][j]); nd.setAttribute('data-lab', k + ' · ' + G[i].s[j]); nd.style.cursor = 'pointer';
+      
       host.appendChild(nd); nodes.push({el: nd, g: i});
     }
   }
@@ -2254,60 +2249,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (h.id === 'mPlus') kind = 'up'; else if (h.id === 'mMinus') kind = 'down';
     window.__tick(kind);
   }, true);
-})();
-
-/* ---------- poster locate: tap a step -> poster highlights where it happens ---------- */
-(function(){
-  var LOC = {
-    farm: [332, 1780, 240], hill: [200, 1215, 210], dome: [257, 1497, 240], bean: [529, 1526, 160],
-    truck: [170, 1100, 200], ship1: [1345, 1603, 210], ship2: [1239, 1752, 210], cup: [785, 1010, 330],
-    forest: [1480, 1260, 290], fac: [1358, 620, 250], lid: [483, 395, 270], straw: [619, 330, 180]
-  };
-  var art = document.querySelector('.hero-art'); if (!art) return;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'ha-hl'); svg.setAttribute('viewBox', '0 0 1600 1897'); svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = '<defs><mask id="hlM"><rect width="1600" height="1897" fill="#fff"/><circle id="hlHole" r="0" fill="#000"/></mask></defs>' +
-    '<rect width="1600" height="1897" fill="#3f210b" opacity=".62" mask="url(#hlM)"/>' +
-    '<g id="hlG"><circle class="hl-r r1"/><circle class="hl-r r2"/><circle class="hl-r r3"/><circle class="hl-o"/><circle class="hl-c"/>' +
-    '<g id="hlLab"><rect rx="48" height="96" fill="#ffd21f" stroke="#3f210b" stroke-width="6"/><text></text></g></g>';
-  art.appendChild(svg);
-  var rings = svg.querySelectorAll('circle:not(#hlHole)'), hole = svg.querySelector('#hlHole'), lab = svg.querySelector('#hlLab'), labR = lab.querySelector('rect'), labT = lab.querySelector('text');
-  var back = document.createElement('button'); back.type = 'button'; back.className = 'loc-back'; back.textContent = '↩ 보던 곳으로 돌아가기'; document.body.appendChild(back);
-  var tOff = 0, tBack = 0, from = 0, anim = 0;
-  function smoothTo(y, ms, cb){
-    cancelAnimationFrame(anim); var y0 = scrollY; y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
-    if (reduce || Math.abs(y - y0) < 4){ scrollTo(0, y); if (cb) cb(); return; }
-    var t0 = performance.now();
-    (function step(ts){ var u = Math.min(1, (ts - t0) / ms), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; scrollTo(0, y0 + (y - y0) * e); if (u < 1) anim = requestAnimationFrame(step); else if (cb) cb(); })(t0);
-  }
-  function off(){ svg.classList.remove('on'); back.classList.remove('on'); clearTimeout(tOff); clearTimeout(tBack); }
-  function show(P, text){
-    var cx = P[0], cy = P[1], R = P[2];
-    hole.setAttribute('cx', cx); hole.setAttribute('cy', cy); hole.setAttribute('r', R);
-    for (var i = 0; i < rings.length; i++){ rings[i].setAttribute('cx', cx); rings[i].setAttribute('cy', cy); rings[i].setAttribute('r', i < 3 ? R : (i === 3 ? R + 8 : R)); }
-    svg.querySelector('.hl-o').setAttribute('r', R + 12);
-    labT.textContent = text; var w = Math.max(220, text.length * 58 + 90), x = Math.max(w / 2 + 24, Math.min(1600 - w / 2 - 24, cx)), y = cy - R - 90; if (y < 70) y = cy + R + 90;
-    labR.setAttribute('x', x - w / 2); labR.setAttribute('y', y - 48); labR.setAttribute('width', w); labT.setAttribute('x', x); labT.setAttribute('y', y);
-    svg.classList.add('on'); back.classList.add('on'); if (window.__tick) window.__tick('ok');
-    clearTimeout(tOff); tOff = setTimeout(function(){ svg.classList.remove('on'); }, 4200);
-    clearTimeout(tBack); tBack = setTimeout(function(){ back.classList.remove('on'); }, 9000);
-  }
-  function locate(key, text){
-    var P = LOC[key]; if (!P) return;
-    from = scrollY; off();
-    var r = art.getBoundingClientRect(), top = r.top + scrollY;
-    smoothTo(top + P[1] / 1897 * r.height - innerHeight * .46, 750, function(){ show(P, text); });
-  }
-  back.addEventListener('click', function(){ off(); smoothTo(from, 700); });
-  document.addEventListener('click', function(e){
-    var t = e.target && e.target.closest ? e.target.closest('[data-loc]') : null; if (!t) return;
-    locate(t.getAttribute('data-loc'), t.getAttribute('data-lab') || '');
-  });
-  /* journey steps (8): same places as the first 8 route nodes */
-  var keys = ['farm', 'hill', 'dome', 'bean', 'truck', 'ship1', 'ship2', 'cup'], names = ['재배', '수확', '가공', '선별', '내륙 운송', '수출', '수입', '추출 · 판매'];
-  [].slice.call(document.querySelectorAll('#steps li')).forEach(function(li, i){ if (keys[i]){ li.setAttribute('data-loc', keys[i]); li.setAttribute('data-lab', (i + 1) + ' · ' + names[i]); li.setAttribute('role', 'button'); } });
-  addEventListener('wheel', function(){ cancelAnimationFrame(anim); }, { passive: true }); addEventListener('touchstart', function(){ cancelAnimationFrame(anim); }, { passive: true });
 })();
 
 /* ---------- pledge: one thing I change today -> receipt image ---------- */
