@@ -1414,7 +1414,7 @@ var $=function(q,r){return (r||document).querySelector(q)};
 /* 줄바꿈 다듬기: 한두 글자짜리 말과 문장 첫 단어가 줄 끝에 혼자 남지 않게 붙여요 */
 (function(){
   var SEL='p,small,li,dd,.d,.lead,.sub,.qm,.hbody', SKIP=/^(SCRIPT|STYLE|TEXTAREA|CANVAS|NOSCRIPT|BUTTON)$/;
-  var R1=/(^|[\s(])([가-힣]{1,2}) (?=[^\s])/g, R2=/([.?!]) ([^\s.]{1,14}) (?=[^\s])/g;
+  var R1=/(^|[\s(])([가-힣]{1,2}) (?=[^\s])/g, R2=/([.?!]) ([^\s.]{1,14}) ([^\s]+) (?=[^\s])/g, R3=/(,) ([^\s]+) (?=[^\s])/g;
   function fix(root){
     if(!root||root.nodeType!==1||!root.closest) return;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
@@ -1423,7 +1423,7 @@ var $=function(q,r){return (r||document).querySelector(q)};
       if(p.closest(SEL)&&!p.closest('button,textarea,canvas')) list.push(n);
     }
     list.forEach(function(t){
-      var v=t.nodeValue, r=v.replace(R1,'$1$2\u00A0').replace(R2,'$1 $2\u00A0');
+      var v=t.nodeValue, r=v.replace(R1,'$1$2\u00A0').replace(R2,'$1 $2\u00A0$3\u00A0').replace(R3,'$1 $2\u00A0');
       if(r!==v) t.nodeValue=r;
     });
   }

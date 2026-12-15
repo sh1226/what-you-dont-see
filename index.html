@@ -426,8 +426,8 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 /* ---------- intro (about) ---------- */
 .intro{background:var(--bg-pink)}
 .iq{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.iq li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:13.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
-.iq svg{display:block;overflow:visible}
+.iq li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;font-size:13.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.iq svg{display:block;overflow:visible;margin-left:-5px}
 .ilead{margin:20px 0 0;font-size:16px;font-weight:700;line-height:1.6;word-break:keep-all}
 .iproj{margin-top:22px;padding:18px 18px 16px;background:var(--yellow);border:2.5px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink)}
 .iproj p{margin:0}
@@ -759,7 +759,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
   /* about */
   .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(40px,6vw,88px);align-items:start}
   .iq{margin-top:34px}
-  .iq svg{width:72px;height:72px}
+  .iq svg{width:72px;height:72px;margin-left:-7px}
   .iq li{font-size:15.5px}
   .ilead{margin-top:6px;font-size:21px}
   .iproj{margin-top:28px;padding:24px 26px 22px}
@@ -1150,7 +1150,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
         </div>
         <div class="barcode" aria-hidden="true"></div>
         <div class="r-total"><span>TOTAL · 1 CUP</span><b>₩4,000</b></div>
-        <p class="r-note">수치는 대표 조건을 기준으로 한 추정값이며, 생산지·운송·제품 구성에 따라 달라질 수 있어요. 물 사용량은 원두 18g 기준 환산값이에요.</p>
+        <p class="r-note">수치는 대표 조건을 기준으로 한 추정값이며, 생산지·운송·제품 구성에 따라 달라질 수 있어요.<br>물 사용량은 원두 18 g 기준 환산값이에요.</p>
       </article>
       </div></div>
     </section>
@@ -2535,7 +2535,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /* 줄바꿈 다듬기: 한두 글자짜리 말과 문장 첫 단어가 줄 끝에 혼자 남지 않게 붙여요 */
 (function(){
   var SEL='p,small,li,dd,.d,.lead,.sub,.qm,.hbody', SKIP=/^(SCRIPT|STYLE|TEXTAREA|CANVAS|NOSCRIPT|BUTTON)$/;
-  var R1=/(^|[\s(])([가-힣]{1,2}) (?=[^\s])/g, R2=/([.?!]) ([^\s.]{1,14}) (?=[^\s])/g;
+  var R1=/(^|[\s(])([가-힣]{1,2}) (?=[^\s])/g, R2=/([.?!]) ([^\s.]{1,14}) ([^\s]+) (?=[^\s])/g, R3=/(,) ([^\s]+) (?=[^\s])/g;
   function fix(root){
     if(!root||root.nodeType!==1||!root.closest) return;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
@@ -2544,7 +2544,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(p.closest(SEL)&&!p.closest('button,textarea,canvas')) list.push(n);
     }
     list.forEach(function(t){
-      var v=t.nodeValue, r=v.replace(R1,'$1$2\u00A0').replace(R2,'$1 $2\u00A0');
+      var v=t.nodeValue, r=v.replace(R1,'$1$2\u00A0').replace(R2,'$1 $2\u00A0$3\u00A0').replace(R3,'$1 $2\u00A0');
       if(r!==v) t.nodeValue=r;
     });
   }
