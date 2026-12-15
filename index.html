@@ -694,6 +694,7 @@ html.cup-down,html.cup-down *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22htt
 .csw a{font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:.06em;padding:2px 8px;border:2px solid var(--ink);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--cream);white-space:nowrap}
 .csw a.on{background:var(--ink);color:var(--cream)}
 @media(max-width:400px){.brand b{font-size:15px}.csw a{font-size:9px;padding:2px 6px}.csw{gap:4px}.bar{padding-left:12px;gap:8px}.bar-r{gap:8px}}
+@media(max-width:380px){.brand b{font-size:13px}.csw a{font-size:8.5px;padding:2px 5px;border-width:1.5px}.csw{gap:3px;margin-left:2px}.bar{padding-left:10px;padding-right:10px;gap:5px}.bar-r{gap:6px}.sip{transform:scale(.85);transform-origin:center}}
 @media(min-width:960px){.csw{margin-left:14px}.csw a{font-size:12px;padding:3px 11px}}
 html.kiosk .csw,html.kiosk .case-nav,html.kiosk .up-wrap a[href="ai/"]{display:none!important}
 /* ---------- poster locate / pledge / kiosk / sound ---------- */
@@ -824,7 +825,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
     <div class="bar-r"><svg class="sip" viewBox="0 0 24 34" aria-hidden="true"><defs><clipPath id="sipc"><path d="M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11 Z"/></clipPath></defs><path d="M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11 Z" fill="#f4f2f0"/><g clip-path="url(#sipc)"><rect id="sipL" x="0" y="11" width="24" height="22" style="fill:var(--red)"/></g><path d="M3.6 11 L5.4 31 Q5.6 32.2 6.8 32.2 H17.2 Q18.4 32.2 18.6 31 L20.4 11" fill="none" stroke="#3f210b" stroke-width="1.8" stroke-linejoin="round"/><rect x="2" y="7" width="20" height="4.2" rx="2" style="fill:var(--yellow)" stroke="#3f210b" stroke-width="1.8"/><path d="M14.5 7 L16 1.2" stroke="#3f210b" stroke-width="3.6" stroke-linecap="round"/><path d="M14.5 7 L16 1.2" stroke="#ff5bc0" stroke-width="1.6" stroke-linecap="round"/></svg><button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></div>
     <nav id="menu" hidden aria-label="페이지 안내">
       <a href="#about"><b>01</b><span>이 프로젝트</span><small>ABOUT</small></a>
-      <a href="#guess"><b>02</b><span>맞혀보기</span><small>GUESS</small></a>
+      <a href="#guess"><b>02</b><span>맞혀 보기</span><small>GUESS</small></a>
       <a href="#items"><b>03</b><span>항목별 보기</span><small>ITEMS</small></a>
       <a href="#disposal"><b>04</b><span>폐기</span><small>DISPOSAL</small></a>
       <a href="#mine"><b>05</b><span>내 컵</span><small>MY CUPS</small></a>
@@ -934,19 +935,19 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
       <p class="eyebrow">Background</p>
       <h2 id="h-about">왜 우리는 과정을<br>들여다보지 못할까요?</h2>
       <ul class="iq">
-        <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="50" height="34" rx="6" fill="var(--yellow)"/><path d="M7 27h50"/><path d="M14 41h12"/><circle cx="48" cy="44" r="10" fill="var(--hot)"/><path d="m43.5 44 3.3 3.3 5.4-6.2"/></svg><span>몇 초면 끝나는<br>결제</span></li>
+        <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="50" height="34" rx="6" fill="var(--yellow)"/><path d="M7 27h50"/><path d="M14 41h12"/><circle cx="48" cy="44" r="10" fill="var(--hot)"/><path d="m43.5 44 3.3 3.3 5.4-6.2"/></svg><span>몇 초 만에 끝나는<br>결제</span></li>
         <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="var(--sky)"/><path d="M19 20a4.5 4.5 0 1 1 6.2 4.1c-1.3.6-1.7 1.4-1.7 2.6"/><path d="M23.6 31h.01" stroke-width="3.6"/><path d="M30 28h26a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-4v7l-8-7H30a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z" fill="var(--yellow)"/><path d="M33 39h2m5 0h2m5 0h2" stroke-width="3.6"/></svg><span>질문하면 바로<br>오는 답변</span></li>
         <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 14 52 22v22L30 52 8 44V22z" fill="var(--yellow)"/><path d="M8 22l22 8 22-8M30 30v22"/><path d="M19 18l22 8" stroke-width="2.6"/><path d="M2 54h10M0 46h8" stroke-width="2.6"/><circle cx="52" cy="14" r="6" fill="var(--hot)"/></svg><span>주문하면<br>집 앞까지</span></li>
       </ul>
       </div>
       <div class="icol i-r">
-      <p class="ilead">결과는 더 빠르고 매끄러워졌지만,<br>그 사이의 과정은 점점 보이지 않게 되었어요.</p>
+      <p class="ilead">결과를 얻는 일은 점점 쉽고 빨라졌지만,<br>그 과정은 오히려 보이지 않게 되었어요.</p>
       <div class="iproj">
         <p class="ik">Project</p>
-        <p class="it">결과를 설명하는 대신,<br>결과 뒤의 세계를 발견하게 하는<br>그래픽 작업이에요.</p>
-        <p class="id">생산·이동·물·노동·폐기처럼 결과 뒤에 있지만 쉽게 보이지 않는 연결을 그려요. 그 첫 번째 사례가 커피예요.</p>
+        <p class="it">익숙한 결과,<br>낯선 과정.</p>
+        <p class="id">What You Don't See는 일상 속 익숙한 결과 뒤에 숨겨진 구조를 시각화하는 그래픽 프로젝트예요.<br>생산, 운송, 자원, 노동, 폐기까지. 우리가 쉽게 지나치는 과정을 그림과 숫자를 통해 발견해요.<br>그 첫 번째 이야기는 매일 마시는 커피 한 잔에서 시작해요.</p>
       </div>
-      <p class="iwhy">그래서 이 페이지는<br><mark>4,000원짜리 커피 한 잔 뒤에 숨은 물·노동·쓰레기를 그림으로 따라가고, 숫자로 확인하는</mark> 곳이에요.</p>
+      <p class="iwhy"><mark>4,000원짜리 커피 한 잔 뒤에 얼마나 많은 자원과 노동이 숨어 있는지,</mark> 그림과 숫자를 통해 살펴볼 수 있어요.</p>
       <ol class="iflow" aria-label="이 프로젝트의 정보 흐름">
         <li><small>POSTER</small><b>발견</b></li>
         <li><small>RECEIPT</small><b>이해</b></li>
@@ -958,23 +959,23 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
     <section class="sec guess" id="guess" aria-labelledby="h-guess">
       <p class="eyebrow">Guess</p>
       <h2 id="h-guess">한 잔의 숫자,<br>먼저 맞혀 보세요</h2>
-      <p class="sub">슬라이더로 찍고, 정답과 비교해 보세요.</p>
+      <p class="sub">슬라이더를 움직여 예상하고, 실제 수치와 비교해 보세요.</p>
       <div class="g-box" id="gBox">
         <p class="g-step" id="gStep">1 / 3</p>
         <p class="g-q" id="gQ"></p>
         <p class="g-val"><b id="gV">0</b><small id="gU"></small></p>
         <input class="g-range" id="gR" type="range" aria-label="내 예상">
         <div class="g-ends"><span id="gMin"></span><span id="gMax"></span></div>
-        <button class="g-btn" id="gGo" type="button">정답 확인</button>
+        <button class="g-btn" id="gGo" type="button">실제 수치 확인</button>
         <div class="g-ans" id="gAns" hidden>
-          <div class="g-bars"><div class="gb"><i>내 예상</i><span class="gbar me" id="gbMe"></span><em id="gbMeN"></em></div><div class="gb"><i>정답</i><span class="gbar real" id="gbReal"></span><em id="gbRealN"></em></div></div>
+          <div class="g-bars"><div class="gb"><i>내 예상</i><span class="gbar me" id="gbMe"></span><em id="gbMeN"></em></div><div class="gb"><i>실제</i><span class="gbar real" id="gbReal"></span><em id="gbRealN"></em></div></div>
           <p class="g-msg" id="gMsg"></p>
           <button class="g-btn alt" id="gNext" type="button">다음 질문</button>
         </div>
         <div class="g-sum" id="gSum" hidden>
           <p class="g-sum-t" id="gSumT"></p>
-          <p class="g-hint">정답의 이유는 아래에서 하나씩 볼 수 있어요.</p>
-          <button class="g-btn alt" id="gAgain" type="button">다시 해보기</button>
+          <p class="g-hint">실제 수치의 이유는 아래에서 하나씩 볼 수 있어요.</p>
+          <button class="g-btn alt" id="gAgain" type="button">다시 도전하기</button>
         </div>
       </div>
     </section>
@@ -1028,7 +1029,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
           </div>
         </div>
         <canvas class="cup-dust" aria-hidden="true"></canvas>
-        <p class="cup-hint" aria-hidden="true">톡톡 두드려 보세요</p>
+        <p class="cup-hint" aria-hidden="true">컵을 눌러 보세요</p>
       </div>
       <div class="scrub" id="scrub">
         <p class="sc-read"><b id="scVal">20분</b></p>
@@ -1037,7 +1038,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
           <i class="sc-thumb" id="scThumb"></i>
         </div>
         <p class="sc-ends"><span>20분 · 사용</span><span>200년 · 분해</span></p>
-        <p class="sc-hint">시간을 쓱 밀어 보세요 · 쓰레기가 차올라요</p>
+        <p class="sc-hint">시간을 밀어 보세요 · 쓰레기가 차올라요</p>
       </div>
       <p class="foot-note">일부 일회용 플라스틱 기준의 추정값이에요.</p>
     </section>
@@ -1060,7 +1061,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
           <div><dt>버려지는 컵</dt><dd><b id="mCups">365</b><small>개</small><em id="mCupsEq"></em></dd></div>
           <div><dt>물 사용량</dt><dd><b id="mWater">127,750</b><small>L</small><em id="mWaterEq"></em></dd></div>
           <div><dt>탄소 발자국</dt><dd><b id="mCo2">73</b><small>kg CO₂e</small><em id="mCo2Eq"></em></dd></div>
-          <div><dt>농부에게 가는 몫</dt><dd><b id="mFarm">73,000</b><small>원</small><em id="mFarmEq"></em></dd></div>
+          <div><dt>농부 몫</dt><dd><b id="mFarm">73,000</b><small>원</small><em id="mFarmEq"></em></dd></div>
         </dl>
         <div class="cmp" id="cmp" aria-live="polite">
           <p class="cmp-h">1년 기준 잔 수 비교</p>
@@ -1070,7 +1071,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
           <p class="cmp-t" id="cmpTxt"></p>
         </div>
         <p class="mine-note">하루 최대 10잔까지 계산해요. 한국 성인 평균은 하루 약 1.1잔이에요.</p>
-        <p class="mine-note">컵 한 잔의 수치(물 350L · 탄소 0.20kg · 농부 몫 약 200원)에<br>잔 수를 곱한 추정값이에요.</p>
+        <p class="mine-note">컵 한 잔의 수치(물 350 L · 탄소 0.20 kg · 농부 몫 약 200원)에<br>잔 수를 곱한 추정값이에요.</p>
         <button class="rc-btn" id="mReceipt" type="button">내 영수증 이미지로 저장</button>
       </div>
       <div class="life-box" id="lifeBox">
@@ -1084,7 +1085,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
         <p class="life-n"><b id="lN">3,650</b><small>개의 컵</small></p>
         <p class="life-eq" id="lEq"></p>
         <div class="life-bars" id="lBars"></div>
-        <p class="mine-note">컵 하나를 12cm로 보고 한 줄로 쌓았을 때의 높이예요.<br>건물 높이는 공식 수치를 반올림했어요.</p>
+        <p class="mine-note">컵 하나를 12 cm로 보고 한 줄로 쌓았을 때의 높이예요.<br>건물 높이는 공식 수치를 반올림했어요.</p>
       </div>
     </section>
 
@@ -1130,8 +1131,8 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
         <dl class="stats">
           <div class="stat"><dt>공급망</dt><dd><span class="num" data-count="31">31</span><small>단계</small><em class="eq">컵·홀더·뚜껑·빨대 합산</em></dd></div>
           <div class="stat"><dt>이동 거리</dt><dd><span class="num" data-count="39900">39,900</span><small>km</small><em class="eq">지구 한 바퀴 거리</em></dd></div>
-          <div class="stat"><dt>물 사용량</dt><dd><span class="num" data-count="350">350</span><small>L</small><em class="eq">2L 생수 175병</em></dd></div>
-          <div class="stat"><dt>탄소 발자국</dt><dd><span class="num" data-count="0.2" data-dec="2">0.20</span><small>kg CO₂e</small><em class="eq">승용차 약 0.8km</em></dd></div>
+          <div class="stat"><dt>물 사용량</dt><dd><span class="num" data-count="350">350</span><small>L</small><em class="eq">2 L 생수 175병</em></dd></div>
+          <div class="stat"><dt>탄소 발자국</dt><dd><span class="num" data-count="0.2" data-dec="2">0.20</span><small>kg CO₂e</small><em class="eq">승용차 약 0.8 km</em></dd></div>
           <div class="stat"><dt>농부 몫</dt><dd><span class="num" data-count="5">5</span><small>%</small><em class="eq">₩4,000 중 약 ₩200</em></dd></div>
           <div class="stat"><dt>폐기 기간</dt><dd><span class="num" data-count="200">200</span><small>년</small><em class="eq" id="eqYear">200년 뒤까지</em></dd></div>
         </dl>
@@ -1190,17 +1191,17 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
       <p class="eyebrow">Source</p>
       <h2 id="h-source">데이터 출처</h2>
       <div class="sgrid">
-      <div class="sgrp"><h3 class="sg">31단계 · 39,900km</h3>
+      <div class="sgrp"><h3 class="sg">31단계 · 39,900 km</h3>
       <ul>
         <li>Journal of Korea TAPPI, 수입 펄프 가격과 목재칩 가격 간의 동태적 인과관계 분석 (2024)</li>
         <li>서울아리수본부, 서울의 상수원 · 아리수 정수 과정</li>
         <li>한국화학산업협회, 국내 단지 소개 및 계통도</li>
       </ul></div>
-      <div class="sgrp"><h3 class="sg">물 사용량 350L</h3>
+      <div class="sgrp"><h3 class="sg">물 사용량 350 L</h3>
       <ul>
         <li>Water Footprint Network (2003, 2011)</li>
       </ul></div>
-      <div class="sgrp"><h3 class="sg">탄소 발자국 0.20kg</h3>
+      <div class="sgrp"><h3 class="sg">탄소 발자국 0.20 kg</h3>
       <ul>
         <li>Scientific Reports, Carbon &amp; Water Footprint of Coffee in Finland (2020)</li>
         <li>Science of the Total Environment, Carbon Footprint of Typical Coffee Consumption (2024)</li>
@@ -1261,7 +1262,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
 
 <template id="t-distance">
   <p class="big">39,900<small>km</small></p>
-  <p>지구 한 바퀴(약 40,075km)에 가까운 거리예요. 서울의 카페를 도착지로 계산했어요.</p>
+  <p>지구 한 바퀴(약 40,075 km)에 가까운 거리예요. 서울의 카페를 도착지로 계산했어요.</p>
   <div class="bars">
     <div class="row" style="--w:100%"><span>종이컵</span><b>19,684 km</b><em>브라질 펄프 산지에서</em><span class="lane"><img class="veh" style="--vw:78px" src="images/ship-1.webp" width="560" height="265" alt=""></span><span class="track"><i style="--w:100%"></i></span></div>
     <div class="row" style="--w:99.5%"><span>원두</span><b>19,591 km</b><em>브라질 세하두 미네이루에서</em><span class="lane"><img class="veh" style="--vw:78px" src="images/ship-2.webp" width="560" height="265" alt=""></span><span class="track"><i style="--w:99.5%"></i></span></div>
@@ -1279,11 +1280,11 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
     <div class="whale" aria-hidden="true"><img src="images/whale-body.webp" width="800" height="736" alt=""><img class="dl" src="images/whale-dropsL.webp" width="800" height="736" alt=""><img class="dr" src="images/whale-dropsR.webp" width="800" height="736" alt=""></div>
   </div>
   <div class="two">
-    <div><i class="water" aria-hidden="true"></i><p class="big" data-n="350">350<small>L</small></p><p>물 사용량<br>2L 생수병 약 175병</p></div>
-    <div><p class="big" data-n="0.2" data-d="2">0.20<small>kg CO₂e</small></p><p>탄소 발자국<br>승용차 약 0.8km 주행</p></div>
+    <div><i class="water" aria-hidden="true"></i><p class="big" data-n="350">350<small>L</small></p><p>물 사용량<br>2 L 생수병 약 175병</p></div>
+    <div><p class="big" data-n="0.2" data-d="2">0.20<small>kg CO₂e</small></p><p>탄소 발자국<br>승용차 약 0.8 km 주행</p></div>
   </div>
-  <div class="bottles-box"><p class="bb-t">2L 생수 175병을 모으면 이만큼이에요</p><div class="bottles" aria-label="생수병 175개"></div></div>
-  <p class="fine">물 350L은 Water Footprint Network의 “볶은 커피 7g 한 잔당 약 130~140L”를 에스프레소 원두 18g 기준으로 환산(약 334~360L)한 뒤, 컵·홀더·뚜껑·빨대 제조수를 더한 값이에요. 원두 7g 기준으로 보면 약 140L예요.</p>
+  <div class="bottles-box"><p class="bb-t">2 L 생수 175병을 모으면 이만큼이에요</p><div class="bottles" aria-label="생수병 175개"></div></div>
+  <p class="fine">물 350 L은 Water Footprint Network의 “볶은 커피 7g 한 잔당 약 130~140 L”를 에스프레소 원두 18g 기준으로 환산(약 334~360 L)한 뒤, 컵·홀더·뚜껑·빨대 제조수를 더한 값이에요. 원두 7g 기준으로 보면 약 140 L예요.</p>
   <p class="src">출처: Water Footprint Network (2003, 2011) · Scientific Reports, Carbon &amp; Water Footprint of Coffee in Finland (2020) · U.S. EPA Passenger Vehicle Emissions</p>
 </template>
 
@@ -1991,8 +1992,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       document.getElementById('cmpWdBar').style.width = (152 / mx * 100) + '%';
       document.getElementById('cmpTxt').textContent = Math.abs(df) <= 20 ? '한국 성인 평균(연 약 405잔)과 비슷해요' : (df > 0 ? '한국 성인 평균보다 연 ' + fmt(df) + '잔 더 마셔요' : '한국 성인 평균보다 연 ' + fmt(-df) + '잔 적어요');
       document.getElementById('mCupsEq').textContent = '마지막 컵은 ' + (new Date().getFullYear() + 200) + '년까지 남아요';
-      document.getElementById('mWaterEq').textContent = '욕조(200L) 약 ' + fmt(water / 200) + '개';
-      document.getElementById('mCo2Eq').textContent = '승용차 약 ' + fmt(co2 * 4) + 'km 주행';
+      document.getElementById('mWaterEq').textContent = '욕조(200 L) 약 ' + fmt(water / 200) + '개';
+      document.getElementById('mCo2Eq').textContent = '승용차 약 ' + fmt(co2 * 4) + ' km 주행';
       document.getElementById('mFarmEq').textContent = fmt(cups * 4000) + '원 중 농부 몫';
       var show = Math.min(cups, 48), cur = pile.querySelectorAll('i').length;
       if (show !== cur || true){
@@ -2099,9 +2100,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function nf(x){ return Math.round(x).toLocaleString('ko-KR'); }
   function buzz(){ try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) {} }
   var Q = [
-    {q:'한 잔에 쓰인 물은 2L 생수병 몇 병일까요?', min:0, max:400, step:5, def:40, a:175, u:'병'},
-    {q:'4,000원 커피, 농부 몫은 몇 %일까요?', min:0, max:50, step:1, def:25, a:5, u:'%'},
-    {q:'버려진 컵이 사라지려면 최대 몇 년일까요?', min:0, max:500, step:10, def:20, a:200, u:'년'}
+    {q:'커피 한 잔에 쓰인 물은 2 L 생수병 몇 병과 같을까요?', min:0, max:400, step:5, def:40, a:175, u:'병'},
+    {q:'4,000원짜리 커피에서 농부 몫은 몇 %일까요?', min:0, max:50, step:1, def:25, a:5, u:'%'},
+    {q:'버려진 일회용 컵이 분해되려면 최대 몇 년이 걸릴까요?', min:0, max:500, step:10, def:20, a:200, u:'년'}
   ];
   var qSize = 17;
   function qFit(){ var e = document.getElementById('gQ'), keep = e.innerHTML, w = e.clientWidth;
@@ -2126,7 +2127,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       else if (g > a) msg = '실제보다 ' + (r).toFixed(1) + '배 많게 짐작했어요.';
       else msg = g <= 0 ? '실제는 ' + nf(a) + Z.u + '이에요. 생각보다 훨씬 커요.' : '실제는 짐작의 ' + (a / g).toFixed(1) + '배예요.';
       if (g === a || Math.abs(r - 1) <= .3) hits++;
-      $('gMsg').textContent = msg + (i === 0 ? ' (물 350L)' : '');
+      $('gMsg').textContent = msg + (i === 0 ? ' (물 350 L)' : '');
       var mx = Math.max(g, a, 1); var me = $('gbMe'), re = $('gbReal');
       me.style.width = '0'; re.style.width = '0'; $('gbMeN').textContent = nf(g) + Z.u; $('gbRealN').textContent = nf(a) + Z.u;
       $('gAns').hidden = false; box.classList.add('revealed'); buzz();
@@ -2137,7 +2138,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       buzz();
       if (i < Q.length - 1){ i++; showQ(); return; }
       box.setAttribute('data-done', '1'); $('gAns').hidden = true; $('gSum').hidden = false;
-      $('gSumT').textContent = hits === 3 ? '3문제 모두 근접! 이미 알고 있었네요.' : hits === 0 ? '3문제 모두 달랐어요. 보이지 않던 숫자예요.' : '3문제 중 ' + hits + '문제를 거의 맞혔어요.';
+      $('gSumT').textContent = hits === 3 ? '3문제 모두 근접해요. 이미 알고 있었네요.' : hits === 0 ? '3문제 모두 달랐어요. 보이지 않던 숫자예요.' : '3문제 중 ' + hits + '문제를 거의 맞혔어요.';
     });
     $('gAgain').addEventListener('click', function(){ i = 0; hits = 0; showQ(); });
     showQ();
@@ -2152,7 +2153,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       document.getElementById('lAge').textContent = age; document.getElementById('lCups').textContent = cpd; document.getElementById('lN').textContent = nf(cups);
       var rows = [['내 컵', h, 1]].concat(LM.map(function(m){ return [m[0], m[1], 0]; })), mxl = Math.log10(Math.max(h, 8849) + 1);
       var top = null; LM.forEach(function(m){ if (h >= m[1]) top = m; });
-      document.getElementById('lEq').textContent = top ? '쌓으면 약 ' + nf(h) + 'm. ' + top[0] + '보다 ' + (h / top[1]).toFixed(1) + '배 높아요.' : '쌓으면 약 ' + nf(h) + 'm. 63빌딩의 ' + Math.round(h / 249 * 100) + '% 높이예요.';
+      document.getElementById('lEq').textContent = top ? '쌓으면 약 ' + nf(h) + ' m. ' + top[0] + '보다 ' + (h / top[1]).toFixed(1) + '배 높아요.' : '쌓으면 약 ' + nf(h) + 'm. 63빌딩의 ' + Math.round(h / 249 * 100) + '% 높이예요.';
       lb.innerHTML = rows.map(function(r){ return '<div class="lb' + (r[2] ? ' me' : '') + '"><span>' + r[0] + '</span><span class="t" style="width:' + Math.max(2, Math.log10(r[1] + 1) / mxl * 78).toFixed(1) + '%"><u>' + nf(r[1]) + 'm</u></span></div>'; }).join('');
     }
     ar.addEventListener('input', lifeRender); cr.addEventListener('input', lifeRender); lifeRender();
@@ -2188,8 +2189,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       function dash(yy){ x.save(); x.setLineDash([16, 12]); x.lineWidth = 4; x.beginPath(); x.moveTo(L, yy); x.lineTo(R, yy); x.stroke(); x.restore(); }
       dash(y + 96); y += 190;
       var water = cups * 350, co2 = cups * .2, farm = cups * 200, yr = d.getFullYear() + 200;
-      var rows = [['버려지는 컵', nf(cups), '개', '#d3061a'], ['물 사용량', nf(water), 'L', '#0070eb'], ['탄소 발자국', co2 < 10 ? co2.toFixed(1) : nf(co2), 'kg CO₂e', '#07a043'], ['농부에게 가는 몫', nf(farm), '원', '#d6389f'], ['마지막 컵이 사라지는 해', String(yr), '년', INK]];
-      var subs = ['', '2L 생수 ' + nf(water / 2) + '병', '승용차 ' + nf(co2 * 4) + 'km 주행', nf(cups * 4000) + '원 중', ''];
+      var rows = [['버려지는 컵', nf(cups), '개', '#d3061a'], ['물 사용량', nf(water), 'L', '#0070eb'], ['탄소 발자국', co2 < 10 ? co2.toFixed(1) : nf(co2), 'kg CO₂e', '#07a043'], ['농부 몫', nf(farm), '원', '#d6389f'], ['마지막 컵이 사라지는 해', String(yr), '년', INK]];
+      var subs = ['', '2 L 생수 ' + nf(water / 2) + '병', '승용차 ' + nf(co2 * 4) + ' km 주행', nf(cups * 4000) + '원 중', ''];
       rows.forEach(function(r, k){
         x.fillStyle = INK; x.textAlign = 'left'; x.font = f(BODY, 32); x.fillText(r[0], L, y);
         x.textAlign = 'right'; x.fillStyle = r[3]; x.font = f(DISP, 70); var uw = 0;
