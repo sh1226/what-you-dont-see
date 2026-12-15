@@ -78,6 +78,8 @@ section{scroll-margin-top:52px}
 @keyframes ldr{to{transform:rotate(360deg)}}
 #ld b{font-family:var(--title);font-weight:800;font-size:22px;letter-spacing:-.01em}
 #ld span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--mute)}
+#ld span.tap{color:var(--lime);animation:tapP 1.1s ease-in-out infinite}
+@keyframes tapP{50%{opacity:.35}}
 .up-wrap{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:center;margin-top:30px}
 .up{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 18px;border:2px solid var(--lime);border-radius:99px;font-weight:700;font-size:14px;text-decoration:none;color:var(--lime)}
 .up:hover{background:var(--lime);color:#0c0c10}
@@ -128,7 +130,7 @@ section{scroll-margin-top:52px}
 .dtip.on{opacity:1}
 .drop.grab{cursor:grabbing}
 .again{display:block;margin:12px 0 0 auto;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid var(--lime);color:var(--lime)}
-.again[hidden]{display:none}
+.again[hidden]{display:block;visibility:hidden;pointer-events:none}
 .cue{text-shadow:0 0 6px #000,0 0 14px #000;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em}
 /* sections */
 section{padding:84px 0}
@@ -347,10 +349,18 @@ input.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height
 .tk-c.o{animation:none}
 @keyframes tkIn{from{transform:translateY(-9px) scale(.55);opacity:0}}
 .tk-app{margin-top:14px;padding-top:14px;border-top:1px dashed var(--dim)}
+.tk-hh{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--pink)}
+.tk-len{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px;font-size:13.5px;color:var(--mute);flex-wrap:wrap}
+.tk-len div{display:flex;gap:6px}
+.tk-len button{padding:5px 12px 6px;font-weight:700;font-size:13px;color:var(--ink);background:var(--s2);border:2px solid var(--dim);border-radius:0}
+.tk-len button.on{background:var(--lime);color:#0c0c10;border-color:#0c0c10;box-shadow:2px 2px 0 var(--lime)}
 .tk-g{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--mute)}
-.tk-g span{flex:none;min-width:6.5em}
-.tk-g i{flex:1;height:7px;border-radius:9px;background:repeating-linear-gradient(-45deg,var(--s2) 0 5px,#2c2c37 5px 6px);border:1px dashed var(--dim)}
-.tk-g em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--pink);flex:none}
+.tk-g span{flex:none;min-width:7.2em}
+.tk-g i{flex:1;height:9px;background:repeating-linear-gradient(90deg,var(--s2) 0 4px,#2c2c37 4px 8px);border:2px solid var(--line);display:block;overflow:hidden}
+.tk-g i u{display:block;height:100%;width:0;transition:width .25s steps(8)}
+.tk-g i.x{border-style:dashed;border-color:var(--dim);background:repeating-linear-gradient(-45deg,var(--s2) 0 5px,#2c2c37 5px 6px)}
+.tk-g em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink);flex:none;min-width:5.5em;text-align:right}
+.tk-g em.x{color:var(--pink);font-size:10px}
 /* ---- x-ray ---- */
 .xr{margin-top:28px;background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .xr-q{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);font-family:var(--mono)}
@@ -393,7 +403,15 @@ input.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height
   (function tick(){
     var el=Date.now()-t0,target=loaded?Math.min(100,el/min*100):Math.min(90,el/min*90);
     p+=(target-p)*.25;var v=Math.round(p);n.textContent='LOADING '+(v<10?'0':'')+v+'%';
-    if(loaded&&el>=min&&v>=99){n.textContent='LOADING 100%';ld.classList.add('out');setTimeout(function(){if(ld.parentNode)ld.parentNode.removeChild(ld)},700);done();return}
+    if(loaded&&el>=min&&v>=99){
+      function fin(){ld.classList.add('out');setTimeout(function(){if(ld.parentNode)ld.parentNode.removeChild(ld)},700);done()}
+      var gate=false;try{gate=!RM&&window.matchMedia&&matchMedia('(pointer:coarse)').matches&&localStorage.getItem('wyds-snd')!=='0'&&!!(window.AudioContext||window.webkitAudioContext)}catch(e){}
+      if(gate){
+        n.textContent='화면을 터치하면 시작돼요';n.className='tap';var fired=false;
+        function go(){if(fired)return;fired=true;try{if(window.__unlock)window.__unlock()}catch(e){}fin()}
+        ld.addEventListener('touchend',go);ld.addEventListener('click',go);return;
+      }
+      n.textContent='LOADING 100%';fin();return}
     requestAnimationFrame(tick);
   })();
 })();
@@ -486,16 +504,16 @@ input.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height
       <div class="dtip" id="dtip" aria-hidden="true"></div>
       <div class="dq" id="dq" aria-hidden="true"><svg class="dq-ic" viewBox="0 0 24 24" width="20" height="20"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="dq-t" id="dqt"></span><span class="dq-send">↑</span></div>
     </div>
-    <button class="again" id="again" type="button" hidden>↻ 다시 떨어뜨리기</button>
     <p class="note">로고는 각 서비스의 상표이며, 예시 목적으로만 사용했어요.</p>
+    <button class="again" id="again" type="button" hidden>↻ 다시 떨어뜨리기</button>
   </div>
 </section>
 
 <section id="usage">
   <div class="wrap">
     <div class="kick rv">04 — 사용량 탭</div>
-    <h2 class="rv">표시되지 않는<br>여섯 줄</h2>
-    <p class="lead rv">AI 앱의 사용량 화면에는 보통 쓴 횟수와 토큰만 나와요.<br>같은 화면에 빠져 있는 줄을 회색으로 채워 봤어요. 눌러 보세요.</p>
+    <h2 class="rv">앱에는 없는<br>여섯 줄</h2>
+    <p class="lead rv">AI 앱의 사용량 화면에는 보통 쓴 횟수와 토큰만 나와요.<br>아래 회색 줄은 오류가 아니에요. 진짜 앱에는 없는 항목을 같은 화면에 그려 넣었어요. 눌러서 열어 보세요.</p>
     <div class="app rv" id="app">
       <div class="app-h"><b>사용량</b><span>예시 화면</span></div>
       <div class="vis">
@@ -503,7 +521,7 @@ input.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height
         <div class="vr"><div class="t"><span>출력 토큰 · 오늘</span><span>3,902</span></div><div class="bar"><i style="width:48%"></i></div></div>
         <div class="vr"><div class="t"><span>남은 메시지</span><span>38 / 50</span></div><div class="bar"><i style="width:76%;background:var(--lime)"></i></div></div>
       </div>
-      <div class="hid-h">표시되지 않음 · 눌러서 열기</div>
+      <div class="hid-h">앱에는 없는 줄 · 눌러서 열기</div>
       <div id="hidden"></div>
     </div>
     <p class="note">위 세 줄의 숫자는 화면 구성을 위한 예시예요. 아래 여섯 줄의 숫자와 출처는 사실 확인을 거친 자료예요.</p>
@@ -532,7 +550,7 @@ input.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height
         <div class="cell"><small>TV 시청으로 환산</small><b id="o2">4.5 분</b></div>
         <div class="cell"><small>하루 냉각수(직접)</small><b id="o3">7.8 mL</b></div>
         <div class="cell"><small>1년 전력</small><b id="o4">2.6 kWh</b></div>
-        <div class="cell h"><small>표시되지 않는 줄</small><b>숫자로 만들 수 없어요</b></div>
+        <div class="cell h"><small>앱에 안 나오는 줄</small><b>숫자로 만들 수 없어요</b></div>
       </div>
       <p class="note refs">구글이 밝힌 제미나이 텍스트 질문 1건의 중앙값(0.24 Wh, 물 0.26 mL)에 곱한 값이에요.[1] 이미지·영상·긴 추론은 더 커질 수 있고, 발전에 쓰이는 간접적인 물은 들어 있지 않아요. 한 사람의 하루는 작아 보여요. 문제는 그 합이고, 숫자가 없는 줄이에요.</p>
     </div>
@@ -550,11 +568,15 @@ input.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height
       <div class="tk-out" id="tkOut" aria-live="polite"></div>
       <div class="tk-app">
         <div class="vr"><div class="t"><span>입력 토큰 · 이 문장</span><span id="tkN">0</span></div><div class="bar"><i id="tkBar" style="width:0"></i></div></div>
-        <div class="tk-g"><span>전력</span><i></i><em>표시되지 않음</em></div>
-        <div class="tk-g"><span>냉각수</span><i></i><em>표시되지 않음</em></div>
-        <div class="tk-g"><span>검수한 사람의 시간</span><i></i><em>표시되지 않음</em></div>
+        <div class="tk-len"><span>답이 이만큼 길게 온다면</span><div><button type="button" data-o="150">짧게</button><button type="button" data-o="500" class="on">보통</button><button type="button" data-o="1500">길게</button></div></div>
+        <div class="vr"><div class="t"><span>출력 토큰 · 답</span><span id="tkO">500</span></div></div>
+        <div class="tk-hh">앱에는 없는 줄</div>
+        <div class="tk-g"><span>전력</span><i><u id="tkWb" style="background:var(--cyan)"></u></i><em id="tkW">0.30 Wh</em></div>
+        <div class="tk-g"><span>냉각수(직접)</span><i><u id="tkMb" style="background:var(--lime)"></u></i><em id="tkM">0.30 mL</em></div>
+        <div class="tk-g"><span>검수한 사람의 시간</span><i class="x"></i><em class="x">공개된 값 없음</em></div>
       </div>
-      <p class="note refs">조각 수는 대략적인 추정이라 실제 AI의 값과 달라요. 질문 1건 평균은 전력 0.24~0.34 Wh, 물 0.26~0.32 mL예요(구글 중앙값과 OpenAI CEO의 주장이고, 문장과 답의 길이에 따라 달라져요).[1][12]</p>
+      <p class="note refs" id="tkSrc"></p>
+      <p class="note refs">앱에 안 나오는 줄의 값은 모두 추정이에요. 전력은 Epoch AI가 GPT-4o 답 500토큰을 약 0.3 Wh로 계산한 값을 답 길이에 비례해 늘렸어요.[14] 물은 구글(0.26 mL / 0.24 Wh)과 OpenAI CEO(0.32 mL / 0.34 Wh)가 밝힌 비율, 약 1 mL/Wh로 환산했어요.[1][12] 검수한 사람의 시간은 문장 단위로 공개된 값이 없어서 비워 뒀어요. 보도된 시급은 $1.32~2예요.[4]</p>
     </div>
   </div>
 </section>
@@ -603,6 +625,8 @@ input.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height
       <li id="s11"><a href="https://www.theverge.com/news/710867/openai-chatgpt-daily-prompts-2-billion" target="_blank" rel="noopener">The Verge, OpenAI says ChatGPT users send over 2.5 billion prompts every day (2025)</a><small>ChatGPT 하루 질문 25억 개 이상(2025년 7월, OpenAI 확인). 하루를 86,400초로 나눠 초당 약 2.9만 개로 환산했어요. 양옆 계기판의 기준이에요.</small></li>
       <li id="s12"><a href="https://blog.samaltman.com/the-gentle-singularity" target="_blank" rel="noopener">Sam Altman, The Gentle Singularity (2025)</a><small>ChatGPT 평균 질문 약 0.34 Wh, 물 약 0.000085갤런(약 0.32 mL). 산출 방법이 공개되지 않은 기업 주장이에요.</small></li>
     <li id="s13"><a href="https://sustainablewebdesign.org/estimating-digital-emissions/" target="_blank" rel="noopener">Sustainable Web Design, Estimating Digital Emissions (Model v4)</a><small>웹 전송량으로 전력과 탄소를 추정하는 방법. 세계 평균 전력 탄소 강도 494 gCO₂e/kWh. 부분별 전력(데이터센터 0.055 · 네트워크 0.059 · 사용자 기기 0.080 kWh/GB)은 이 모델 v4를 쓰는 Imperial College 안내문에서 확인했어요.</small></li>
+<li id="s14"><a href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use" target="_blank" rel="noopener">Epoch AI, How much energy does ChatGPT use? (2025)</a><small>GPT-4o 질문 1건(출력 500토큰)을 약 0.3 Wh로 추정. 입력이 1만 토큰이면 약 2.5 Wh, 10만 토큰이면 약 40 Wh에 가까워요. 계산 가정이 달라지면 값도 달라져요.</small></li>
+      <li id="s15"><a href="https://www.npmjs.com/package/gpt-tokenizer" target="_blank" rel="noopener">gpt-tokenizer (MIT) — OpenAI GPT-4o의 o200k_base 토크나이저</a><small>내 문장 토큰 분해기가 이 라이브러리로 문장을 실제 토큰으로 나눠요.</small></li>
     </ol>
     <div class="pcost rv" id="pcost">
       <div class="pc-h">이 페이지를 여는 데 든 것 <small>추정</small></div>
@@ -735,7 +759,7 @@ var FIELD=(function(){
   function send(txt){
     if(busy)return;busy=true;
     var ans=reply(txt),it=Math.max(4,Math.ceil(txt.length*1.3)),ot=Math.max(12,Math.ceil(ans.length*1.1));
-    meter.innerHTML='<span>표시되는 사용량</span><span>입력 <b>약 '+it+'</b> tok</span><span>출력 <b>약 '+ot+'</b> tok</span><span class="hint">표시되지 않는 줄은 아래로 스크롤하며 확인해 보세요 ↓</span>';
+    meter.innerHTML='<span>표시되는 사용량</span><span>입력 <b>약 '+it+'</b> tok</span><span>출력 <b>약 '+ot+'</b> tok</span><span class="hint">앱에 안 나오는 줄은 아래로 스크롤하며 확인해 보세요 ↓</span>';
     meter.hidden=false;meter.style.visibility='hidden';
     log.style.minHeight='0';log.innerHTML='';bub('u',txt);var a=bub('a',ans),k=0;
     (function(){var ub=log.firstChild,ir=inp.getBoundingClientRect(),br=ub.getBoundingClientRect();ub.style.setProperty('--dy',Math.max(0,ir.top-br.top)+'px');ub.classList.add('fly');if(window.__tick)window.__tick('up')})();
@@ -768,8 +792,17 @@ var FIELD=(function(){
   try{var sv=localStorage.getItem('wyds-snd');if(sv!==null)on=sv==='1'}catch(e){}
   function paint(){if(btn){btn.setAttribute('aria-pressed',on?'true':'false');btn.textContent=on?'효과음 · 진동 켜짐':'효과음 · 진동 꺼짐'}}
   paint();
-  function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
-  function bl(a,type,f0,f1,g,dur,at,lp){g*=.68;var t=a.currentTime+(at||0),o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.setValueAtTime(f1,t+dur*.5);gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(g,t+.003);gn.gain.setValueAtTime(g,t+dur*.8);gn.gain.linearRampToValueAtTime(.0001,t+dur);var out=gn;if(lp){var f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;o.connect(f);f.connect(gn)}else o.connect(gn);gn.connect(a.destination);o.start(t);o.stop(t+dur+.02)}
+  function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state!=='running'&&AC.state!=='closed'){try{AC.resume()}catch(e){}}return AC}
+  function unlock(){
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+    var a=ac();if(!a)return;
+    try{var b=a.createBuffer(1,1,22050),sr=a.createBufferSource();sr.buffer=b;sr.connect(a.destination);sr.start(0)}catch(e){}
+  }
+  window.__unlock=unlock;
+  ['touchend','pointerup','click','keydown'].forEach(function(ev){addEventListener(ev,function(){if(on&&(!AC||AC.state!=='running'))unlock()},{capture:true,passive:true})});
+  function wake(){if(!document.hidden&&AC&&AC.state!=='running'&&AC.state!=='closed'){try{AC.resume()}catch(e){}}}
+  document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake);addEventListener('focus',wake);
+  function bl(a,type,f0,f1,g,dur,at,lp){if(a.state!=='running')return;g*=.68;var t=a.currentTime+(at||0),o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.setValueAtTime(f1,t+dur*.5);gn.gain.setValueAtTime(.0001,t);gn.gain.linearRampToValueAtTime(g,t+.003);gn.gain.setValueAtTime(g,t+dur*.8);gn.gain.linearRampToValueAtTime(.0001,t+dur);var out=gn;if(lp){var f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;o.connect(f);f.connect(gn)}else o.connect(gn);gn.connect(a.destination);o.start(t);o.stop(t+dur+.02)}
   window.__tick=function(kind,mul,vel){
     if(!on||RM)return;var a=ac();
     if(a){try{
@@ -786,7 +819,7 @@ var FIELD=(function(){
   var lastN=-1,lastT=0;
   document.addEventListener('input',function(e){var t=e.target;if(!t||t.type!=='range')return;var mn=+t.min||0,mx=+t.max||100,f=(+t.value-mn)/(mx-mn||1),n=Math.round(f*15),now=performance.now();if(n===lastN||now-lastT<40)return;lastN=n;lastT=now;window.__tick('slide',f)},true);
   if(btn)btn.addEventListener('click',function(e){e.stopPropagation();on=!on;try{localStorage.setItem('wyds-snd',on?'1':'0')}catch(x){}paint();if(on)window.__tick('tap')});
-  document.addEventListener('pointerdown',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('.hbtn,.opt,.pl-opts button,.menu-btn,.again,.btn,.csw a,#form button'))window.__tick('tap')},true);
+  document.addEventListener('pointerdown',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('.hbtn,.opt,.pl-opts button,.menu-btn,.again,.btn,.csw a,#form button,.tk-len button'))window.__tick('tap')},true);
 })();
 
 /* ---------- falling logo stickers (Matter.js) ---------- */
@@ -988,7 +1021,7 @@ document.addEventListener('selectstart',function(e){var t=e.target&&e.target.nod
   ];
   window.__IC=IC;window.__H=H;
   var h=$('#hidden');
-  h.innerHTML=H.map(function(x,k){return '<div class="hrow"><button class="hbtn" aria-expanded="false"><span class="hic hic'+k+'" style="color:'+x.c+'" aria-hidden="true">'+IC[k]+'</span><span class="tag">표시되지 않음</span><span class="nm">'+x.t+'</span><span class="pl">+</span></button><div class="hbody"><div class="big" style="color:'+x.c+'">'+x.big+'</div><p>'+x.d+'</p><span class="chip" style="background:'+x.c+'">'+x.g+'</span> <span class="mono refsx">'+x.r+'</span></div></div>'}).join('');
+  h.innerHTML=H.map(function(x,k){return '<div class="hrow"><button class="hbtn" aria-expanded="false"><span class="hic hic'+k+'" style="color:'+x.c+'" aria-hidden="true">'+IC[k]+'</span><span class="tag">앱에 없음</span><span class="nm">'+x.t+'</span><span class="pl">+</span></button><div class="hbody"><div class="big" style="color:'+x.c+'">'+x.big+'</div><p>'+x.d+'</p><span class="chip" style="background:'+x.c+'">'+x.g+'</span> <span class="mono refsx">'+x.r+'</span></div></div>'}).join('');
   h.querySelectorAll('.hbtn').forEach(function(b){b.onclick=function(){var r=b.parentNode,o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 })();
 
@@ -1060,7 +1093,7 @@ var NQ=30;
     c.fillText((NQ*.24).toFixed(1)+' Wh  /  물 '+(NQ*.26).toFixed(1)+' mL',80,585);
     c.fillStyle='#62626e';c.font='400 26px Pretendard,SUITE,sans-serif';c.fillText('제미나이 중앙값 기준 · 추정',80,630);
     var rows=['학습에 쓰인 글과 그림','데이터를 분류하고 검수한 사람의 시간','데이터센터 전력','냉각수와 발전에 쓰이는 물','서버와 반도체의 광물','이 페이지를 만드는 데 든 것'];
-    var y=720;c.fillStyle='#ff4fa3';c.font='600 26px "Plex Mono",ui-monospace,Menlo,monospace';c.fillText('표시되지 않음  × 6',80,y);y+=36;
+    var y=720;c.fillStyle='#ff4fa3';c.font='600 26px "Plex Mono",ui-monospace,Menlo,monospace';c.fillText('앱에 없는 줄  × 6',80,y);y+=36;
     rows.forEach(function(t){rr(c,80,y,920,74,20);c.fillStyle='#1d1d25';c.fill();c.save();rr(c,80,y,920,74,20);c.clip();c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=2;for(var k=-100;k<1000;k+=16){c.beginPath();c.moveTo(80+k,y+74);c.lineTo(80+k+74,y);c.stroke()}c.restore();c.fillStyle='#f4f3ee';c.font='600 34px Pretendard,SUITE,sans-serif';c.fillText(t,110,y+49);y+=88});
     y+=26;rr(c,80,y,920,250,28);c.fillStyle='#ffe14a';c.fill();c.fillStyle='#111';c.font='700 28px "Plex Mono",ui-monospace,Menlo,monospace';c.fillText('TODAY’S PLEDGE',116,y+60);c.font='800 54px Pretendard,SUITE,sans-serif';wrap(c,P[sel],116,y+125,850,66);
     var qy=1630,qs=220;c.fillStyle='#fff';rr(c,80,qy,qs+40,qs+40,16);c.fill();
@@ -1165,8 +1198,8 @@ window.__lr=linkRefs;
 /* ---------- token breaker ---------- */
 var $=function(q,r){return (r||document).querySelector(q)};
 (function(){
-  var ta=$('#tkIn'),out=$('#tkOut'),nEl=$('#tkN'),bar=$('#tkBar'),COL=['#ffe14a','#ff4fa3','#39e5ff','#b6ff3c','#ff7a3c','#9a6bff'],prev=0,lastT=0;
-  function split(t){
+  var ta=$('#tkIn'),out=$('#tkOut'),nEl=$('#tkN'),bar=$('#tkBar'),srcEl=$('#tkSrc'),COL=['#ffe14a','#ff4fa3','#39e5ff','#b6ff3c','#ff7a3c','#9a6bff'],prev=0,lastT=0,OUT=500,real=false,loading=false;
+  function heur(t){
     var res=[],m,re=/[가-힣]+|[A-Za-z]+|[0-9]+|\s+|[^\s]/g;
     while((m=re.exec(t))){
       var w=m[0];if(/^\s+$/.test(w))continue;
@@ -1177,15 +1210,42 @@ var $=function(q,r){return (r||document).querySelector(q)};
     }
     return res;
   }
+  function real_(t){
+    var T=window.WYDS_TK,ids=T.encode(t),res=[],pc='',cur='';
+    for(var i=0;i<ids.length;i++){
+      cur=T.decode(ids.slice(0,i+1)).replace(/�+$/,'');
+      var piece=cur.slice(pc.length);pc=cur;
+      res.push(piece.replace(/^\s+/,'')||'·');
+    }
+    return res;
+  }
+  function f(v,d){return v.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d})}
+  function energy(){
+    var wh=OUT/500*.3,ml=wh*1;
+    $('#tkO').textContent=OUT.toLocaleString('ko-KR');
+    $('#tkW').textContent=f(wh,2)+' Wh';$('#tkM').textContent=f(ml,2)+' mL';
+    $('#tkWb').style.width=Math.min(100,wh/1*100)+'%';$('#tkMb').style.width=Math.min(100,ml/1*100)+'%';
+  }
+  function note(){srcEl.innerHTML=window.__lr(real?'이 칩은 GPT-4o가 쓰는 토크나이저(o200k_base)로 실제로 나눈 조각이에요. 한국어는 한 글자가 한 조각이 되기도 하고 두세 글자가 한 조각이 되기도 해요.[15]':'토크나이저를 불러오는 중이에요. 지금은 대략적으로 나눴고, 잠시 뒤 실제 조각으로 바뀌어요.')}
   function run(){
-    var tk=split(ta.value),n=tk.length,shown=tk.slice(0,120);
+    var tk;try{tk=real?real_(ta.value):heur(ta.value)}catch(e){real=false;tk=heur(ta.value)}
+    var n=tk.length,shown=tk.slice(0,120);
     out.innerHTML=shown.map(function(t,i){var c=document.createElement('span');c.className='tk-c'+(i<prev?' o':'');c.style.background=COL[i%COL.length];if(i>=prev)c.style.animationDelay=Math.min(600,(i-prev)*28)+'ms';c.textContent=t;return c.outerHTML}).join('')+(n>120?'<span class="tk-c o" style="background:#f4f3ee">+'+(n-120)+'</span>':'');
     nEl.textContent=n.toLocaleString('ko-KR');bar.style.width=Math.min(100,n/60*100)+'%';
     var now=performance.now();if(n>prev&&now-lastT>60&&window.__tick){lastT=now;window.__tick('type')}
-    prev=n>prev?n:n;
+    prev=n;
   }
-  ta.addEventListener('input',run);
-  prev=0;run();
+  function load(){
+    if(loading||real)return;loading=true;
+    var sc=document.createElement('script');sc.src='tokenizer-o200k.js';
+    sc.onload=function(){if(window.WYDS_TK){real=true;prev=0;note();run()}};
+    sc.onerror=function(){loading=false};
+    document.head.appendChild(sc);
+  }
+  ta.addEventListener('input',run);ta.addEventListener('focus',load);
+  document.querySelectorAll('.tk-len button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tk-len button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');OUT=+b.dataset.o;energy()}});
+  energy();note();run();
+  new IntersectionObserver(function(es){if(es[0].isIntersecting)load()},{rootMargin:'900px 0px'}).observe($('#token'));
 })();
 
 /* ---------- x-ray lens ---------- */

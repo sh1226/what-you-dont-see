@@ -1101,14 +1101,13 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
           <li><svg class="ic" viewBox="0 0 36 36" aria-hidden="true"><g class="m"><path d="M9 14h18l-2 18H11z" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.6 19h16.8" stroke="#f30715" stroke-width="5"/><path d="M13 3c-2 3 2 4 0 8M19 3c-2 3 2 4 0 8M25 3c-2 3 2 4 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g></svg><span class="n">8</span><span class="l">추출 · 판매</span></li>
         </ol>
         <div class="dots-nav" id="stepDots" aria-hidden="true"></div>
-        <p class="hint">옆으로 넘겨 보세요 · 단계를 누르면 포스터에서 위치를 보여줘요 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></p>
       </div>
     </section>
 
     <section class="sec route" id="route" aria-labelledby="h-route">
       <p class="eyebrow">Route</p>
       <h2 id="h-route">보이지 않던<br>31단계를 따라가요</h2>
-      <p class="sub">컵 한 잔이 내 손에 오기까지의 길이에요. 스크롤하며 따라가 보세요. 단계를 누르면 첫 화면 포스터에서 위치를 보여줘요.</p>
+      <p class="sub">컵 한 잔이 내 손에 오기까지의 길이에요. 스크롤하며 따라가 보세요.</p>
       <div class="path" id="path">
         <p class="pcount" id="pcount" aria-live="off"><b id="pcN">0</b> / 31 <span id="pcG">출발 전</span></p>
         <svg class="pl" id="pathSvg" aria-hidden="true"><path id="pathBg" class="p-bg"/><path id="pathOut" class="p-out"/><path id="pathFg" class="p-fg"/></svg>
@@ -2264,11 +2263,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   if (btn) btn.addEventListener('click', function(e){ e.stopPropagation(); on = !on; try { localStorage.setItem('wyds-snd', on ? '1' : '0'); } catch (x) {} paint(); if (on) window.__tick('tap'); });
   function ac(){
     if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
-    if (AC && AC.state === 'suspended'){ try { AC.resume(); } catch (e) {} }
+    if (AC && AC.state !== 'running' && AC.state !== 'closed'){ try { AC.resume(); } catch (e) {} }
     return AC;
   }
+  function unlock(){
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    var a = ac(); if (!a) return;
+    try { var b = a.createBuffer(1, 1, 22050), sr = a.createBufferSource(); sr.buffer = b; sr.connect(a.destination); sr.start(0); } catch (e) {}
+  }
+  window.__unlock = unlock;
+  ['touchend', 'pointerup', 'click', 'keydown'].forEach(function(ev){ addEventListener(ev, function(){ if (on && (!AC || AC.state !== 'running')) unlock(); }, { capture: true, passive: true }); });
+  function wake(){ if (!document.hidden && AC && AC.state !== 'running' && AC.state !== 'closed'){ try { AC.resume(); } catch (e) {} } }
+  document.addEventListener('visibilitychange', wake); addEventListener('pageshow', wake); addEventListener('focus', wake);
   var P = { tap: [440, 240, .05, .07], up: [520, 760, .045, .07], down: [620, 400, .045, .07], ok: [560, 840, .05, .13] };
   function tone(a, type, f0, f1, g, dur, at, lp){
+    if (a.state !== 'running') return;
     var t = a.currentTime + (at || 0), o = a.createOscillator(), gn = a.createGain();
     o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
     gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(g, t + .006); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur + .03);
@@ -2302,6 +2311,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var i = Math.round(Math.max(0, Math.min(1, v || 0)) * 9), f = 523.25 * Math.pow(2, (PENT[i % 5] + 12 * Math.floor(i / 5)) / 12);
           tone(a, 'sine', f, f, .055, .1, 0, 1600); tone(a, 'triangle', f * 2, f * 2, .012, .06, 0, 1400);
         } else {
+          if (a.state !== 'running') return;
           var t = a.currentTime, o = a.createOscillator(), g = a.createGain();
           o.type = 'sine'; o.frequency.setValueAtTime(p[0], t); o.frequency.exponentialRampToValueAtTime(p[1], t + p[3]);
           g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[2], t + .008); g.gain.exponentialRampToValueAtTime(0.0001, t + p[3] + .03);
