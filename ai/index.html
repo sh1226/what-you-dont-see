@@ -136,6 +136,9 @@ section{padding:84px 0}
 h2{word-spacing:-.06em;font-family:var(--title);font-size:clamp(28px,7vw,44px);line-height:1.2;letter-spacing:-.03em;font-weight:800;margin-bottom:16px}
 h2 em{font-style:normal;color:var(--lime)}
 p.lead{color:#cfcfd8;font-size:16px;max-width:36em}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img,svg,canvas,video,a{-webkit-user-drag:none;user-drag:none}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 .slot{margin:32px 0 0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
@@ -234,7 +237,7 @@ footer a{color:var(--lime)}
 /* ---- depth: tint / lime usage / gutters / ghost field ---- */
 section,footer{position:relative;z-index:1}
 #ghost{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#usage{background:var(--lime);color:#0c0c10}
+#usage{background:var(--lime);color:#0c0c10;margin:72px 0}
 #usage .kick{color:#0c0c10;opacity:.72}
 #usage h2,#usage h2 em{color:#0c0c10}
 #usage p.lead{color:#27330c}
@@ -264,29 +267,30 @@ section,footer{position:relative;z-index:1}
 .pr-h{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute)}
 .pr-v{font-family:"SP",var(--mono);font-size:clamp(34px,10vw,48px);font-weight:600;color:var(--yel);letter-spacing:-.03em;line-height:1.15;margin:4px 0 0;min-height:1.15em}
 .pw{--tw:26px;position:relative;margin-top:30px;padding:0 0 30px}
-.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;background:transparent;--p:50%;touch-action:none}
+input.pr{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;background:transparent;--p:50%}
+#rng.pr{margin:14px 0 4px}
 .pr:focus{outline:none}
-.pr::-webkit-slider-runnable-track{height:14px;border:2px solid var(--line);background:linear-gradient(90deg,var(--lime) var(--p),transparent var(--p)),repeating-linear-gradient(90deg,var(--s2) 0 4px,#2c2c37 4px 8px);border-radius:0}
-.pr::-moz-range-track{height:10px;border:2px solid var(--line);background:repeating-linear-gradient(90deg,var(--s2) 0 4px,#2c2c37 4px 8px);border-radius:0}
-.pr::-moz-range-progress{height:10px;background:var(--lime);border-radius:0}
-.pr::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:0;background:var(--lime);border:3px solid #0c0c10;box-shadow:0 0 0 2px var(--lime),3px 3px 0 2px #0c0c10}
-.pr::-moz-range-thumb{width:20px;height:20px;border-radius:0;background:var(--lime);border:3px solid #0c0c10;box-shadow:0 0 0 2px var(--lime),3px 3px 0 2px #0c0c10}
-.pr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--yel),3px 3px 0 2px #0c0c10}
-.pw.done .pr::-webkit-slider-thumb{background:var(--cyan);box-shadow:0 0 0 2px var(--cyan),3px 3px 0 2px #0c0c10}
-.pw.done .pr::-moz-range-thumb{background:var(--cyan);box-shadow:0 0 0 2px var(--cyan),3px 3px 0 2px #0c0c10}
+.pr::-webkit-slider-runnable-track{height:11px;border:2px solid var(--line);background:linear-gradient(90deg,var(--lime) var(--p),transparent var(--p)),repeating-linear-gradient(90deg,var(--s2) 0 4px,#2c2c37 4px 8px);border-radius:0}
+.pr::-moz-range-track{height:8px;border:2px solid var(--line);background:repeating-linear-gradient(90deg,var(--s2) 0 4px,#2c2c37 4px 8px);border-radius:0}
+.pr::-moz-range-progress{height:8px;background:var(--lime);border-radius:0}
+.pr::-webkit-slider-thumb{-webkit-appearance:none;width:21px;height:21px;margin-top:-6.5px;border-radius:0;background:var(--lime);border:2.4px solid #0c0c10;box-shadow:0 0 0 1.6px var(--lime),2.4px 2.4px 0 1.6px #0c0c10}
+.pr::-moz-range-thumb{width:16px;height:16px;border-radius:0;background:var(--lime);border:2.4px solid #0c0c10;box-shadow:0 0 0 1.6px var(--lime),2.4px 2.4px 0 1.6px #0c0c10}
+.pr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1.6px var(--yel),2.4px 2.4px 0 1.6px #0c0c10}
+.pw.done .pr::-webkit-slider-thumb{background:var(--cyan);box-shadow:0 0 0 1.6px var(--cyan),2.4px 2.4px 0 1.6px #0c0c10}
+.pw.done .pr::-moz-range-thumb{background:var(--cyan);box-shadow:0 0 0 1.6px var(--cyan),2.4px 2.4px 0 1.6px #0c0c10}
 .pw.done .pr::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--cyan) var(--p),transparent var(--p)),repeating-linear-gradient(90deg,var(--s2) 0 4px,#2c2c37 4px 8px)}
 .pw.done .pr::-moz-range-progress{background:var(--cyan)}
 .pr:disabled{opacity:1;cursor:default}
 .pe{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:-2px}
-.pf{position:absolute;left:13px;top:-27px;width:0;height:50px;opacity:0;transition:opacity .2s;pointer-events:none}
+.pf{position:absolute;left:10.5px;top:-27px;width:0;height:50px;opacity:0;transition:opacity .2s;pointer-events:none}
 .pf.on{opacity:1}
 .pf i{position:absolute;left:-1px;top:20px;width:3px;height:30px;background:var(--lime)}
 .pf b{position:absolute;left:0;top:0;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:11px;font-weight:600;background:var(--lime);color:#0c0c10;padding:2px 7px 3px;box-shadow:3px 3px 0 #0c0c10}
-.pu{position:absolute;left:13px;bottom:2px;width:0;opacity:0;transition:opacity .25s;pointer-events:none}
+.pu{position:absolute;left:10.5px;bottom:2px;width:0;opacity:0;transition:opacity .25s;pointer-events:none}
 .pu.on{opacity:1}
 .pu i{position:absolute;left:-1px;top:-12px;width:3px;height:8px;background:var(--cyan)}
 .pu b{position:absolute;left:0;top:0;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--cyan)}
-.pbd{position:absolute;left:13px;top:11px;height:14px;background:var(--lime);opacity:.9;pointer-events:none;mix-blend-mode:normal}
+.pbd{position:absolute;left:10.5px;top:10px;height:11px;background:var(--lime);opacity:.9;pointer-events:none;mix-blend-mode:normal}
 .pc{color:var(--ink)}
 .rl{display:grid;gap:16px;margin-top:16px}
 .rr .rt{display:flex;justify-content:space-between;font-size:14px}
@@ -327,6 +331,53 @@ section,footer{position:relative;z-index:1}
 .ic-cur{animation:icCur 1s steps(1) infinite}
 @keyframes icCur{50%{opacity:0}}
 @media(max-width:380px){.hbtn{gap:8px}.hic{width:26px;height:26px}}
+
+/* ---- context gauge ---- */
+#ctx{position:absolute;left:0;right:0;top:100%;height:6px;pointer-events:none;background:repeating-linear-gradient(90deg,#1d1d25 0 6px,transparent 6px 8px)}
+#ctx i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--lime) 0 6px,transparent 6px 8px)}
+#ctx span{position:absolute;right:8px;top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--mute);background:rgba(12,12,16,.82);padding:1px 6px 2px}
+#ctx.full span{color:var(--pink);animation:icCur 1s steps(1) infinite}
+/* ---- token breaker ---- */
+.tk{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:28px}
+.tk-l{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute)}
+#tkIn{display:block;width:100%;margin-top:8px;resize:none;background:var(--s2);color:var(--ink);border:2px solid var(--line);border-radius:0;padding:12px 14px;font:inherit;font-size:16px;line-height:1.5}
+#tkIn:focus{outline:none;border-color:var(--lime)}
+.tk-out{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 6px;min-height:34px}
+.tk-c{padding:3px 7px 4px;font-family:var(--mono);font-size:13px;font-weight:600;color:#0c0c10;border:2px solid #0c0c10;box-shadow:2px 2px 0 rgba(0,0,0,.55);white-space:pre;animation:tkIn .28s steps(4) both}
+.tk-c.o{animation:none}
+@keyframes tkIn{from{transform:translateY(-9px) scale(.55);opacity:0}}
+.tk-app{margin-top:14px;padding-top:14px;border-top:1px dashed var(--dim)}
+.tk-g{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.tk-g span{flex:none;min-width:6.5em}
+.tk-g i{flex:1;height:7px;border-radius:9px;background:repeating-linear-gradient(-45deg,var(--s2) 0 5px,#2c2c37 5px 6px);border:1px dashed var(--dim)}
+.tk-g em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--pink);flex:none}
+/* ---- x-ray ---- */
+.xr{margin-top:28px;background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.xr-q{padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);font-family:var(--mono)}
+.xr-a{position:relative;--R:70px;--x:-300px;--y:-300px;cursor:crosshair;touch-action:pan-y;overflow:hidden}
+.xr-t{padding:22px 18px;font-size:18px;line-height:2;font-weight:600;word-break:keep-all}
+.xr-b{color:#7a7a88}
+.xr-r{position:absolute;left:0;top:0;right:0;bottom:0;color:#0c0c10;background:#101016;pointer-events:none;clip-path:circle(var(--R) at var(--x) var(--y));opacity:0;transition:opacity .2s}
+.xr-a.on .xr-r,.xr-a.on .xr-lens{opacity:1}
+.xr-r span{background:var(--c);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.xr-lens{position:absolute;left:var(--x);top:var(--y);width:calc(var(--R) * 2);height:calc(var(--R) * 2);margin:calc(var(--R) * -1) 0 0 calc(var(--R) * -1);border:3px solid var(--lime);border-radius:50%;box-shadow:0 0 0 2px #0c0c10,0 0 26px rgba(182,255,60,.28);pointer-events:none;opacity:0;transition:opacity .2s}
+.xr-lens::after{content:"";position:absolute;inset:7px;border:1px dashed var(--lime);border-radius:50%;opacity:.5}
+.xr-cap{border-top:1px solid var(--line);padding:16px 18px 18px;min-height:150px}
+.xr-cap .xc-h{display:flex;align-items:center;gap:10px}
+.xr-cap .xc-h b{font-size:16px;flex:1}
+.xr-cap p{font-size:14.5px;color:#d3d3dc;margin-top:10px}
+.xr-cap .chip{margin-top:12px}
+.xr-cap .xc-0{font-size:14px;color:var(--mute)}
+@media(max-width:520px){.xr-a{--R:58px}.xr-t{font-size:16.5px;padding:18px 16px}}
+/* ---- page cost ---- */
+.pcost{margin-top:30px;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:18px}
+.pc-h{font-weight:700;font-size:16px}
+.pc-h small{display:inline-block!important;font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--pink);margin-left:6px;border:1px dashed var(--pink);padding:1px 7px;border-radius:99px}
+.pc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pc-g div{background:var(--s2);border-radius:14px;padding:12px}
+.pc-g small{display:block;color:var(--mute);font-size:11.5px}
+.pc-g b{display:block;font-family:"SP",var(--mono);font-size:clamp(16px,4.6vw,21px);font-weight:600;margin-top:4px;color:var(--yel)}
+.pc-t{margin-top:14px;font-size:15px}
 </style>
 </head>
 <body>
@@ -350,6 +401,7 @@ section,footer{position:relative;z-index:1}
 <header class="tb">
   <a class="brand" href="./" aria-label="처음으로"><b>What You Don't See</b></a>
   <nav class="csw" aria-label="케이스 전환"><a href="../">01 COFFEE</a><a class="on" href="./" aria-current="page">02 AI / DATA</a></nav>
+  <div id="ctx" aria-hidden="true"><i id="ctxF"></i><span id="ctxT">컨텍스트 0%</span></div>
   <div class="tb-r">
     <svg id="orb" viewBox="-16 -16 32 32" aria-hidden="true"><g id="orbG"></g></svg>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -361,8 +413,10 @@ section,footer{position:relative;z-index:1}
     <a href="#usage"><b>04</b><span>사용량 탭</span><small>USAGE</small></a>
     <a href="#think"><b>05</b><span>생각하는 중</span><small>THINK</small></a>
     <a href="#mine"><b>06</b><span>내 사용량</span><small>MINE</small></a>
-    <a href="#pledge"><b>07</b><span>오늘 바꿀 한 가지</span><small>PLEDGE</small></a>
-    <a href="#source"><b>08</b><span>출처</span><small>SOURCE</small></a>
+    <a href="#token"><b>07</b><span>내 문장 토큰</span><small>TOKEN</small></a>
+    <a href="#xray"><b>08</b><span>답 한 줄 비춰 보기</span><small>X-RAY</small></a>
+    <a href="#pledge"><b>09</b><span>오늘 바꿀 한 가지</span><small>PLEDGE</small></a>
+    <a href="#source"><b>10</b><span>출처</span><small>SOURCE</small></a>
     <button type="button" id="sndBtn" class="snd" aria-pressed="true">효과음 · 진동 켜짐</button>
     <a href="../" class="case-nav"><b>←</b><span>CASE 01 — COFFEE</span><small>CASE 01</small></a>
   </nav>
@@ -472,7 +526,7 @@ section,footer{position:relative;z-index:1}
     <h2 class="rv">하루에 몇 번<br>물어보나요?</h2>
     <div class="mine rv">
       <label for="rng">하루 질문 수 <b id="rv">30</b></label>
-      <input id="rng" type="range" min="1" max="200" value="30">
+      <input id="rng" class="pr" type="range" min="1" max="200" value="30">
       <div class="g2">
         <div class="cell"><small>하루 전력</small><b id="o1">7.2 Wh</b></div>
         <div class="cell"><small>TV 시청으로 환산</small><b id="o2">4.5 분</b></div>
@@ -485,9 +539,46 @@ section,footer{position:relative;z-index:1}
   </div>
 </section>
 
+<section id="token">
+  <div class="wrap">
+    <div class="kick rv">07 — 토큰</div>
+    <h2 class="rv">내 문장은<br>몇 조각일까?</h2>
+    <p class="lead rv">사용량 탭 맨 윗줄의 “입력 토큰”이 이 조각의 수예요.<br>아무 문장이나 써 보세요.</p>
+    <div class="tk rv">
+      <label for="tkIn" class="tk-l">내 문장</label>
+      <textarea id="tkIn" rows="2" maxlength="160" placeholder="예: 내일 발표 자료 요약해줘">내일 발표 자료 요약해줘, 3줄로 부탁해</textarea>
+      <div class="tk-out" id="tkOut" aria-live="polite"></div>
+      <div class="tk-app">
+        <div class="vr"><div class="t"><span>입력 토큰 · 이 문장</span><span id="tkN">0</span></div><div class="bar"><i id="tkBar" style="width:0"></i></div></div>
+        <div class="tk-g"><span>전력</span><i></i><em>표시되지 않음</em></div>
+        <div class="tk-g"><span>냉각수</span><i></i><em>표시되지 않음</em></div>
+        <div class="tk-g"><span>검수한 사람의 시간</span><i></i><em>표시되지 않음</em></div>
+      </div>
+      <p class="note refs">조각 수는 대략적인 추정이라 실제 AI의 값과 달라요. 질문 1건 평균은 전력 0.24~0.34 Wh, 물 0.26~0.32 mL예요(구글 중앙값과 OpenAI CEO의 주장이고, 문장과 답의 길이에 따라 달라져요).[1][12]</p>
+    </div>
+  </div>
+</section>
+
+<section id="xray">
+  <div class="wrap">
+    <div class="kick rv">08 — 엑스레이</div>
+    <h2 class="rv">답 한 줄을<br>비춰 보면</h2>
+    <p class="lead rv">AI가 한 답이에요. 렌즈를 문장 위로 움직여 보세요.<br>폰에서는 문장을 눌러요. 그 문장 밑에 있는 줄이 나와요.</p>
+    <div class="xr rv" id="xr">
+      <div class="xr-q">나 ▸ 이력서 자기소개 좀 다듬어줘</div>
+      <div class="xr-a" id="xrA">
+        <div class="xr-t xr-b" id="xrB"></div>
+        <div class="xr-t xr-r" id="xrR" aria-hidden="true"></div>
+        <div class="xr-lens" aria-hidden="true"></div>
+      </div>
+      <div class="xr-cap" id="xrCap" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <section id="pledge">
   <div class="wrap">
-    <div class="kick rv">07 — 내가 오늘 바꿀 한 가지</div>
+    <div class="kick rv">09 — 내가 오늘 바꿀 한 가지</div>
     <h2 class="rv">하나만<br><em>골라요</em></h2>
     <div class="pl-opts rv" id="pl"></div>
     <div class="pl-act rv"><button class="btn" id="plSave" disabled>사용량 리포트 저장</button><span class="note" id="plMsg" style="margin:0">하나를 고르면 이미지로 만들어 드려요.</span></div>
@@ -496,7 +587,7 @@ section,footer{position:relative;z-index:1}
 
 <section class="src" id="source">
   <div class="wrap">
-    <div class="kick rv">08 — 출처</div>
+    <div class="kick rv">10 — 출처</div>
     <h2 class="rv">숫자는 여기서<br>왔어요</h2>
     <ol class="rv">
       <li id="s1"><a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Google Cloud, Measuring the environmental impact of AI inference (2025)</a><small>제미나이 텍스트 질문 중앙값 0.24 Wh · 0.26 mL · 0.03 gCO₂e. 구글 자체 측정이며 중앙값이라 복잡한 요청은 더 클 수 있어요.</small></li>
@@ -511,7 +602,14 @@ section,footer{position:relative;z-index:1}
       <li id="s10"><a href="https://techcrunch.com/2025/02/11/chatgpt-may-not-be-as-power-hungry-as-once-assumed" target="_blank" rel="noopener">TechCrunch, Epoch AI 분석 (2025)</a><small>ChatGPT 평균 질문 약 0.3 Wh로 추정. 같은 해 OpenAI CEO는 0.34 Wh라고 밝혔어요.</small></li>
       <li id="s11"><a href="https://www.theverge.com/news/710867/openai-chatgpt-daily-prompts-2-billion" target="_blank" rel="noopener">The Verge, OpenAI says ChatGPT users send over 2.5 billion prompts every day (2025)</a><small>ChatGPT 하루 질문 25억 개 이상(2025년 7월, OpenAI 확인). 하루를 86,400초로 나눠 초당 약 2.9만 개로 환산했어요. 양옆 계기판의 기준이에요.</small></li>
       <li id="s12"><a href="https://blog.samaltman.com/the-gentle-singularity" target="_blank" rel="noopener">Sam Altman, The Gentle Singularity (2025)</a><small>ChatGPT 평균 질문 약 0.34 Wh, 물 약 0.000085갤런(약 0.32 mL). 산출 방법이 공개되지 않은 기업 주장이에요.</small></li>
+    <li id="s13"><a href="https://sustainablewebdesign.org/estimating-digital-emissions/" target="_blank" rel="noopener">Sustainable Web Design, Estimating Digital Emissions (Model v4)</a><small>웹 전송량으로 전력과 탄소를 추정하는 방법. 세계 평균 전력 탄소 강도 494 gCO₂e/kWh. 부분별 전력(데이터센터 0.055 · 네트워크 0.059 · 사용자 기기 0.080 kWh/GB)은 이 모델 v4를 쓰는 Imperial College 안내문에서 확인했어요.</small></li>
     </ol>
+    <div class="pcost rv" id="pcost">
+      <div class="pc-h">이 페이지를 여는 데 든 것 <small>추정</small></div>
+      <div class="pc-g"><div><small>받은 용량</small><b id="pcB">—</b></div><div><small>추정 전력</small><b id="pcW">—</b></div><div><small>추정 탄소</small><b id="pcC">—</b></div></div>
+      <p class="pc-t" id="pcT"></p>
+      <p class="note refs">이 브라우저가 지금까지 받은 파일의 용량으로 계산했어요. 웹 전송량 기준 추정이고, 이 페이지를 만들 때 AI를 쓴 비용은 들어 있지 않아요.[13]</p>
+    </div>
     <div class="up-wrap"><a class="up" href="#top">처음으로 <span aria-hidden="true">↑</span></a><a class="up" href="../">← CASE 01 — COFFEE</a></div>
     <p class="note rv" style="margin-top:22px">이 페이지의 숫자는 조건과 측정 방식에 따라 달라질 수 있어요. 추정과 보도, 기업 자체 측정은 구분해 표시했어요.</p>
   </div>
@@ -798,6 +896,10 @@ window.FALL=(function(){
   return {drop:drop,items:function(){return items}};
 })();
 
+/* ---------- no drag / selection ---------- */
+document.addEventListener('dragstart',function(e){e.preventDefault()});
+document.addEventListener('selectstart',function(e){var t=e.target&&e.target.nodeType===1?e.target:e.target.parentNode;if(t&&t.closest&&t.closest('input,textarea'))return;e.preventDefault()});
+
 /* ---------- quiz (prediction slider) ---------- */
 (function(){
   function fs(v){return v<59.5?Math.round(v)+'초':v<3570?Math.round(v/60)+'분':'1시간'}
@@ -815,7 +917,7 @@ window.FALL=(function(){
   var box=$('#quiz'),i=0,R=[];
   function val(d,t){t=t/1000;return d.u==='log'?d.min*Math.pow(d.max/d.min,t):d.min+(d.max-d.min)*t}
   function pos(d,v){v=Math.max(d.min,Math.min(d.max,v));return d.u==='log'?Math.log(v/d.min)/Math.log(d.max/d.min):(v-d.min)/(d.max-d.min)}
-  function at(f){return 'calc(13px + (100% - 26px) * '+f.toFixed(4)+')'}
+  function at(f){return 'calc(10.5px + (100% - 21px) * '+f.toFixed(4)+')'}
   function judge(d,g){
     g=Math.max(g,d.u==='lin'?.1:d.min);
     var close=g>=d.a/1.25&&g<=d.b*1.25,hit=g>=d.a/3&&g<=d.b*3,r=g<d.a?d.a/g:(g>d.b?g/d.b:1);
@@ -843,7 +945,7 @@ window.FALL=(function(){
       var g=val(d,+pr.value),j=judge(d,g);R[i]=j;pr.disabled=true;pw.classList.add('done');
       pu.style.left=at(pos(d,g));pu.classList.add('on');
       var fa=pos(d,(d.a+d.b)/2);pf.querySelector('b').textContent='실제 '+d.al.replace('약 ','');
-      if(band){var bd=$('#pbd'),f1=pos(d,d.a),f2=pos(d,d.b);bd.style.left=at(f1);bd.style.width='max(8px, calc((100% - 26px) * '+(f2-f1).toFixed(4)+'))'}
+      if(band){var bd=$('#pbd'),f1=pos(d,d.a),f2=pos(d,d.b);bd.style.left=at(f1);bd.style.width='max(8px, calc((100% - 21px) * '+(f2-f1).toFixed(4)+'))'}
       this.hidden=true;
       function fin(){
         pf.style.left=at(fa);pf.classList.add('on');
@@ -884,6 +986,7 @@ window.FALL=(function(){
     '<svg viewBox="0 0 32 32"><g class="ic-gem"><path d="M8 12l4-6h8l4 6-8 16Z"/><path d="M8 12h16M12 6l4 6 4-6M16 12v16" /></g><path d="M25 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" class="ic-spk"/></svg>',
     '<svg viewBox="0 0 32 32"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7"/><path d="M16 22h0" /><rect x="14.5" y="12" width="3" height="9" rx="0" class="ic-cur" stroke="none" fill="currentColor"/></svg>'
   ];
+  window.__IC=IC;window.__H=H;
   var h=$('#hidden');
   h.innerHTML=H.map(function(x,k){return '<div class="hrow"><button class="hbtn" aria-expanded="false"><span class="hic hic'+k+'" style="color:'+x.c+'" aria-hidden="true">'+IC[k]+'</span><span class="tag">표시되지 않음</span><span class="nm">'+x.t+'</span><span class="pl">+</span></button><div class="hbody"><div class="big" style="color:'+x.c+'">'+x.big+'</div><p>'+x.d+'</p><span class="chip" style="background:'+x.c+'">'+x.g+'</span> <span class="mono refsx">'+x.r+'</span></div></div>'}).join('');
   h.querySelectorAll('.hbtn').forEach(function(b){b.onclick=function(){var r=b.parentNode,o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
@@ -919,7 +1022,7 @@ var NQ=30;
   var r=$('#rng');
   function f(v,d){return v.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d})}
   function up(){
-    var n=+r.value;NQ=n;$('#rv').textContent=n;
+    var n=+r.value;NQ=n;r.style.setProperty('--p',((n-1)/199*100)+'%');$('#rv').textContent=n;
     $('#o1').textContent=f(n*.24,1)+' Wh';
     var sec=n*9;$('#o2').textContent=sec<90?Math.round(sec)+' 초':f(sec/60,1)+' 분';
     $('#o3').textContent=f(n*.26,1)+' mL';
@@ -1028,14 +1131,8 @@ window.__lr=linkRefs;
   var C=4,B=[[0]];
   for(var n=1;n<8;n*=2){var m=B.length,N=[];for(var y=0;y<m*2;y++){N[y]=[];for(var x=0;x<m*2;x++){var b=B[y%m][x%m]*4,q=(y<m?0:2)+(x<m?0:1);var add=[0,2,3,1][q];N[y][x]=b+add}}B=N}
   var specs=[
-    {id:'usage',at:'top',c:'#b6ff3c',rows:16,max:1,out:true},
-    {id:'usage',at:'bottom',c:'#b6ff3c',rows:16,max:1,out:true},
-    {id:'about',at:'top',c:'#ff4fa3',rows:9,max:.2},
-    {id:'guess',at:'top',c:'#ffe14a',rows:9,max:.2},
-    {id:'drop',at:'top',c:'#39e5ff',rows:9,max:.2},
-    {id:'think',at:'top',c:'#9a6bff',rows:9,max:.2,skip:true},
-    {id:'mine',at:'top',c:'#ff7a3c',rows:9,max:.2},
-    {id:'pledge',at:'top',c:'#ff4fa3',rows:9,max:.2}
+    {id:'usage',at:'top',c:'#b6ff3c',rows:12,max:1,out:true},
+    {id:'usage',at:'bottom',c:'#b6ff3c',rows:12,max:1,out:true}
   ],bands=[];
   specs.forEach(function(sp){
     var sec=document.getElementById(sp.id);if(!sec||sp.skip)return;
@@ -1065,10 +1162,98 @@ window.__lr=linkRefs;
   addEventListener('resize',function(){size();req()});
 })();
 
+/* ---------- token breaker ---------- */
+var $=function(q,r){return (r||document).querySelector(q)};
+(function(){
+  var ta=$('#tkIn'),out=$('#tkOut'),nEl=$('#tkN'),bar=$('#tkBar'),COL=['#ffe14a','#ff4fa3','#39e5ff','#b6ff3c','#ff7a3c','#9a6bff'],prev=0,lastT=0;
+  function split(t){
+    var res=[],m,re=/[가-힣]+|[A-Za-z]+|[0-9]+|\s+|[^\s]/g;
+    while((m=re.exec(t))){
+      var w=m[0];if(/^\s+$/.test(w))continue;
+      if(/^[가-힣]+$/.test(w)){for(var i=0;i<w.length;i+=2)res.push(w.slice(i,i+2))}
+      else if(/^[A-Za-z]+$/.test(w)){for(var j=0;j<w.length;j+=4)res.push(w.slice(j,j+4))}
+      else if(/^[0-9]+$/.test(w)){for(var k=0;k<w.length;k+=3)res.push(w.slice(k,k+3))}
+      else res.push(w);
+    }
+    return res;
+  }
+  function run(){
+    var tk=split(ta.value),n=tk.length,shown=tk.slice(0,120);
+    out.innerHTML=shown.map(function(t,i){var c=document.createElement('span');c.className='tk-c'+(i<prev?' o':'');c.style.background=COL[i%COL.length];if(i>=prev)c.style.animationDelay=Math.min(600,(i-prev)*28)+'ms';c.textContent=t;return c.outerHTML}).join('')+(n>120?'<span class="tk-c o" style="background:#f4f3ee">+'+(n-120)+'</span>':'');
+    nEl.textContent=n.toLocaleString('ko-KR');bar.style.width=Math.min(100,n/60*100)+'%';
+    var now=performance.now();if(n>prev&&now-lastT>60&&window.__tick){lastT=now;window.__tick('type')}
+    prev=n>prev?n:n;
+  }
+  ta.addEventListener('input',run);
+  prev=0;run();
+})();
+
+/* ---------- x-ray lens ---------- */
+(function(){
+  var C=['#ffe14a','#ff4fa3','#39e5ff','#b6ff3c','#ff7a3c'];
+  var D=[
+    {t:'안녕하세요, 자기소개를 이렇게 다듬어 봤어요.',n:'학습에 쓰인 글과 그림',g:'합의',d:'이런 말투는 사람들이 쓴 수많은 글과 그림에서 배웠어요. 한 AI 기업은 불법 사본으로 학습한 책 약 50만 권의 저자들에게 $1.5B를 내기로 했어요. 동의와 보상 없이 쓰인 작업물은 책만이 아니에요.',r:'[6][7]'},
+    {t:'너무 길지 않게, 경험은 숫자로 보여 주는 편이 좋아요.',n:'데이터를 분류하고 검수한 사람의 시간',g:'보도',d:'해로운 답이 나오지 않게 하려면 사람이 먼저 유해한 글을 읽고 분류해야 해요. 2023년 TIME은 케냐 외주 노동자의 시급이 약 $1.32~2라고 보도했고, 외주사는 $1.46~3.74라고 밝혔어요.',r:'[4][5]'},
+    {t:'이 답이 오기까지 걸린 시간은 3초 남짓이에요.',n:'질문 한 번의 전력',g:'측정·주장',d:'질문 1건의 평균은 구글 중앙값 0.24 Wh, OpenAI CEO는 0.34 Wh라고 밝혔어요. 한 번은 아주 작지만, 이 숫자는 사용량 탭에 나오지 않아요.',r:'[1][12]'},
+    {t:'그 3초 동안에도 데이터센터는 계속 식혀지고 있었어요.',n:'냉각수와 발전에 쓰이는 물',g:'측정·추정',d:'구글이 밝힌 질문 1건당 직접 물은 약 0.26 mL예요. 발전에 쓰이는 간접적인 물은 따로 계산되고, 미국 데이터센터의 2023년 추정으로는 직접 물의 약 12배였어요.',r:'[1][8]'},
+    {t:'계산은 어느 건물 안의 서버에서 이루어졌어요.',n:'서버와 반도체의 광물',g:'보고서',d:'데이터센터 1 MW에는 광물이 약 60~75톤 들어가요. 서버 자체보다 전력·냉각 설비에 많이 쓰이고, 구리와 코발트, 리튬의 채굴지는 질문하는 곳과 멀리 있어요.',r:'[9]'}
+  ];
+  var A=$('#xrA'),B=$('#xrB'),Rv=$('#xrR'),cap=$('#xrCap'),cur=-2;
+  function mk(){return D.map(function(x,k){return '<span data-k="'+k+'" style="--c:'+C[k]+'">'+x.t+'</span>'}).join(' ')}
+  B.innerHTML=mk();Rv.innerHTML=mk();
+  function setCap(k){
+    if(k===cur)return;cur=k;
+    if(k<0){cap.innerHTML='<p class="xc-0">렌즈를 문장 위로 가져가 보세요.</p>';return}
+    var x=D[k],ic=(window.__IC||[])[k]||'';
+    cap.innerHTML='<div class="xc-h"><span class="hic hic'+k+'" style="color:'+C[k]+'">'+ic+'</span><b>'+x.n+'</b></div><p>'+x.d+'</p><span class="chip" style="background:'+C[k]+'">'+x.g+'</span> <span class="mono refsx">'+window.__lr(x.r)+'</span>';
+    if(window.__tick)window.__tick('slide',k/4);
+  }
+  function place(x,y){A.style.setProperty('--x',x+'px');A.style.setProperty('--y',y+'px');A.classList.add('on')}
+  function probe(cx,cy){var el=document.elementFromPoint(cx,cy),sp=el&&el.closest?el.closest('#xrB [data-k]'):null;if(sp)setCap(+sp.dataset.k)}
+  function at(e){var r=A.getBoundingClientRect();place(e.clientX-r.left,e.clientY-r.top);probe(e.clientX,e.clientY)}
+  A.addEventListener('pointermove',at);
+  A.addEventListener('pointerdown',at);
+  A.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')A.classList.remove('on')});
+  setCap(-1);
+  var shown=false;
+  new IntersectionObserver(function(es){
+    if(shown||!es[0].isIntersecting)return;shown=true;
+    var sp=B.querySelector('[data-k="0"]'),ar=A.getBoundingClientRect(),r=sp.getClientRects()[0];
+    place(Math.min(ar.width-70,r.left-ar.left+r.width*.45),r.top-ar.top+r.height/2);setCap(0);
+  },{threshold:.6}).observe(A);
+})();
+
+/* ---------- context gauge ---------- */
+(function(){
+  var f=$('#ctxF'),t=$('#ctxT'),c=$('#ctx'),raf=0,last=-1;
+  function upd(){
+    raf=0;var h=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.max(0,Math.min(1,pageYOffset/h)),n=Math.round(p*100);
+    f.style.width=(p*100)+'%';if(n===last)return;last=n;
+    var full=n>=99;c.classList.toggle('full',full);t.textContent=full?'컨텍스트 가득 참':'컨텍스트 '+n+'%';
+  }
+  addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
+})();
+
+/* ---------- page cost ---------- */
+(function(){
+  var b=$('#pcB'),w=$('#pcW'),cc=$('#pcC'),tt=$('#pcT');
+  function bytes(){var n=0;try{performance.getEntriesByType('navigation').forEach(function(e){n+=e.encodedBodySize||0});performance.getEntriesByType('resource').forEach(function(e){n+=e.encodedBodySize||e.transferSize||0})}catch(x){}return n}
+  function f(v,d){return v.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d})}
+  function calc(){
+    var by=bytes();if(!by){b.textContent='측정 불가';return}
+    var gb=by/1e9,kwh=gb*(0.055+0.059+0.080),wh=kwh*1000,g=kwh*494;
+    b.textContent=by>=1e6?f(by/1e6,1)+' MB':f(by/1e3,0)+' KB';
+    w.textContent=f(wh,2)+' Wh';cc.textContent=f(g,2)+' g';
+    tt.textContent='AI 질문 약 '+f(wh/0.34,1)+'번의 전력과 비슷해요. (질문 1건 0.34 Wh 기준)';
+  }
+  new IntersectionObserver(function(es){if(es[0].isIntersecting)calc()},{threshold:.3}).observe($('#pcost'));
+  addEventListener('load',function(){setTimeout(calc,500)});
+})();
+
 /* ---------- depth: scroll tint, gutters, ghost keywords ---------- */
 (function(){
-  var ids=['top','about','guess','drop','usage','think','mine','pledge','source'];
-  var TINT={top:[12,12,16],about:[9,14,28],guess:[10,12,32],drop:[8,19,30],usage:[10,16,26],think:[8,14,31],mine:[8,18,29],pledge:[10,13,28],source:[12,12,16]};
+  var ids=['top','about','guess','drop','usage','think','mine','token','xray','pledge','source'];
+  var TINT={top:[12,12,16],about:[9,14,28],guess:[10,12,32],drop:[8,19,30],usage:[10,16,26],think:[8,14,31],mine:[8,18,29],token:[9,15,29],xray:[10,13,30],pledge:[10,13,28],source:[12,12,16]};
   var secs=ids.map(function(i){return document.getElementById(i)}).filter(Boolean),mids=[],root=document.documentElement;
   var gut=document.getElementById('gut'),gR=document.getElementById('gRail'),gP=document.getElementById('gPct'),gS=document.getElementById('gSec');
   var gq=document.getElementById('gq'),gw=document.getElementById('gw'),gm=document.getElementById('gm');
