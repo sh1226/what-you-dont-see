@@ -947,7 +947,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
       <div class="iproj">
         <p class="ik">Project</p>
         <p class="it">익숙한 결과,<br>낯선 과정.</p>
-        <p class="id">What You Don't See는 일상 속 익숙한 결과 뒤에 숨겨진 구조를 시각화하는 그래픽 프로젝트예요. 생산, 운송, 자원, 노동, 폐기까지. 우리가 쉽게 지나치는 과정을 그림과 숫자를 통해 발견해요.<br>그 첫 번째 이야기는 매일 마시는 커피 한 잔에서 시작해요.</p>
+        <p class="id">What You Don't See는 일상 속 익숙한 결과 뒤에 숨겨진 구조를 시각화하는 그래픽 프로젝트예요.<br>생산, 운송, 자원, 노동, 폐기까지. 우리가 쉽게 지나치는 과정을 그림과 숫자를 통해 발견해요.<br>그 첫 번째 이야기는 매일 마시는 커피 한 잔에서 시작해요.</p>
       </div>
       <p class="iwhy"><mark>4,000원짜리 커피 한 잔 뒤에 얼마나 많은 자원과 노동이 숨어 있는지,</mark> 그림과 숫자를 통해 살펴볼 수 있어요.</p>
       <ol class="iflow" aria-label="이 프로젝트의 정보 흐름">
@@ -2215,7 +2215,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       y += 10;
       x.fillStyle = INK; x.textAlign = 'left'; x.font = f(DISP, 46); x.fillText('TOTAL PRICE', L, y + 40);
-      x.textAlign = 'right'; x.font = f(DISP, 78); x.fillText('₩' + nf(cups * 4000), R, y + 48);
+      x.textAlign = 'right'; var tp = '₩' + nf(cups * 4000), ps = 78; x.font = f(DISP, 46); var tl = x.measureText('TOTAL PRICE').width;
+      for (; ps > 40; ps -= 2){ x.font = f(DISP, ps); if (x.measureText(tp).width + tl + 44 <= R - L) break; }
+      x.font = f(DISP, ps); x.fillText(tp, R, y + 48);
       y += 110;
       var seed = cups * 7919 + n; x.fillStyle = INK; var bx = L;
       while (bx < R - 6){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; var bw = 4 + (seed % 4) * 3; x.fillRect(bx, y, bw, 90); bx += bw + 4 + (seed >> 5) % 3 * 3; }
