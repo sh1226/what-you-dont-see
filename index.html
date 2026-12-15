@@ -433,7 +433,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .iproj p{margin:0}
 .iproj .ik{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
 .iproj .it{font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.03em;word-break:keep-all}
-.iproj .id{margin-top:10px;font-size:13px;font-weight:600;line-height:1.6;word-break:keep-all}
+.iproj .id{margin-top:10px;font-size:13px;font-weight:600;line-height:1.6;word-break:keep-all;text-wrap:pretty}
 .iwhy{margin:24px 0 0;font-size:16px;font-weight:700;line-height:1.65;word-break:keep-all}
 .iwhy mark{background:linear-gradient(transparent 58%,var(--yellow) 58%);color:inherit;font-weight:800;padding:0 1px}
 .iflow{list-style:none;padding:0;margin:24px 0 0;display:flex;align-items:stretch;gap:0}
@@ -472,7 +472,7 @@ details ol{margin:0;padding:2px 14px 14px 36px;font-size:14px;line-height:1.7}
 .sc-ends{display:flex;justify-content:space-between;margin:10px 0 0;font-size:12px;font-weight:800}
 .sc-hint{margin:10px 0 0;font-size:12.5px;font-weight:800;opacity:.75}
 .cup-wrap+.foot-note{margin-top:38px}
-.cup-hint{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.01em;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 1px 0 rgba(63,33,11,.35)}
+.cup-hint{position:absolute;left:0;right:0;top:54%;transform:translateY(-50%);text-align:center;font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.01em;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 1px 0 rgba(63,33,11,.35)}
 .waiting .cup-hint{opacity:.95}
 
 
@@ -594,7 +594,7 @@ button{touch-action:manipulation}
 .pn.R .d{left:76%}.pn.R .l{right:calc(24% + 30px);text-align:right}
 .pn.on .d{background:var(--gc);color:var(--gt);transform:scale(1.18)}
 .pn.on .l{opacity:1}
-.pend{position:relative;z-index:2;margin:74px 0 0;padding:16px;text-align:center;border:2.5px solid var(--ink);border-radius:18px;background:var(--cream);box-shadow:4px 4px 0 var(--ink);font-size:15px;font-weight:800;line-height:1.5;opacity:.5;transition:opacity .5s}
+.pend{position:relative;z-index:2;display:block;width:max-content;max-width:100%;margin:74px auto 0;padding:16px 26px;text-align:center;border:2.5px solid var(--ink);border-radius:18px;background:var(--cream);box-shadow:4px 4px 0 var(--ink);font-size:15px;font-weight:800;line-height:1.5;opacity:.5;transition:opacity .5s}
 .pend.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.pn .l,.pg-b,.pend{opacity:1!important}}
 /* ---------- receipt printer ---------- */
@@ -764,7 +764,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
   .ilead{margin-top:6px;font-size:21px}
   .iproj{margin-top:28px;padding:24px 26px 22px}
   .iproj .it{font-size:26px}
-  .iproj .id{font-size:15px}
+  .iproj .id{font-size:16.5px;line-height:1.65;text-wrap:balance}
   .iwhy{font-size:19px;margin-top:30px}
   .iflow{margin-top:30px}
   /* guess */
@@ -792,6 +792,8 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
   .steps li .ic,.steps li .l{opacity:1}
   .steps li:hover .m{animation:var(--mo) 1.6s ease-in-out infinite}
   .steps li:hover .n{transform:scale(1.18)}
+  .steps li.on:not(:hover) .m{animation:none}
+  .steps li.on:not(:hover) .n{transform:none}
   .steps-wrap .dots-nav,.steps-wrap .hint{display:none}
   /* route */
   .route{padding-left:max(var(--pad),calc((100% - 680px) / 2));padding-right:max(var(--pad),calc((100% - 680px) / 2))}
@@ -935,7 +937,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
       <p class="eyebrow">Background</p>
       <h2 id="h-about">왜 우리는 과정을<br>들여다보지 못할까요?</h2>
       <ul class="iq">
-        <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="50" height="34" rx="6" fill="var(--yellow)"/><path d="M7 27h50"/><path d="M14 41h12"/><circle cx="48" cy="44" r="10" fill="var(--hot)"/><path d="m43.5 44 3.3 3.3 5.4-6.2"/></svg><span>몇 초 만에 끝나는<br>결제</span></li>
+        <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="50" height="34" rx="6" fill="var(--yellow)"/><path d="M7 27h50"/><path d="M14 41h12"/><circle cx="48" cy="44" r="10" fill="var(--hot)"/><path d="m43.5 44 3.3 3.3 5.4-6.2"/></svg><span>몇 초 만에<br>끝나는 결제</span></li>
         <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="var(--sky)"/><path d="M19 20a4.5 4.5 0 1 1 6.2 4.1c-1.3.6-1.7 1.4-1.7 2.6"/><path d="M23.6 31h.01" stroke-width="3.6"/><path d="M30 28h26a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-4v7l-8-7H30a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z" fill="var(--yellow)"/><path d="M33 39h2m5 0h2m5 0h2" stroke-width="3.6"/></svg><span>질문하면 바로<br>오는 답변</span></li>
         <li><svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 14 52 22v22L30 52 8 44V22z" fill="var(--yellow)"/><path d="M8 22l22 8 22-8M30 30v22"/><path d="M19 18l22 8" stroke-width="2.6"/><path d="M2 54h10M0 46h8" stroke-width="2.6"/><circle cx="52" cy="14" r="6" fill="var(--hot)"/></svg><span>주문하면<br>집 앞까지</span></li>
       </ul>
@@ -945,7 +947,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
       <div class="iproj">
         <p class="ik">Project</p>
         <p class="it">익숙한 결과,<br>낯선 과정.</p>
-        <p class="id">What You Don't See는 일상 속 익숙한 결과 뒤에 숨겨진 구조를 시각화하는 그래픽 프로젝트예요.<br>생산, 운송, 자원, 노동, 폐기까지. 우리가 쉽게 지나치는 과정을 그림과 숫자를 통해 발견해요.<br>그 첫 번째 이야기는 매일 마시는 커피 한 잔에서 시작해요.</p>
+        <p class="id">What You Don't See는 일상 속 익숙한 결과 뒤에 숨겨진 구조를 시각화하는 그래픽 프로젝트예요. 생산, 운송, 자원, 노동, 폐기까지. 우리가 쉽게 지나치는 과정을 그림과 숫자를 통해 발견해요.<br>그 첫 번째 이야기는 매일 마시는 커피 한 잔에서 시작해요.</p>
       </div>
       <p class="iwhy"><mark>4,000원짜리 커피 한 잔 뒤에 얼마나 많은 자원과 노동이 숨어 있는지,</mark> 그림과 숫자를 통해 살펴볼 수 있어요.</p>
       <ol class="iflow" aria-label="이 프로젝트의 정보 흐름">
@@ -988,7 +990,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
         <button class="card c-supply" data-sheet="supply">
           <span class="en">Supply Chain</span><span class="ko">공급망</span><span class="go" aria-hidden="true">→</span>
           <span class="win facwin" aria-hidden="true"><svg id="facCard" viewBox="1238 456 302 336" preserveAspectRatio="xMidYMid slice">
-            <image href="images/poster-hero-v5.webp" x="0" y="-286" width="1600" height="2183"/>
+            <image href="images/fac-bg.webp" x="1234" y="452" width="310" height="344"/>
             <g id="facBehind"></g>
             <image href="images/fac-occL.webp" x="1229" y="545" width="63" height="95"/>
             <image href="images/fac-occR.webp" x="1380" y="560" width="94" height="102"/><g id="facInR"></g><image href="images/fac-occRoll.webp" x="1234" y="590" width="128" height="82"/><g id="facInC"></g><image href="images/fac-occCup.webp" x="1300" y="606" width="92" height="96"/>
@@ -1008,7 +1010,7 @@ html.kiosk .g-btn,html.kiosk .rc-btn,html.kiosk .pl-opts button{font-size:20px}h
         </button>
         <button class="card c-foot" data-sheet="foot">
           <span class="en">Footprint</span><span class="ko">환경 발자국</span><span class="go" aria-hidden="true">→</span>
-          <img class="win" src="images/crop-bottle2.webp" width="438" height="454" loading="lazy" alt="">
+          <img class="win" src="images/crop-bottle3.webp" width="438" height="454" loading="lazy" alt="">
         </button>
         <button class="card c-labor" data-sheet="labor">
           <span class="en">Labor</span><span class="ko">노동과 가치</span><span class="go" aria-hidden="true">→</span>
@@ -2153,7 +2155,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       document.getElementById('lAge').textContent = age; document.getElementById('lCups').textContent = cpd; document.getElementById('lN').textContent = nf(cups);
       var rows = [['내 컵', h, 1]].concat(LM.map(function(m){ return [m[0], m[1], 0]; })), mxl = Math.log10(Math.max(h, 8849) + 1);
       var top = null; LM.forEach(function(m){ if (h >= m[1]) top = m; });
-      document.getElementById('lEq').textContent = top ? '쌓으면 약 ' + nf(h) + ' m. ' + top[0] + '보다 ' + (h / top[1]).toFixed(1) + '배 높아요.' : '쌓으면 약 ' + nf(h) + 'm. 63빌딩의 ' + Math.round(h / 249 * 100) + '% 높이예요.';
+      document.getElementById('lEq').textContent = top ? '쌓으면 약 ' + nf(h) + ' m. ' + top[0] + '보다 ' + (h / top[1]).toFixed(1) + '배 높아요.' : '쌓으면 약 ' + nf(h) + ' m. 63빌딩의 ' + Math.round(h / 249 * 100) + '% 높이예요.';
       lb.innerHTML = rows.map(function(r){ return '<div class="lb' + (r[2] ? ' me' : '') + '"><span>' + r[0] + '</span><span class="t" style="width:' + Math.max(2, Math.log10(r[1] + 1) / mxl * 78).toFixed(1) + '%"><u>' + nf(r[1]) + 'm</u></span></div>'; }).join('');
     }
     ar.addEventListener('input', lifeRender); cr.addEventListener('input', lifeRender); lifeRender();
@@ -2527,6 +2529,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.addEventListener('pointerup', function(){ h.classList.remove('cup-down'); }, true);
   window.addEventListener('pointercancel', function(){ h.classList.remove('cup-down'); }, true);
   window.addEventListener('blur', function(){ h.classList.remove('cup-down'); });
+})();
+</script>
+<script>
+/* 줄바꿈 다듬기: 한두 글자짜리 말과 문장 첫 단어가 줄 끝에 혼자 남지 않게 붙여요 */
+(function(){
+  var SEL='p,small,li,dd,.d,.lead,.sub,.qm,.hbody', SKIP=/^(SCRIPT|STYLE|TEXTAREA|CANVAS|NOSCRIPT|BUTTON)$/;
+  var R1=/(^|[\s(])([가-힣]{1,2}) (?=[^\s])/g, R2=/([.?!]) ([^\s.]{1,14}) (?=[^\s])/g;
+  function fix(root){
+    if(!root||root.nodeType!==1||!root.closest) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
+    while((n=w.nextNode())){
+      var p=n.parentNode; if(!p||SKIP.test(p.nodeName)||n.nodeValue.indexOf(' ')<0) continue;
+      if(p.closest(SEL)&&!p.closest('button,textarea,canvas')) list.push(n);
+    }
+    list.forEach(function(t){
+      var v=t.nodeValue, r=v.replace(R1,'$1$2\u00A0').replace(R2,'$1 $2\u00A0');
+      if(r!==v) t.nodeValue=r;
+    });
+  }
+  function run(){ fix(document.body);
+    new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes,function(a){ if(a.nodeType===1) fix(a); else if(a.nodeType===3&&a.parentNode) fix(a.parentNode); }); }); }).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 </script>
 </body>

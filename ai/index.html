@@ -962,8 +962,8 @@ document.addEventListener('selectstart',function(e){var t=e.target&&e.target.nod
   function fd(v){if(v<1e8)return Math.round(v/1e4).toLocaleString('en-US')+'만 달러';var n=v/1e8;n=n>=100?Math.round(n/10)*10:Math.round(n*10)/10;return n.toLocaleString('en-US')+'억 달러'}
   function fx(r){return r<10?String(Math.round(r*10)/10):Math.round(r).toLocaleString('en-US')}
   var Q=[
-    {n:'질문 1건의 전력',q:'AI에 질문 한 번을 보내는 데 필요한 전력량으로 TV를 얼마나 오래 볼 수 있을까요?',m:'기준: Gemini 텍스트 질문 1건의 중앙값(0.24 Wh, 구글 측정). TV는 약 100 W로 계산했어요. [1]',u:'log',min:1,max:3600,a:9,b:9,f:fs,lo:'1초',hi:'1시간',al:'TV 약 9초',
-     e:'중앙값은 0.24 Wh로 TV 9초 남짓이에요. 한 번은 아주 작아요.',s:'다만 중앙값이라서 길고 복잡한 요청은 더 크고, 사용 횟수가 곱해진 총량은 따로 봐야 해요. [1][2]'},
+    {n:'질문 1건의 전력',q:'AI에 질문 한 번을 보내는\u00a0데\u00a0필요한 전력량으로 TV를 얼마나 오래 볼 수 있을까요?',m:'기준: Gemini 텍스트 질문 1건의 중앙값(0.24 Wh, 구글 측정). 구글은 이를 TV 시청 9초 미만에 해당한다고 밝혔어요. [1]',u:'log',min:1,max:3600,a:9,b:9,f:fs,lo:'1초',hi:'1시간',al:'TV 9초 미만',
+     e:'중앙값은 0.24 Wh예요. 구글은 TV 시청 9초 미만에 해당한다고 밝혔어요. 한 번은 아주 작아요.',s:'다만 중앙값이라서 길고 복잡한 요청은 더 크고, 사용 횟수가 곱해진 총량은 따로 봐야 해요. [1][2]'},
     {n:'검수 노동자 시급',q:'ChatGPT가 안전한 답변을 제공할 수 있도록 유해한 콘텐츠를 분류한 케냐 노동자들의 시급은 얼마였을까요?',m:'기준: TIME의 2023년 보도(세금 공제 후). 외주사는 다른 수치를 밝혔어요. [4][5]',u:'lin',min:0,max:30,a:1.32,b:2,f:fw,lo:'$0',hi:'$30',al:'$1.32~2 / 시간',
      e:'TIME은 세금 공제 후 약 $1.32~2라고 보도했어요.',s:'외주사는 $1.46~3.74였다고 반론했어요. 양쪽 모두 출처에 적어 뒀어요. [4][5]'},
     {n:'저작권 합의금',q:'2025년, 한 AI 기업이 불법 복제된 도서를 AI 학습에 사용한 대가로 저자들에게 지급하기로 한 합의금은 얼마일까요?',m:'기준: 2025년 발표된 합의금(미국 법원 승인). [6][7]',u:'log',min:1e6,max:1e11,a:1.5e9,b:1.5e9,f:fd,lo:'100만 달러',hi:'1,000억 달러',al:'약 15억 달러',
@@ -988,7 +988,7 @@ document.addEventListener('selectstart',function(e){var t=e.target&&e.target.nod
       $('#rt').onclick=function(){i=0;R=[];draw()};return}
     var d=Q[i],mid=500,band=d.a!==d.b;
     box.innerHTML='<div class="qz rv in"><div class="n">Q'+(i+1)+' / '+Q.length+'</div><h3>'+d.q+'</h3><p class="qm">'+(window.__lr?window.__lr(d.m):d.m)+'</p>'+
-      '<div class="pr-h">손잡이를 끌어서 예측해 보세요</div><div class="pr-v" id="pv"></div>'+
+      '<div class="pr-h" aria-hidden="true">&nbsp;</div><div class="pr-v" id="pv"></div>'+
       '<div class="pw" id="pw"><div class="pf" id="pf"><b></b><i></i></div>'+(band?'<div class="pbd" id="pbd"></div>':'')+'<input class="pr" id="pr" type="range" min="0" max="1000" step="1" value="'+mid+'" aria-label="예측값"><div class="pu" id="pu"><i></i><b>내 예측</b></div></div>'+
       '<div class="pe"><span>'+d.lo+'</span><span>'+d.hi+'</span></div>'+
       '<div class="ex" id="ex"></div><div class="qnav"><span></span><button class="btn" id="go">예측 확정 ▸</button><button class="btn" id="nx" hidden>'+(i<Q.length-1?'다음 ▸':'결과 보기')+'</button></div></div>';
@@ -1408,6 +1408,29 @@ var $=function(q,r){return (r||document).querySelector(q)};
   window.addEventListener('load',function(){measure();dirty=true});
   if(window.ResizeObserver)new ResizeObserver(function(){measure();dirty=true}).observe(document.body);
   measure();size();requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* 줄바꿈 다듬기: 한두 글자짜리 말과 문장 첫 단어가 줄 끝에 혼자 남지 않게 붙여요 */
+(function(){
+  var SEL='p,small,li,dd,.d,.lead,.sub,.qm,.hbody', SKIP=/^(SCRIPT|STYLE|TEXTAREA|CANVAS|NOSCRIPT|BUTTON)$/;
+  var R1=/(^|[\s(])([가-힣]{1,2}) (?=[^\s])/g, R2=/([.?!]) ([^\s.]{1,14}) (?=[^\s])/g;
+  function fix(root){
+    if(!root||root.nodeType!==1||!root.closest) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
+    while((n=w.nextNode())){
+      var p=n.parentNode; if(!p||SKIP.test(p.nodeName)||n.nodeValue.indexOf(' ')<0) continue;
+      if(p.closest(SEL)&&!p.closest('button,textarea,canvas')) list.push(n);
+    }
+    list.forEach(function(t){
+      var v=t.nodeValue, r=v.replace(R1,'$1$2\u00A0').replace(R2,'$1 $2\u00A0');
+      if(r!==v) t.nodeValue=r;
+    });
+  }
+  function run(){ fix(document.body);
+    new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes,function(a){ if(a.nodeType===1) fix(a); else if(a.nodeType===3&&a.parentNode) fix(a.parentNode); }); }); }).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 </script>
 </body>
