@@ -1004,7 +1004,7 @@ document.addEventListener('selectstart',function(e){var t=e.target&&e.target.nod
       this.hidden=true;
       function fin(){
         pf.style.left=at(fa);pf.classList.add('on');
-        var ex=$('#ex');ex.innerHTML='<b class="pc">내 예측 '+d.f(j.g)+' · 실제 '+d.al+'</b><br>'+j.txt+' '+d.e+'<small>'+window.__lr(d.s)+'</small>';ex.classList.add('on');$('#nx').hidden=false;
+        var ex=$('#ex');if(!ex)return;ex.innerHTML='<b class="pc">내 예측 '+d.f(j.g)+' · 실제 '+d.al+'</b><br>'+j.txt+' '+d.e+'<small>'+window.__lr(d.s)+'</small>';ex.classList.add('on');$('#nx').hidden=false;
         if(window.__tick)window.__tick('ok');
       }
       if(RM){fin();return}
