@@ -1660,9 +1660,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var logs = [0, 1, 2, 3, 4].map(function(){ var e = img('log', 50, 30); gL.appendChild(e); return e; });
     var CUP_SP = LO.total / 7, ROLL_SP = UP.total / 3, V_CUP = 33, V_ROLL = 22;
     function ride(el, P, s, w, h, off, behindAt){
-      var k = Math.min(1, s / (IN + 10)), sc = .88 + .12 * (1 - Math.pow(1 - k, 3)), q = at(P, s);
+      var k = Math.min(1, Math.max(0, (s - (IN - 30)) / 76)), sc = .64 + .36 * (k * k * (3 - 2 * k)), q = at(P, s);
       el.setAttribute('transform', 'translate(' + (q[0] - w * sc / 2).toFixed(1) + ' ' + (q[1] + off - h * sc).toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
-      var fq = Math.min(1, Math.max(0, (s - (IN - 22)) / 34)), op = (fq * fq * (3 - 2 * fq)).toFixed(2); el.setAttribute('opacity', op);
+      var fq = Math.min(1, Math.max(0, (s - (IN - 30)) / 76)), op = (fq * fq * fq * (fq * (fq * 6 - 15) + 10)).toFixed(2); el.setAttribute('opacity', op);
       var tw = el.tw; tw.setAttribute('transform', el.getAttribute('transform')); tw.setAttribute('opacity', op);
       var ti = el.ti, inn = s < IN, bh = s > behindAt; ti.setAttribute('transform', el.getAttribute('transform')); ti.setAttribute('opacity', op);
       el.setAttribute('visibility', (bh || inn) ? 'hidden' : 'visible'); tw.setAttribute('visibility', bh ? 'visible' : 'hidden'); ti.setAttribute('visibility', inn ? 'visible' : 'hidden');
